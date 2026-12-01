@@ -1016,6 +1016,22 @@ a.card:active,.card[onclick]:active,.li:active,.plcard:active,.wdg:active,.gpk:a
 .wdg{will-change:transform}.wdg:active{transform:scale(.97) translateY(1px)}
 /* reduced motion: everything holds still */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ===== staying on the screen =====
+   A render on the same page (after an action) keeps the page still: no entrance replay, no redrawn underline. */
+#view.stay .page>*,#view.stay .page .stg>*,#view.stay .emptyart .fig path{animation:none}
+#view.stay .uline path{animation:none;stroke-dashoffset:0}
+/* ===== the selected day: a clear ring that follows your tap ===== */
+.wday b{position:relative}
+.wday.today b{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px color-mix(in srgb,var(--text) 28%,transparent)}
+.wday.sel b,.wday.sel b.has{transform:scale(1.12);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--text),0 8px 18px -8px color-mix(in srgb,var(--text) 35%,transparent)}
+.wday.sel.just b{animation:wsel .45s var(--spring)}
+.wday.today:not(.sel) span{color:var(--text)}
+.wday.sel span{color:var(--text)}
+@keyframes wsel{0%{transform:scale(.9)}60%{transform:scale(1.16)}100%{transform:scale(1.12)}}
+.dayview{display:flex;align-items:center;gap:10px;width:fit-content;max-width:calc(100% - 92px);margin:-6px 0 12px;padding:5px 14px 5px 5px;border-radius:99px;background:color-mix(in srgb,var(--blue) 10%,transparent);border:1px solid color-mix(in srgb,var(--blue) 22%,transparent);animation:rise .35s var(--ease)}
+.dvback{display:flex;align-items:center;gap:5px;min-height:34px;padding:0 12px 0 8px;border:none;border-radius:99px;background:var(--blue);color:#fff;font:650 13.5px var(--sans);cursor:pointer;flex:none;transition:transform .5s var(--spring)}.dvback:active{transform:scale(.95);transition-duration:.1s}.dvback .ic{width:16px;height:16px}
+.dvday{display:flex;align-items:center;gap:7px;font-size:14px;min-width:0}.dvday .ic{width:16px;height:16px;color:var(--blue);flex:none}.dvday b{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>

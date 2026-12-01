@@ -28,7 +28,8 @@ ok(await ev(async()=>{const pl=PK.STARTERS[1],c=await PK.encode(pl),back=await P
 // add Coins to the group
 await go('group:'+gid);ok(await p.isVisible('.plgadd .pladd:has-text("Coins")'),T('group page lists plugins to add'));
 await p.click('.plgadd .pladd:has-text("Coins")');await W(900);
-ok(await ev(id=>route.k==='g'&&grp(id).plugins.length===1&&!!document.querySelector('#msgs .msg .pltag'),gid),T('Coins added, it says hello in #general as a plugin'));
+ok(await ev(id=>route.k==='group'&&grp(id).plugins.length===1,gid),T('Coins added, and you stay on the group page'));await go('g:'+gid);await W(500);
+ok(await ev(id=>route.k==='g'&&!!document.querySelector('#msgs .msg .pltag'),gid),T('Coins says hello in #general as a plugin'));
 await p.fill('#ci','/');await W(200);ok(await ev(()=>[...document.querySelectorAll('.cmdpop b')].map(b=>b.textContent).join()==='/coins,/top,/give'),T('typing / lists the commands'));
 await p.click('.cmdpop button:has-text("/coins")');ok(await ev(()=>document.querySelector('#ci').value==='/coins '),T('tap a command to use it'));
 await p.fill('#ci','Morning team');await p.press('#ci','Enter');await W(6500);
@@ -54,15 +55,15 @@ const before=await ev(([id,m])=>grp(id).plugins[0].store.m[m]?.coins||0,[gid,maj
 await ev(([id,m])=>{const c=S.chats.find(x=>x.kind==='group'&&x.with===id&&x.ch==='general');const msg={id:uid(),from:m,text:'Draft is up',at:Date.now()};c.msgs.push(msg);rxToggle(c,msg,'star')},[gid,maja]);await W(700);
 ok(await ev(([id,m,b])=>grp(id).plugins[0].store.m[m].coins===b+1,[gid,maja,before]),T('a star gives the author a coin'));
 // spotlight
-await ev(id=>plugAdd(id,'atelier.spotlight'),gid);await W(800);await p.fill('#ci','/leader');await p.press('#ci','Enter');await W(1000);
+await ev(id=>plugAdd(id,'atelier.spotlight'),gid);await W(800);await go('g:'+gid);await W(400);await p.fill('#ci','/leader');await p.press('#ci','Enter');await W(1000);
 ok(await ev(id=>{const g=grp(id),r=g.roles.find(x=>x.name==='Leader');return r&&Object.values(g.mroles).some(L=>L.includes(r.id))},gid),T('Spotlight picks a leader and gives the Leader role'));
 await p.fill('#ci','/leader');await p.press('#ci','Enter');await W(900);ok(await p.isVisible('.msg .plw >> text=We already have a leader today'),T('Spotlight waits a day'));
 // welcome
-await ev(id=>plugAdd(id,'atelier.welcome'),gid);await W(700);
+await ev(id=>plugAdd(id,'atelier.welcome'),gid);await W(700);await go('g:'+gid);await W(400);
 await ev(id=>{const g=grp(id),p=S.people.find(x=>!g.members.includes(x.id))||(S.people.push({id:'zz',name:'Zoe Novak',bot:true,tone:'warm',role:'Tester'}),S.people.find(x=>x.id==='zz'));g.members.push(p.id);gRolesFix(g);plugOnJoin(g,[p.id])},gid);await W(900);
 ok(await ev(()=>[...document.querySelectorAll('.msg .plw')].some(x=>/Welcome to .*, Zoe/.test(x.textContent))),T('Welcome greets a new member'));
 // file helper
-await ev(id=>plugAdd(id,'atelier.files'),gid);await W(700);await p.click('.composer [aria-label="Share"]');await W(400);await p.setInputFiles('#sh_doc',D+'/t.pdf');await W(1600);
+await ev(id=>plugAdd(id,'atelier.files'),gid);await W(700);await go('g:'+gid);await W(400);await p.click('.composer [aria-label="Share"]');await W(400);await p.setInputFiles('#sh_doc',D+'/t.pdf');await W(1600);
 ok(await ev(()=>[...document.querySelectorAll('.msg .plw')].some(x=>/t\.pdf: PDF/.test(x.textContent))),T('File helper describes the file'));
 ok(await ev(id=>{const c=S.chats.find(x=>x.kind==='group'&&x.with===id&&x.ch==='files');return c&&c.msgs.some(m=>m.from==='pl'&&m.att&&m.att.title==='t.pdf')},gid),T('and files a copy in #files'));
 await p.screenshot({path:D+'/shots/plugchat-'+theme+'.png'});
@@ -70,7 +71,7 @@ await p.screenshot({path:D+'/shots/plugchat-'+theme+'.png'});
 const code="on('command', {name:'roll'}, a => {\n  const n = a.random('dice', 1, 6)\n  a.add('rolls', 1)\n  a.reply('{user} rolled {dice}. Rolls: {rolls}')\n})\non('command', {name:'spin'}, a => { while(true){} })";
 await ev(c=>{_plPend=PK.clean({f:'atelier-plugin',v:1,id:'t.roll',name:'Dice',desc:'Rolls',mode:'code',code:c,pic:{k:'bolt'}});go('plugin:t.roll')},code);await W(400);
 ok(await p.isVisible('.plhero .btn:has-text("Add to this phone")'),T('a scanned plugin waits for you to add it'));await p.click('.plhero .btn:has-text("Add to this phone")');await W(400);
-await ev(id=>plugAdd(id,'t.roll'),gid);await W(900);await p.fill('#ci','/roll');await p.press('#ci','Enter');await W(1500);
+await ev(id=>plugAdd(id,'t.roll'),gid);await W(900);await go('g:'+gid);await W(400);await p.fill('#ci','/roll');await p.press('#ci','Enter');await W(1500);
 ok(await ev(()=>[...document.querySelectorAll('.msg .plw')].some(x=>/Nejc rolled [1-6]\. Rolls: 1/.test(x.textContent))),T('coded plugins run in their sealed box'));
 const t0=Date.now();await p.fill('#ci','/spin');await p.press('#ci','Enter');await W(2600);
 ok(await ev(id=>/too long/.test(grp(id).plugins.find(i=>i.pid==='t.roll').err||''),gid)&&Date.now()-t0<6000,T('a plugin that never stops is stopped, the app keeps going'));
@@ -94,7 +95,7 @@ ok(await ev(id=>{const g=grp(id),i=g.plugins.find(x=>x.pid===PK.privId('atelier.
 ok(await ev(id=>!S.plugins.some(x=>x.id===PK.privId('atelier.welcome',id)),gid),T('an edit past the limits is refused'));
 await go('g:'+gid);await W(400);await p.fill('#ci','/coins');await p.press('#ci','Enter');await W(900);ok(await ev(()=>[...document.querySelectorAll('.plw .plwv span')].some(x=>x.textContent==='rocks')),T('the private edit runs: rocks, not coins'));
 // bots: Guard in the member list, blurring, pop-ups, on and off
-await ev(id=>plugAdd(id,'atelier.guard'),gid);await W(800);ok(await ev(id=>{const h=botRows(G(id));return/Kind words/.test(h)&&/One language/.test(h)&&/Tidy/.test(h)},gid),T('bots show under Bots in the member list'));
+await ev(id=>plugAdd(id,'atelier.guard'),gid);await W(800);await go('g:'+gid);await W(400);ok(await ev(id=>{const h=botRows(G(id));return/Kind words/.test(h)&&/One language/.test(h)&&/Tidy/.test(h)},gid),T('bots show under Bots in the member list'));
 await p.fill('#ci','you are stupid');await p.press('#ci','Enter');await W(1100);ok(await ev(()=>!!document.querySelector('.mtx.mw .bw')&&!!document.querySelector('.mmod')),T('a bot blurs unkind words'));
 ok(await ev(()=>[...document.querySelectorAll('.who .pltag.bot, .plw .pltag.bot')].length>0),T('bots post as themselves, marked Bot'));await p.screenshot({path:D+'/shots/bots-'+theme+'.png'});
 await ev(()=>plugPop({style:'prize',pic:'spark',title:'A six',text:'Nejc, that is the top roll.',button:'Nice',tone:'violet',confetti:true},{name:'Dice',pic:{k:'spark'}}));await W(700);ok(await p.isVisible('.plpopw .plpop h2'),T('a designed pop-up from a plugin'));await p.screenshot({path:D+'/shots/popup-'+theme+'.png'});
@@ -114,7 +115,7 @@ await ev(()=>{_plF='code';render()});await W(300);ok(await ev(()=>{const L=[...d
 await go('plugin:hub.one');await p.click('.pllike');await W(300);ok(await ev(()=>!!S.plLikes['hub.one']&&JSON.parse(localStorage.getItem('atelier-plugin-stats'))['hub.one'].likes===1&&JSON.parse(localStorage.getItem('atelier-plugin-stats'))['hub.one'].installs===1),T('likes and installs are shared with the hub'));
 await ev(()=>localStorage.setItem('atelier-builder',JSON.stringify({acc:S.me.acc,name:'Nejc',np:120,dp:900,pub:2,at:Date.now()})));await go('plugins');ok(await ev(()=>/120/.test(document.querySelector('.plnp').textContent)&&/900/.test(document.querySelector('.plnp').textContent)),T('node points and developer points from the hub'));
 // a coded starter in the sealed box, and a designed widget with a button
-await ev(id=>plugAdd(id,'atelier.poll'),gid);await W(600);await go('g:'+gid);await W(400);await p.fill('#ci','/poll Lunch? | Pizza | Soup');await p.press('#ci','Enter');await W(2200);
+await ev(id=>plugAdd(id,'atelier.poll'),gid);await W(600);await go('g:'+gid);await W(400);await go('g:'+gid);await W(400);await p.fill('#ci','/poll Lunch? | Pizza | Soup');await p.press('#ci','Enter');await W(2200);
 ok(await ev(()=>[...document.querySelectorAll('.plw')].some(x=>/Pizza/.test(x.textContent)&&x.querySelectorAll('.plwr div').length===2)),T('a coded plugin runs: a poll widget'));
 await ev(id=>{const c=S.chats.find(x=>x.kind==='group'&&x.with===id&&x.ch==='general');const m={id:uid(),from:'pl',pl:{id:'atelier.coins',name:'Coins',pic:{k:'coin'}},text:'',card:{title:'Balance',value:'10',unit:'coins',tone:'yellow',design:JSON.stringify({bg:'glow',tone2:'blue',align:'center',buttons:[{t:'See coins',do:'cmd',v:'/coins'}]})},at:Date.now()};c.msgs.push(m);appendMsgs(c)},gid);await W(500);
 ok(await p.isVisible('.plw.dz.bg-glow .plwbt button'),T('a designed widget with a button'));await p.screenshot({path:D+'/shots/designed-'+theme+'.png'});

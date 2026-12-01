@@ -32,7 +32,7 @@ const SHARE_USE={deck:'share',photo:'photo',doc:'file_share',focus:'share',day:'
 function sendMsg(c,text,att){if(!text.trim()&&!att)return;const m={id:uid(),from:'me',text:text.trim(),att,at:Date.now()};c.msgs.push(m);c.read=Date.now();use('msg');if(att&&SHARE_USE[att.kind])use(SHARE_USE[att.kind]);
  led(att?'share':'msg',`${att?'Shared '+(att.kind==='photo'?'a photo':att.title)+' with':'Message to'} ${convoName(c)}`,{ref:'c:'+c.id});save();if(!(m.text.startsWith('/')&&typeof plugHasCmds==='function'&&plugHasCmds(c)))botReply(c,text,att);if(typeof plugOnMsg==='function')plugOnMsg(c,m);return m}
 /* share something into a conversation, from anywhere in the app */
-function shareTo(att,after){if(isWidget(att))return openWidget(null,att.kind,att,after);pickConvo(c=>{sendMsg(c,'',att);toast('Shared with '+convoName(c));if(after)after(c);else go('c:'+c.id)},'Share with')}
+function shareTo(att,after){if(isWidget(att))return openWidget(null,att.kind,att,after);pickConvo(c=>{sendMsg(c,'',att);toast('Shared with '+convoName(c));if(after)after(c);else if(onChat(c))appendMsgs(c)},'Share with')}
 const pctOf=p=>Math.round(progOf(p)*100);
 function attHtml(c,m){const a=m.att;if(!a)return'';const k=a.kind;if(isWidget(a))return widgetHTML(a,false,c,m);
  if(k==='note')return`<a class="att" href="#note:${a.id}">${noteGlyph()}<div><b>${esc(a.title)}</b><span>Note</span></div></a>`;
@@ -77,7 +77,7 @@ function msgActions(cid,mid){const c=S.chats.find(x=>x.id===cid),m=c?.msgs.find(
  if(typeof rxBind==='function')rxBind(cid,mid);
  $('#maPin').onclick=()=>{if(m.pin)delete m.pin;else{m.pin=Date.now();use('pin')}save();closeSheet();render();toast(m.pin?'Pinned':'Unpinned')};
  const cp=$('#maCopy');if(cp)cp.onclick=()=>{try{navigator.clipboard.writeText(m.text)}catch(e){}closeSheet();toast('Copied')};
- $('#maFwd').onclick=()=>{closeSheet();setTimeout(()=>pickConvo(t=>{sendMsg(t,m.text,m.att?{...m.att}:undefined);toast('Forwarded to '+convoName(t));go('c:'+t.id)},'Forward to'),220)};
+ $('#maFwd').onclick=()=>{closeSheet();setTimeout(()=>pickConvo(t=>{sendMsg(t,m.text,m.att?{...m.att}:undefined);toast('Forwarded to '+convoName(t));if(onChat(t))appendMsgs(t)},'Forward to'),220)};
  const dl=$('#maDel');if(dl)dl.onclick=()=>{closeSheet();setTimeout(()=>ask('Delete this message?',()=>{c.msgs=c.msgs.filter(x=>x.id!==mid);dropBlob(m.att)}),220)}}
 /* a shared photo or file is removed from the device once no message uses it any more */
 function dropBlob(a){if(!a||!a.fid||!['photo','doc'].includes(a.kind))return;if(S.chats.some(c=>c.msgs.some(x=>x.att&&x.att.fid===a.fid)))return;IDB.del(a.fid).catch(()=>{});const u=BURL.get(a.fid);if(u){BURL.delete(a.fid);try{URL.revokeObjectURL(u)}catch(e){}}}
@@ -87,7 +87,7 @@ async function viewAtt(cid,mid){const c=S.chats.find(x=>x.id===cid),m=c?.msgs.fi
  <p class="sub center">${esc(person(m.from)?.name||'')} · ${fmtDay(m.at)} ${tHM(m.at)}${a.size?' · '+fmtSize(a.size):''}</p>
  ${a.kind!=='photo'?`<a class="btn primary full" href="${u}" target="_blank" rel="noopener">${ic('arrow')} Open</a>`:''}<a class="btn ${a.kind==='photo'?'primary ':''}full" href="${u}" download="${esc(a.title)}">${ic('download')} Save</a><button class="btn full" id="vaPin">${ic('pin')} ${m.pin?'Unpin':'Pin'}</button><button class="btn full" id="vaFwd">${ic('share')} Forward</button></div>`);
  $('#vaPin').onclick=()=>{if(m.pin)delete m.pin;else{m.pin=Date.now();use('pin')}save();closeSheet();render()};
- $('#vaFwd').onclick=()=>{closeSheet();setTimeout(()=>pickConvo(t=>{sendMsg(t,'',{...a});go('c:'+t.id)},'Forward to'),220)}}
+ $('#vaFwd').onclick=()=>{closeSheet();setTimeout(()=>pickConvo(t=>{sendMsg(t,'',{...a});toast('Forwarded to '+convoName(t));if(onChat(t))appendMsgs(t)},'Forward to'),220)}}
 /* the share sheet: device photos and files, plus everything Atelier knows about your work */
 /* the share sheet: Atelier widgets first, then plain photos, files and notes */
 function attachSheet(cid){const c=S.chats.find(x=>x.id===cid);if(!c)return;
@@ -129,7 +129,7 @@ function activeProj(ps){const act=ps.filter(p=>pctOf(p)<100),done=ps.length-act.
 function pPerson(pid){const p=person(pid);if(!p||pid==='me')return redirect('people');const c=S.chats.find(x=>x.kind==='dm'&&x.with===pid),gs=S.groups.filter(g=>g.members.includes(pid)),ps=S.projects.filter(x=>projMembers(x).includes(pid));
  const back=c&&window._fromHash==='c:'+c.id?'c:'+c.id:'people';
  return`<div class="page">${header(esc(p.name),{sub:p.bot?'Teammate bot':'Teammate',back,right:p.bot?`<button class="btn sm" onclick="botForm('${pid}')">${ic('edit')} Edit</button>`:''})}
- <div class="card pphero">${avatar(p,84)}<div class="grow"><h2>${esc(p.name)}</h2><div class="sub">${esc(p.role||'')}</div><div class="row wrap mt"><button class="btn primary sm" onclick="const c=ensureDM('${pid}');save();go('c:'+c.id)">${ic('chat')} Message</button><button class="btn sm" onclick="const c=ensureDM('${pid}');save();openWidget(c.id,'day',null,()=>go('c:'+c.id))">${ic('sun')} Share my day</button></div></div></div>
+ <div class="card pphero">${avatar(p,84)}<div class="grow"><h2>${esc(p.name)}</h2><div class="sub">${esc(p.role||'')}</div><div class="row wrap mt"><button class="btn primary sm" onclick="const c=ensureDM('${pid}');save();go('c:'+c.id)">${ic('chat')} Message</button><button class="btn sm" onclick="const c=ensureDM('${pid}');save();openWidget(c.id,'day',null,()=>toast('Shared with '+convoName(c)))">${ic('sun')} Share my day</button></div></div></div>
  ${quoteOf(p)?`<div class="proq">${quoteCard(quoteOf(p),p.name)}</div>`:''}
  <section><div class="sh"><h2>Groups together</h2><span class="sub">${gs.length}</span></div>${gs.length?`<div class="card list">${gs.map(g=>`<a class="li" href="#group:${g.id}">${gAv(g)}<div class="grow"><div class="t">${esc(g.name)}</div><div class="sub sm">${gKind(g)} · ${plural(g.members.length,'member')}</div></div>${ic('chevr')}</a>`).join('')}</div>`:`<div class="card emptyrow sub">No groups together yet.</div>`}</section>
  <section><div class="sh"><h2>Projects together</h2></div>${activeProj(ps)}</section>

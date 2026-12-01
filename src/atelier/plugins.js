@@ -42,7 +42,7 @@ function hubMark(s=40){return`<svg class="hubm" viewBox="0 0 56 56" width="${s}"
 /* ---- getting plugins onto the phone ---- */
 let _plErr='';
 async function plugOpenCode(text){if(/ATL1[zr]/.test(text)){toast('That is an account link. Scan it with Atelier Plugins on a computer.');return false}if(/ATK1[zr]/.test(text)){try{const B=await PK.decodeBundle(text);plugTakeMany(B.plugins,B.from);use('plugin_scan');go('plugins');return true}catch(e){toast(e.message||'That code did not work');return false}}try{const pl=await PK.decode(text);_plPend=pl;_plErr=plugCheck(pl);use('plugin_scan');go('plugin:'+pl.id);return true}catch(e){toast(e.message||'That code did not work');return false}}
-function plugInstall(){const pl=_plPend;if(!pl)return;if(pl.priv){const e=plugCheck(pl);if(e){_plErr=e;toast(e);render();return}_plPend=null;plugApplyPriv(pl);go('group:'+pl.priv.gid);return}plugKeep(pl,'a code');_plPend=null;use('plugin_add');led('plugin',`Added the plugin ${pl.name}`,{ref:'plugin:'+pl.id});save();render();burst('var(--accent)');toast(pl.name+' is on this phone')}
+function plugInstall(){const pl=_plPend;if(!pl)return;if(pl.priv){const e=plugCheck(pl);if(e){_plErr=e;toast(e);render();return}_plPend=null;plugApplyPriv(pl);render();return}plugKeep(pl,'a code');_plPend=null;use('plugin_add');led('plugin',`Added the plugin ${pl.name}`,{ref:'plugin:'+pl.id});save();render();burst('var(--accent)');toast(pl.name+' is on this phone')}
 function plugScan(){let stop=null;const col=PK.collector();
  openModal(`<div class="sheet plscan" role="dialog" aria-modal="true" aria-label="Scan a plugin"><div class="sheet-h"><h2>Scan a plugin</h2><button class="icon-btn" data-close aria-label="Close">${ic('close')}</button></div>
  <div class="plcam"><video id="plV" playsinline muted></video><canvas id="plC" hidden></canvas><div class="plframe"><i></i><i></i><i></i><i></i></div><div class="plcamhint" id="plH">Point the camera at the code in Atelier Plugins</div></div>
@@ -66,10 +66,10 @@ function plugRemove(id){ask('Remove this plugin from the phone? It also leaves e
 /* ---- plugins in a group ---- */
 function plugToGroup(id){const gs=S.groups.map(gFix).filter(g=>can(g,'manage'));if(!gs.length){toast('Make a group first, or ask its owner');return}
  pickList('Add to a group',gs.map(g=>({id:g.id,html:`${gAv(g,'sm')}<div class="grow"><div class="t">${esc(g.name)}</div><div class="sub sm">${(g.plugins||[]).some(i=>i.pid===id)?'Already added':plugOf(id)?.priv&&plugOf(id).priv.gid!==g.id?'Private to another group':plural((g.plugins||[]).length,'plugin')}</div></div>`})),gid=>{closeSheet();plugAdd(gid,id)},'')}
-function plugAdd(gid,pid){const g=G(gid),pl=plugOf(pid);if(!g||!pl)return;if(pl.priv&&pl.priv.gid!==gid){toast(`${pl.name} is private to ${pl.priv.gname||'another group'}`);return}g.plugins=g.plugins||[];if(g.plugins.some(i=>i.pid===pid)){go('group:'+gid);return}
+function plugAdd(gid,pid){const g=G(gid),pl=plugOf(pid);if(!g||!pl)return;if(pl.priv&&pl.priv.gid!==gid){toast(`${pl.name} is private to ${pl.priv.gname||'another group'}`);return}g.plugins=g.plugins||[];if(g.plugins.some(i=>i.pid===pid)){toast(pl.name+' is already in '+g.name);return}
  if(pl.starter&&!(S.plugins||[]).some(p=>p.id===pid)){S.plugins=S.plugins||[];S.plugins.push(JSON.parse(JSON.stringify(pl)))}
  const inst={id:'i'+uid(),pid,on:true,store:{},at:Date.now()};g.plugins.push(inst);plugStat(pid,'adds');use('plugin_use');led('plugin',`${pl.name} works in ${g.name} now`,{ref:'group:'+g.id});save();toast(pl.name+' added to '+g.name);
- plugFireInst(g,inst,{k:'install',user:plugMe(g)});go('g:'+g.id)}
+ plugFireInst(g,inst,{k:'install',user:plugMe(g)});render()}
 function plugToggle(gid,iid,on){const g=G(gid),i=(g.plugins||[]).find(x=>x.id===iid);if(!i)return;i.on=on;save();toast(on?'On':'Off')}
 function plugDrop(gid,iid){const g=G(gid);ask('Remove this plugin from the group? Its values, like coins, go too.',()=>{g.plugins=(g.plugins||[]).filter(x=>x.id!==iid)},'Remove')}
 function plugGroupHtml(g){const L=(g.plugins||[]).map(i=>({i,pl:plugOf(i.pid)})).filter(x=>x.pl),mg=can(g,'manage');

@@ -22,7 +22,7 @@ async function matOpen(id){const m=(S.materials||[]).find(x=>x.id===id);if(!m)re
  <button class="btn full" id="mSend">${ic('send')} Send in chat</button><button class="btn full" id="mDel" style="color:var(--red)">${ic('trash')} Delete</button></div>`);
  $$('[data-mt]').forEach(b=>b.onclick=()=>{m.tag=b.dataset.mt;save();$$('[data-mt]').forEach(x=>x.classList.toggle('on',x===b));if(route.k==='flow'||route.k==='materials')render()});
  $('#mSend').onclick=()=>{closeSheet();setTimeout(()=>pickConvo(async c=>{let b=null;try{b=await IDB.get(m.fid)}catch(e){}if(!b){toast('This file is not on this device');return}const fid='c'+uid();try{await IDB.put(fid,b)}catch(e){toast('Could not send');return}
-  sendMsg(c,'',{kind:k==='image'?'photo':'doc',fid,title:m.name,type:m.type,size:m.size});go('c:'+c.id)}),220)};
+  sendMsg(c,'',{kind:k==='image'?'photo':'doc',fid,title:m.name,type:m.type,size:m.size});toast('Sent to '+convoName(c))}),220)};
  $('#mDel').onclick=()=>{closeSheet();setTimeout(()=>ask(`Delete ${m.name.replace(/[<>]/g,'')}?`,()=>{IDB.del(m.fid).catch(()=>{});S.materials=S.materials.filter(x=>x.id!==m.id)}),220)}}
 function pMaterials(){const q=FL.mq.toLowerCase(),tags=[...new Set((S.materials||[]).map(m=>m.tag).filter(Boolean))];let L=(S.materials||[]).filter(m=>(FL.mt==='all'||(FL.mt==='none'?!m.tag:m.tag===FL.mt))&&(!q||(m.name+' '+(m.tag||'')).toLowerCase().includes(q)));
  after(()=>{const s=$('#mq');if(s)s.oninput=()=>{FL.mq=s.value;clearTimeout(s._t);s._t=setTimeout(()=>{const p=s.selectionStart;render();const n=$('#mq');n.focus();try{n.setSelectionRange(p,p)}catch(e){}},200)};$$('[data-mf]').forEach(b=>b.onclick=()=>{FL.mt=b.dataset.mf;render()})});

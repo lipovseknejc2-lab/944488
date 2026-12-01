@@ -356,7 +356,7 @@ await p.setInputFiles('#obF input[type=file]',[]).catch(()=>{});
  await r.click('.rdone .btn:has-text("Back to the deck")');await Z(500);ok(await E(()=>/Nothing is due/.test(document.querySelector('.dhero').textContent)),'deck says when the next card comes back');
  await r.click('.dhero .btn.primary');await Z(500);ok(await E(()=>REV.practise&&REV.q.length===4&&REV.i===0),'practise all when nothing is due');await G('deck:'+did);
  // share, Today, subjects, You
- await r.click('.ph [aria-label="Share deck"]');await Z(400);await r.click('#wSend');await Z(400);await r.click('.sheet [data-i] >> nth=0');await Z(700);ok(await E(()=>S.chats.some(c=>c.msgs.some(m=>m.att&&m.att.kind==='deck'&&m.att.count===4))&&!!document.querySelector('.msg .w-deck')),'share a deck in chat');
+ await r.click('.ph [aria-label="Share deck"]');await Z(400);await r.click('#wSend');await Z(400);await r.click('.sheet [data-i] >> nth=0');await Z(700);const shr=await E(()=>{const c=S.chats.find(c=>c.msgs.some(m=>m.att&&m.att.kind==='deck'&&m.att.count===4));return c&&{id:c.id,stay:route.k}});ok(shr&&shr.stay!=='c','sharing a deck keeps you where you are');await G('c:'+shr.id);await Z(500);ok(await E(()=>!!document.querySelector('.msg .w-deck')),'share a deck in chat');
  await E(i=>{deck(i).cards[0].due=today()},did);await G('today');ok(await E(()=>{const s=document.querySelector(space()==='student'?'.shero':'.studyrow');return s&&/1 card to review/.test(s.textContent)&&/Chemistry exam in 3 days/.test(s.textContent)}),'Today shows cards to review and the next exam');
  await E(()=>{S.focus.sessions.push({at:Date.now()-3600e3,end:Date.now(),mins:35,mode:'study',label:'Chemistry'});save()});await G('study');
  ok(await E(()=>[...document.querySelectorAll('.srow')].some(s=>/Chemistry/.test(s.textContent)&&/35/.test(s.textContent))),'time per subject this week');
@@ -385,7 +385,7 @@ await p.setInputFiles('#obF input[type=file]',[]).catch(()=>{});
  ok(await E(()=>window._tg===document.querySelector('#tabs .tabglow')&&window._ta===document.querySelector('#tabs a')),'the tab bar is not rebuilt when a reply arrives');
  ok(await E(()=>{const b=document.querySelector('#tabs a[data-tab=chat] .badge');return!b.hidden&&+b.textContent>=1&&b.classList.contains('pop')}),'the unread badge pops in');
  await G('you');await r.click('.spseg [data-sp=work]');await Z(900);
- ok(await E(()=>S.settings.space==='work'&&[...document.querySelectorAll('#tabs a span')].map(s=>s.textContent).join()==='Today,Focus,Flow,Chat,You'&&route.k==='today'&&/Work/.test(document.querySelector('.shero').textContent)),'switch to the work space: work tabs and a work Today');
+ ok(await E(()=>S.settings.space==='work'&&[...document.querySelectorAll('#tabs a span')].map(s=>s.textContent).join()==='Today,Focus,Flow,Chat,You'&&route.k==='you'),'switch to the work space: work tabs, and you stay on You');await G('today');await Z(500);ok(await E(()=>/Work/.test(document.querySelector('.shero').textContent)),'a work Today');
  ok(await E(()=>S.usage.days[today()].space===1),'switching space uses a knot');
  await G('you');await r.click('.spseg [data-sp=student]');await Z(700);
  // logo

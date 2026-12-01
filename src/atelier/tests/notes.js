@@ -97,6 +97,7 @@ await go('note:'+oid);await W(300);ok(await ev(id=>{const B=note(id).board;retur
 // widget in chat
 await go('note:'+nid);await p.click('.neh [aria-label="Send as a widget"]');await W(500);ok(await p.isVisible('.wstage .w-note .nmini'),T('note widget preview'));
 await p.click('#wSend');await W(500);await p.click('.sheet [data-c] >> nth=0').catch(async()=>{await p.click('.sheet .li >> nth=0')});await W(900);
+ok(await ev(()=>route.k==='note'),T('sending the widget keeps you on the note'));const wc=await ev(()=>S.chats.find(c=>c.msgs.some(m=>m.att&&m.att.kind==='note'))?.id);await go('c:'+wc);await W(500);
 ok(await ev(()=>route.k==='c'&&!!document.querySelector('.msg .w-note')),T('note widget sent to chat'));
 await p.click('.msg .w-note .nmini >> nth=-1');await W(700);ok(await ev(()=>{const m=[...document.querySelectorAll('.msg .w-note .nmini')].pop();return m.classList.contains('wexpd')&&m.offsetHeight>180}),T('tap opens the whole note in chat'));
 const ck0=await ev(id=>note(id).board.blocks.find(b=>b.t==='check').items[1].on,nid);

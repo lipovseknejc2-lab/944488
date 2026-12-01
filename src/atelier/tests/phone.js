@@ -20,7 +20,7 @@ async function run(name,url,frameSel,block){const b=await chromium.launch();cons
  ok(!(await F.locator('.prof .vpill').count())&&!/encrypt/i.test(await F.locator('#view').textContent()),name+': no encryption notes on show');
  ok(await F.locator('#tabs a:has-text("Flow")').isVisible()&&!(await F.locator('#tabs a:has-text("Notes")').count()),name+': a student gets the Flow tab');
  await F.locator('#tabs a:has-text("Flow")').tap();await W(500);ok(await F.locator('.ph .eyebrow:has-text("Study flow")').isVisible()&&await F.locator('.sttiles').isVisible(),name+': Study flow holds study');
- await F.locator('#tabs a:has-text("You")').tap();await W(500);await F.locator('.spseg [data-sp=work]').tap();await W(900);ok(await F.locator('#tabs a:has-text("Flow")').isVisible()&&await F.locator('.shero').isVisible(),name+': switch to the work space');
+ await F.locator('#tabs a:has-text("You")').tap();await W(500);await F.locator('.spseg [data-sp=work]').tap();await W(900);await F.locator('#tabs a:has-text("Today")').tap();await W(700);ok(await F.locator('#tabs a:has-text("Flow")').isVisible()&&await F.locator('.shero').isVisible(),name+': switch to the work space');
  for(const [tab,check] of [['Focus','.clockwrap'],['Flow','.fmake'],['Chat','.ctabs'],['You','.knotsum'],['Today','.ttl']]){
   await F.locator(`#tabs a:has-text("${tab}")`).tap();await W(600);ok(await F.locator(check).first().isVisible(),`${name}: tab ${tab} opens`)}
  await F.locator('.thav').tap();await W(500);ok(await F.locator('.knotsum').isVisible(),name+': avatar opens account');

@@ -1013,7 +1013,6 @@ a.card:active,.card[onclick]:active,.li:active,.plcard:active,.wdg:active,.gpk:a
  .btn:hover{box-shadow:0 6px 16px -10px color-mix(in srgb,var(--text) 35%,transparent)}}
 /* glass: a brighter top edge, a hairline ring and a warm layered shadow */
 .card{box-shadow:inset 0 1px 0 var(--gl-hi),inset 0 0 0 .5px color-mix(in srgb,var(--text) 3%,transparent),0 1px 1px color-mix(in srgb,var(--text) 4%,transparent),var(--sh)}
-.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb,var(--gl-hi) 40%,transparent),transparent 38%);opacity:.55;mix-blend-mode:soft-light}
 .sheet{box-shadow:inset 0 1px 0 var(--gl-hi),0 -24px 70px -10px rgba(0,0,0,.22)}
 /* sheets settle with a small overshoot and leave quickly */
 @keyframes sheetUp{0%{transform:translateY(100%)}68%{transform:translateY(-1.4%)}100%{transform:none}}
@@ -1028,6 +1027,22 @@ a.card:active,.card[onclick]:active,.li:active,.plcard:active,.wdg:active,.gpk:a
 .wdg{will-change:transform}.wdg:active{transform:scale(.97) translateY(1px)}
 /* reduced motion: everything holds still */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ===== staying on the screen =====
+   A render on the same page (after an action) keeps the page still: no entrance replay, no redrawn underline. */
+#view.stay .page>*,#view.stay .page .stg>*,#view.stay .emptyart .fig path{animation:none}
+#view.stay .uline path{animation:none;stroke-dashoffset:0}
+/* ===== the selected day: a clear ring that follows your tap ===== */
+.wday b{position:relative}
+.wday.today b{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px color-mix(in srgb,var(--text) 28%,transparent)}
+.wday.sel b,.wday.sel b.has{transform:scale(1.12);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--text),0 8px 18px -8px color-mix(in srgb,var(--text) 35%,transparent)}
+.wday.sel.just b{animation:wsel .45s var(--spring)}
+.wday.today:not(.sel) span{color:var(--text)}
+.wday.sel span{color:var(--text)}
+@keyframes wsel{0%{transform:scale(.9)}60%{transform:scale(1.16)}100%{transform:scale(1.12)}}
+.dayview{display:flex;align-items:center;gap:10px;width:fit-content;max-width:calc(100% - 92px);margin:-6px 0 12px;padding:5px 14px 5px 5px;border-radius:99px;background:color-mix(in srgb,var(--blue) 10%,transparent);border:1px solid color-mix(in srgb,var(--blue) 22%,transparent);animation:rise .35s var(--ease)}
+.dvback{display:flex;align-items:center;gap:5px;min-height:34px;padding:0 12px 0 8px;border:none;border-radius:99px;background:var(--blue);color:#fff;font:650 13.5px var(--sans);cursor:pointer;flex:none;transition:transform .5s var(--spring)}.dvback:active{transform:scale(.95);transition-duration:.1s}.dvback .ic{width:16px;height:16px}
+.dvday{display:flex;align-items:center;gap:7px;font-size:14px;min-width:0}.dvday .ic{width:16px;height:16px;color:var(--blue);flex:none}.dvday b{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -1661,7 +1676,7 @@ async function blobURL(fid){if(BURL.has(fid))return BURL.get(fid);let b=null;try
 async function loadImgs(root){for(const im of (root||document).querySelectorAll('img[data-fid]:not([src])')){const box=im.closest('.aph,.mthumb');const u=await blobURL(im.dataset.fid);
  if(u){im.onload=()=>box&&box.classList.add('ld');im.src=u}else if(box)box.classList.add('miss')}}
 /* ---------- knots: every action is metered (tracking only, shown on the You page) ---------- */
-const ACT={signin:['Sign in','Account',1],note_new:['New note','Notes',3],note_edit:['Note edit','Notes',1],note_share:['Share','Notes',2],note_block:['Note part','Notes',1],note_view:['Open in chat','Notes',0],note_link:['Arrow','Notes',1],note_sketch:['Sketch','Notes',2],material:['Material','Flow',2],flow_open:['Flow','Flow',0],
+const ACT={signin:['Sign in','Account',1],day_pick:['Look at another day','Today',0],note_new:['New note','Notes',3],note_edit:['Note edit','Notes',1],note_share:['Share','Notes',2],note_block:['Note part','Notes',1],note_view:['Open in chat','Notes',0],note_link:['Arrow','Notes',1],note_sketch:['Sketch','Notes',2],material:['Material','Flow',2],flow_open:['Flow','Flow',0],
  msg:['Message','Chat',1],chat_new:['New conversation','Chat',2],group_new:['New group','Groups',5],group_edit:['Group change','Groups',1],channel_new:['New channel','Groups',3],plugin_scan:['Scan a plugin','Plugins',2],plugin_add:['Add a plugin','Plugins',4],plugin_link:['Connect your account','Plugins',2],plugin_private:['Private plugin update','Plugins',4],plugin_bot:['Bot on or off','Plugins',1],plugin_popup:['Plugin pop-up','Plugins',1],plugin_like:['Like a plugin','Plugins',1],plugin_button:['Plugin widget button','Plugins',1],plugin_use:['Plugin in a group','Plugins',3],plugin_run:['Plugin at work','Plugins',0],react:['Reaction','Chat',1],role_new:['New role','Groups',2],role_give:['Give a role','Groups',1],group_verify:['Verification request','Groups',4],group_join:['Join a group','Groups',3],idea_vote:['Vote','Groups',1],channel_open:['Open a channel','Groups',0],bot_new:['New teammate','Groups',3],
  project_new:['New project','Projects',6],task_new:['New task','Projects',2],task_move:['Task update','Projects',1],idea:['Idea','Projects',2],vote:['Vote','Projects',1],
  file:['File upload','Projects',4],board_save:['Drawing saved','Projects',3],inspo:['Inspiration','Projects',2],table_edit:['Table edit','Projects',1],
@@ -1745,7 +1760,7 @@ function render(){if(!S.me){$('#shell').classList.add('nologin');onboarding();re
  const V=$('#view'),y=fresh?0:scrollY;
  const P={flow:pFlow,materials:pMaterials,timetable:pTimetable,grades:pGrades,quiz:pQuiz,pulse:pPulse,rewards:pRewards,profile:pProfile,study:pStudy,deck:pDeck,review:pReview,person:pPerson,today:pToday,ledger:pLedger,focus:pFocus,notes:pNotes,note:pNote,projects:pProjects,project:pProject,board:pBoard,chat:pChat,c:pConvo,g:pServer,plugins:pPlugins,plugin:pPlugin,groups:pGroups,group:pGroup,people:pPeople,you:pYou,posters:pPosters,settings:pSettings}[route.k]||pToday;
  try{V.innerHTML=P(...route.a)||''}catch(e){console.error(e);V.innerHTML=`<div class="page">${empty('think','Something went wrong','This view could not be shown. Your work is safe.',`<a class="btn primary" href="#today">Back to Today</a>`)}</div>`}
- if(fresh){V.classList.remove('enter');void V.offsetWidth;V.classList.add('enter');scrollTo(0,0)}else scrollTo(0,y);
+ if(fresh){V.classList.remove('enter');void V.offsetWidth;V.classList.add('enter');scrollTo(0,0)}else{V.classList.remove('enter');V.classList.add('stay');scrollTo(0,y)}if(fresh)V.classList.remove('stay');
  nav();paintRail();countUp(V,fresh);if(fresh)stagger(V);if(V._after){const f=V._after;V._after=null;f()}miniTimer();loadImgs(V)}
 const after=f=>{$('#view')._after=f};
 addEventListener('hashchange',()=>{let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}if(h&&h!==_hash){_hash=h;render()}});
@@ -1829,13 +1844,13 @@ let selDay=null;
 function dayColor(d){const L=S.ledger.filter(x=>isoD(new Date(x.at))===d);if(!L.length)return null;const cnt={};L.forEach(x=>cnt[x.k]=(cnt[x.k]||0)+1);const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0][0];return(LK[top]||LK.note)[1]}
 function weekRow(){const n=new Date(),dow=(n.getDay()+6)%7,mon=new Date(n);mon.setDate(n.getDate()-dow);const t=today(),sel=selDay||t,planned=new Set(S.agenda.map(a=>a.d));
  return`<div class="week">${[0,1,2,3,4,5,6].map(i=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const iso=isoD(d),c=dayColor(iso),fut=iso>t;
-  return`<button class="wday ${iso===t?'today':''} ${iso===sel?'sel':''} ${fut?'fut':''}" data-day="${iso}" aria-label="${d.toDateString()}${planned.has(iso)?', planned':''}"><span>${'MTWTFSS'[i]}</span><b style="${c?`--dc:${c}`:''}" class="${c?'has':''}">${d.getDate()}</b><i class="agdot ${planned.has(iso)?'on':''}"></i></button>`}).join('')}</div>`}
+  return`<button class="wday ${iso===t?'today':''} ${iso===sel?'sel':''} ${iso===window._wjust?'just':''} ${fut?'fut':''}" data-day="${iso}" aria-label="${d.toDateString()}${planned.has(iso)?', planned':''}"><span>${'MTWTFSS'[i]}</span><b style="${c?`--dc:${c}`:''}" class="${c?'has':''}">${d.getDate()}</b><i class="agdot ${planned.has(iso)?'on':''}"></i></button>`}).join('')}</div>`}
 /* agenda: plan any day in a few lines, tick things off, keep it private or share it */
 const agendaOf=d=>[...S.agenda.filter(a=>a.d===d),...(typeof classItems==='function'?classItems(d):[])].sort((a,b)=>(a.t||'99')<(b.t||'99')?-1:(a.t||'99')>(b.t||'99')?1:a.at-b.at);
 function agendaHTML(d){const A=agendaOf(d),now=tHM(Date.now()),nx=d===today()?A.find(a=>!a.done&&(!a.t||a.t>=now)):null,dn=A.filter(a=>a.done).length;
  return`<section class="agsec"><div class="sh"><h2>Agenda</h2><span class="sub">${A.length?plural(A.length,'item'):d===today()?'today':fmtDay(new Date(d+'T12:00').getTime())}</span></div>
  <div class="card agenda">${A.length?`${A.map(a=>a.virtual?`<div class="agi cls ${a.done?'done':''} ${nx===a?'next':''}" style="--cc:${a.col}"><span class="agt">${esc(a.t)}</span><span class="agc agcls">${ic('cap',2)}</span><button class="agb grow" onclick="TT.day=${wdOf(a.d)};go('timetable')"><span class="t">${esc(a.title)}</span><span class="sub sm">Class · ${esc(a.t)} to ${esc(a.end)}${a.note?' · '+esc(a.note):''}</span></button>${nx===a?'<span class="pill st-doing">Next</span>':''}</div>`:`<div class="agi ${a.done?'done':''} ${nx===a?'next':''}"><span class="agt">${esc(a.t||'Anytime')}</span><button class="agc" onclick="agendaToggle('${a.id}')" aria-label="${a.done?'Mark not done':'Mark done'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M6.5 12.5L10.2 16L17.5 8"/></svg></button><button class="agb grow" onclick="agendaForm('${d}','${a.id}')"><span class="t">${esc(a.title)}</span>${a.note||a.pid&&proj(a.pid)?`<span class="sub sm">${esc([a.pid&&proj(a.pid)?.name,a.note].filter(Boolean).join(' · '))}</span>`:''}</button>${nx===a?'<span class="pill st-doing">Next</span>':''}</div>`).join('')}
- <div class="agacts"><button class="btn sm" onclick="agendaForm('${d}')" aria-label="Add to agenda">${ic('plus',2)} Add</button><button class="btn sm ghost" onclick="shareTo(agendaAtt('${d}'),c=>go('c:'+c.id))" aria-label="Share agenda">${ic('share')} Share</button></div>
+ <div class="agacts"><button class="btn sm" onclick="agendaForm('${d}')" aria-label="Add to agenda">${ic('plus',2)} Add</button><button class="btn sm ghost" onclick="shareTo(agendaAtt('${d}'))" aria-label="Share agenda">${ic('share')} Share</button></div>
  <div class="agfoot"><div class="pbar"><i style="width:${A.length?Math.round(dn/A.length*100):0}%"></i></div><span class="sub sm">${dn} of ${A.length} done · only you see it until you share</span></div>`
  :`<div class="agempty">${figure('write',{draw:true})}<div><p class="hand">${d>today()?'Plan ahead.':'Plan the day in three lines.'}</p><button class="btn primary sm" onclick="agendaForm('${d}')" aria-label="Add to agenda">${ic('plus',2)} Add to agenda</button></div></div>`}</div></section>`}
 function agendaForm(d,id){const a=id?S.agenda.find(x=>x.id===id):null;d=a?.d||d||selDay||today();
@@ -1854,10 +1869,11 @@ function ledgerItem(x){const [i,c]=LK[x.k]||LK.note;const lk=x.ref?` onclick="go
 function pToday(){const g=greet(),nm=S.me.name.split(' ')[0],d=selDay||today(),L=S.ledger.filter(x=>isoD(new Date(x.at))===d).reverse(),run=S.focus.run;
  const mi=Math.floor(Date.now()/864e5)%MOTD.length,ups=S.chats.filter(c=>unreadOf(c));
  const open=S.projects.flatMap(p=>(p.tasks||[]).filter(t=>t.st!=='done'&&(t.who==='me'||!t.who)).map(t=>({t,p}))).slice(0,4);
- after(()=>{$$('[data-day]').forEach(b=>b.onclick=()=>{selDay=b.dataset.day===today()?null:b.dataset.day;render()})});
+ after(()=>{$$('[data-day]').forEach(b=>b.onclick=()=>{selDay=b.dataset.day===today()?null:b.dataset.day;window._wjust=b.dataset.day;use('day_pick');render();window._wjust=null})});
  return`<div class="page today">
  <header class="th"><a href="#you" class="thav" aria-label="Your account">${avatar(S.me,36)}</a><h1 class="hand ttl">Today<svg class="uline" viewBox="0 0 120 10" preserveAspectRatio="none"><path d="M3 6C30 3 60 8 90 4C100 3 110 4 117 5" fill="none" stroke="var(--blue)" stroke-width="2.4" stroke-linecap="round"/></svg></h1><a href="#groups" class="icon-btn" aria-label="Groups">${ic('group')}</a></header>
  ${weekRow()}
+ ${d!==today()?`<div class="dayview"><button type="button" class="dvback" onclick="selDay=null;render()" aria-label="Back to today">${ic('back',2)}<span>Today</span></button><span class="dvday">${ic('calendar',2)}<b>${new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'})}</b></span></div>`:''}
  ${d===today()?spaceHero():''}
  ${d===today()&&space()==='student'?nextClassCard():''}
  ${pulseCard(d)}
@@ -1866,7 +1882,7 @@ function pToday(){const g=greet(),nm=S.me.name.split(' ')[0],d=selDay||today(),L
  <div class="card motd" id="motd"><button class="playb" onclick="playMotd(${mi})" aria-label="Play message of the day">${ic('play')}</button><div class="grow"><div class="lab" style="--lc:var(--blue)">${ic('quote',2)}<span>Message of the day</span></div><div class="motdt">${esc(MOTD[mi])}</div></div></div>
  ${!run&&d===today()?`<a class="card startf" href="#focus"><span class="sfi">${ic('focus')}</span><div class="grow"><div class="lab" style="--lc:var(--focus)">${ic('focus',2)}<span>Focus</span></div><b>Start a focus session</b><div class="sub">${focusTodayMin()} min focused today</div></div>${ic('arrow')}</a>`:''}
  <div class="greet"><h2 class="hand">${g[0]}, ${esc(nm)}.</h2>${g[1]==='sun'?'<svg class="gsun" viewBox="0 0 32 32"><circle cx="16" cy="16" r="6" fill="var(--yellow)"/><g stroke="var(--yellow)" stroke-width="2" stroke-linecap="round"><path d="M16 3V7M16 25V29M3 16H7M25 16H29M6.8 6.8L9.6 9.6M22.4 22.4L25.2 25.2M25.2 6.8L22.4 9.6M9.6 22.4L6.8 25.2"/></g></svg>':`<svg class="gsun" viewBox="0 0 32 32"><path d="M22 20A9 9 0 1 1 13 7C12 13 16 19 22 20Z" fill="var(--violet)"/></svg>`}</div>
- <div class="lhead"><span class="sub">${d===today()?'Your day so far':fmtDay(new Date(d+'T12:00').getTime())}</span><span class="row" style="gap:14px">${d<=today()&&L.length?`<button class="lnk" onclick="shareTo(dayAtt('${d}'),c=>go('c:'+c.id))">${ic('share')} Share</button>`:''}<a href="#ledger" class="lnk">Ledger ›</a></span></div>
+ <div class="lhead"><span class="sub">${d===today()?'Your day so far':fmtDay(new Date(d+'T12:00').getTime())}</span><span class="row" style="gap:14px">${d<=today()&&L.length?`<button class="lnk" onclick="shareTo(dayAtt('${d}'))">${ic('share')} Share</button>`:''}<a href="#ledger" class="lnk">Ledger ›</a></span></div>
  <div class="timeline ${L.length?'':'none'}">${L.length?L.slice(0,10).map(ledgerItem).join(''):`<div class="tlempty">${figure('think',{draw:true})}<p class="sub">${d===today()?'Nothing yet. Start a focus session, write a note or check in how you feel.':d>today()?'This day is still ahead. Plan it in the agenda above.':'Nothing happened that day.'}</p></div>`}</div>
  ${agendaHTML(d)}
  ${d===today()&&space()==='work'?studyStrip():''}
@@ -2079,7 +2095,7 @@ function pFocus(){const r=S.focus.run,fm=S.focus.mode,m=modeOf(r?r.mode:fm),ph=r
  ${r&&r.phase!=='work'?resetCard():`<button class="rlink" onclick="openReset('focus')">${ic('coffee',2)}<span>Need a breather? Take a 2-minute reset</span></button>`}
  <div class="legend"><span><i style="background:var(--focus)"></i>Focus</span><span><i style="background:var(--break)"></i>Break</span><span><i style="background:var(--long)"></i>Long break</span></div>
  <section><div class="grid3"><div class="card kpi"><div class="l">Today</div><div class="v" data-n="${focusTodayMin()}">${focusTodayMin()}</div><div class="l">minutes</div></div><div class="card kpi"><div class="l">All time</div><div class="v" data-n="${Math.round(tot/60*10)/10}">${(tot/60).toFixed(1)}</div><div class="l">hours</div></div><div class="card kpi"><div class="l">Streak</div><div class="v">${streak}</div><div class="l">${streak===1?'day':'days'}</div></div></div>
- <button class="btn full" onclick="shareTo(focusAtt(),c=>go('c:'+c.id))">${ic('share')} Share your focus</button></section>
+ <button class="btn full" onclick="shareTo(focusAtt())">${ic('share')} Share your focus</button></section>
  <section><div class="sh"><h2>This week</h2><span class="sub">minutes</span></div><div class="card">${barChart(days,{col:'var(--focus)'})}</div></section>
  ${S.focus.sessions.length?`<section><div class="sh"><h2>Recent sessions</h2></div><div class="card list">${S.focus.sessions.slice(-6).reverse().map(s=>`<div class="li" style="cursor:default"><span class="tln" style="--lc:var(--focus)">${ic('focus',1.9)}</span><div class="grow"><div class="t">${esc(s.label||modeOf(s.mode).n)}</div><div class="sub">${fmtDay(s.at)} · ${tHM(s.at)}</div></div><b>${s.mins} min</b></div>`).join('')}</div></section>`:''}</div>`}
 
@@ -2557,7 +2573,7 @@ async function matOpen(id){const m=(S.materials||[]).find(x=>x.id===id);if(!m)re
  <button class="btn full" id="mSend">${ic('send')} Send in chat</button><button class="btn full" id="mDel" style="color:var(--red)">${ic('trash')} Delete</button></div>`);
  $$('[data-mt]').forEach(b=>b.onclick=()=>{m.tag=b.dataset.mt;save();$$('[data-mt]').forEach(x=>x.classList.toggle('on',x===b));if(route.k==='flow'||route.k==='materials')render()});
  $('#mSend').onclick=()=>{closeSheet();setTimeout(()=>pickConvo(async c=>{let b=null;try{b=await IDB.get(m.fid)}catch(e){}if(!b){toast('This file is not on this device');return}const fid='c'+uid();try{await IDB.put(fid,b)}catch(e){toast('Could not send');return}
-  sendMsg(c,'',{kind:k==='image'?'photo':'doc',fid,title:m.name,type:m.type,size:m.size});go('c:'+c.id)}),220)};
+  sendMsg(c,'',{kind:k==='image'?'photo':'doc',fid,title:m.name,type:m.type,size:m.size});toast('Sent to '+convoName(c))}),220)};
  $('#mDel').onclick=()=>{closeSheet();setTimeout(()=>ask(`Delete ${m.name.replace(/[<>]/g,'')}?`,()=>{IDB.del(m.fid).catch(()=>{});S.materials=S.materials.filter(x=>x.id!==m.id)}),220)}}
 function pMaterials(){const q=FL.mq.toLowerCase(),tags=[...new Set((S.materials||[]).map(m=>m.tag).filter(Boolean))];let L=(S.materials||[]).filter(m=>(FL.mt==='all'||(FL.mt==='none'?!m.tag:m.tag===FL.mt))&&(!q||(m.name+' '+(m.tag||'')).toLowerCase().includes(q)));
  after(()=>{const s=$('#mq');if(s)s.oninput=()=>{FL.mq=s.value;clearTimeout(s._t);s._t=setTimeout(()=>{const p=s.selectionStart;render();const n=$('#mq');n.focus();try{n.setSelectionRange(p,p)}catch(e){}},200)};$$('[data-mf]').forEach(b=>b.onclick=()=>{FL.mt=b.dataset.mf;render()})});
@@ -2627,7 +2643,7 @@ const SHARE_USE={deck:'share',photo:'photo',doc:'file_share',focus:'share',day:'
 function sendMsg(c,text,att){if(!text.trim()&&!att)return;const m={id:uid(),from:'me',text:text.trim(),att,at:Date.now()};c.msgs.push(m);c.read=Date.now();use('msg');if(att&&SHARE_USE[att.kind])use(SHARE_USE[att.kind]);
  led(att?'share':'msg',`${att?'Shared '+(att.kind==='photo'?'a photo':att.title)+' with':'Message to'} ${convoName(c)}`,{ref:'c:'+c.id});save();if(!(m.text.startsWith('/')&&typeof plugHasCmds==='function'&&plugHasCmds(c)))botReply(c,text,att);if(typeof plugOnMsg==='function')plugOnMsg(c,m);return m}
 /* share something into a conversation, from anywhere in the app */
-function shareTo(att,after){if(isWidget(att))return openWidget(null,att.kind,att,after);pickConvo(c=>{sendMsg(c,'',att);toast('Shared with '+convoName(c));if(after)after(c);else go('c:'+c.id)},'Share with')}
+function shareTo(att,after){if(isWidget(att))return openWidget(null,att.kind,att,after);pickConvo(c=>{sendMsg(c,'',att);toast('Shared with '+convoName(c));if(after)after(c);else if(onChat(c))appendMsgs(c)},'Share with')}
 const pctOf=p=>Math.round(progOf(p)*100);
 function attHtml(c,m){const a=m.att;if(!a)return'';const k=a.kind;if(isWidget(a))return widgetHTML(a,false,c,m);
  if(k==='note')return`<a class="att" href="#note:${a.id}">${noteGlyph()}<div><b>${esc(a.title)}</b><span>Note</span></div></a>`;
@@ -2672,7 +2688,7 @@ function msgActions(cid,mid){const c=S.chats.find(x=>x.id===cid),m=c?.msgs.find(
  if(typeof rxBind==='function')rxBind(cid,mid);
  $('#maPin').onclick=()=>{if(m.pin)delete m.pin;else{m.pin=Date.now();use('pin')}save();closeSheet();render();toast(m.pin?'Pinned':'Unpinned')};
  const cp=$('#maCopy');if(cp)cp.onclick=()=>{try{navigator.clipboard.writeText(m.text)}catch(e){}closeSheet();toast('Copied')};
- $('#maFwd').onclick=()=>{closeSheet();setTimeout(()=>pickConvo(t=>{sendMsg(t,m.text,m.att?{...m.att}:undefined);toast('Forwarded to '+convoName(t));go('c:'+t.id)},'Forward to'),220)};
+ $('#maFwd').onclick=()=>{closeSheet();setTimeout(()=>pickConvo(t=>{sendMsg(t,m.text,m.att?{...m.att}:undefined);toast('Forwarded to '+convoName(t));if(onChat(t))appendMsgs(t)},'Forward to'),220)};
  const dl=$('#maDel');if(dl)dl.onclick=()=>{closeSheet();setTimeout(()=>ask('Delete this message?',()=>{c.msgs=c.msgs.filter(x=>x.id!==mid);dropBlob(m.att)}),220)}}
 /* a shared photo or file is removed from the device once no message uses it any more */
 function dropBlob(a){if(!a||!a.fid||!['photo','doc'].includes(a.kind))return;if(S.chats.some(c=>c.msgs.some(x=>x.att&&x.att.fid===a.fid)))return;IDB.del(a.fid).catch(()=>{});const u=BURL.get(a.fid);if(u){BURL.delete(a.fid);try{URL.revokeObjectURL(u)}catch(e){}}}
@@ -2682,7 +2698,7 @@ async function viewAtt(cid,mid){const c=S.chats.find(x=>x.id===cid),m=c?.msgs.fi
  <p class="sub center">${esc(person(m.from)?.name||'')} · ${fmtDay(m.at)} ${tHM(m.at)}${a.size?' · '+fmtSize(a.size):''}</p>
  ${a.kind!=='photo'?`<a class="btn primary full" href="${u}" target="_blank" rel="noopener">${ic('arrow')} Open</a>`:''}<a class="btn ${a.kind==='photo'?'primary ':''}full" href="${u}" download="${esc(a.title)}">${ic('download')} Save</a><button class="btn full" id="vaPin">${ic('pin')} ${m.pin?'Unpin':'Pin'}</button><button class="btn full" id="vaFwd">${ic('share')} Forward</button></div>`);
  $('#vaPin').onclick=()=>{if(m.pin)delete m.pin;else{m.pin=Date.now();use('pin')}save();closeSheet();render()};
- $('#vaFwd').onclick=()=>{closeSheet();setTimeout(()=>pickConvo(t=>{sendMsg(t,'',{...a});go('c:'+t.id)},'Forward to'),220)}}
+ $('#vaFwd').onclick=()=>{closeSheet();setTimeout(()=>pickConvo(t=>{sendMsg(t,'',{...a});toast('Forwarded to '+convoName(t));if(onChat(t))appendMsgs(t)},'Forward to'),220)}}
 /* the share sheet: device photos and files, plus everything Atelier knows about your work */
 /* the share sheet: Atelier widgets first, then plain photos, files and notes */
 function attachSheet(cid){const c=S.chats.find(x=>x.id===cid);if(!c)return;
@@ -2724,7 +2740,7 @@ function activeProj(ps){const act=ps.filter(p=>pctOf(p)<100),done=ps.length-act.
 function pPerson(pid){const p=person(pid);if(!p||pid==='me')return redirect('people');const c=S.chats.find(x=>x.kind==='dm'&&x.with===pid),gs=S.groups.filter(g=>g.members.includes(pid)),ps=S.projects.filter(x=>projMembers(x).includes(pid));
  const back=c&&window._fromHash==='c:'+c.id?'c:'+c.id:'people';
  return`<div class="page">${header(esc(p.name),{sub:p.bot?'Teammate bot':'Teammate',back,right:p.bot?`<button class="btn sm" onclick="botForm('${pid}')">${ic('edit')} Edit</button>`:''})}
- <div class="card pphero">${avatar(p,84)}<div class="grow"><h2>${esc(p.name)}</h2><div class="sub">${esc(p.role||'')}</div><div class="row wrap mt"><button class="btn primary sm" onclick="const c=ensureDM('${pid}');save();go('c:'+c.id)">${ic('chat')} Message</button><button class="btn sm" onclick="const c=ensureDM('${pid}');save();openWidget(c.id,'day',null,()=>go('c:'+c.id))">${ic('sun')} Share my day</button></div></div></div>
+ <div class="card pphero">${avatar(p,84)}<div class="grow"><h2>${esc(p.name)}</h2><div class="sub">${esc(p.role||'')}</div><div class="row wrap mt"><button class="btn primary sm" onclick="const c=ensureDM('${pid}');save();go('c:'+c.id)">${ic('chat')} Message</button><button class="btn sm" onclick="const c=ensureDM('${pid}');save();openWidget(c.id,'day',null,()=>toast('Shared with '+convoName(c)))">${ic('sun')} Share my day</button></div></div></div>
  ${quoteOf(p)?`<div class="proq">${quoteCard(quoteOf(p),p.name)}</div>`:''}
  <section><div class="sh"><h2>Groups together</h2><span class="sub">${gs.length}</span></div>${gs.length?`<div class="card list">${gs.map(g=>`<a class="li" href="#group:${g.id}">${gAv(g)}<div class="grow"><div class="t">${esc(g.name)}</div><div class="sub sm">${gKind(g)} · ${plural(g.members.length,'member')}</div></div>${ic('chevr')}</a>`).join('')}</div>`:`<div class="card emptyrow sub">No groups together yet.</div>`}</section>
  <section><div class="sh"><h2>Projects together</h2></div>${activeProj(ps)}</section>
@@ -3047,7 +3063,7 @@ function hubMark(s=40){return`<svg class="hubm" viewBox="0 0 56 56" width="${s}"
 /* ---- getting plugins onto the phone ---- */
 let _plErr='';
 async function plugOpenCode(text){if(/ATL1[zr]/.test(text)){toast('That is an account link. Scan it with Atelier Plugins on a computer.');return false}if(/ATK1[zr]/.test(text)){try{const B=await PK.decodeBundle(text);plugTakeMany(B.plugins,B.from);use('plugin_scan');go('plugins');return true}catch(e){toast(e.message||'That code did not work');return false}}try{const pl=await PK.decode(text);_plPend=pl;_plErr=plugCheck(pl);use('plugin_scan');go('plugin:'+pl.id);return true}catch(e){toast(e.message||'That code did not work');return false}}
-function plugInstall(){const pl=_plPend;if(!pl)return;if(pl.priv){const e=plugCheck(pl);if(e){_plErr=e;toast(e);render();return}_plPend=null;plugApplyPriv(pl);go('group:'+pl.priv.gid);return}plugKeep(pl,'a code');_plPend=null;use('plugin_add');led('plugin',`Added the plugin ${pl.name}`,{ref:'plugin:'+pl.id});save();render();burst('var(--accent)');toast(pl.name+' is on this phone')}
+function plugInstall(){const pl=_plPend;if(!pl)return;if(pl.priv){const e=plugCheck(pl);if(e){_plErr=e;toast(e);render();return}_plPend=null;plugApplyPriv(pl);render();return}plugKeep(pl,'a code');_plPend=null;use('plugin_add');led('plugin',`Added the plugin ${pl.name}`,{ref:'plugin:'+pl.id});save();render();burst('var(--accent)');toast(pl.name+' is on this phone')}
 function plugScan(){let stop=null;const col=PK.collector();
  openModal(`<div class="sheet plscan" role="dialog" aria-modal="true" aria-label="Scan a plugin"><div class="sheet-h"><h2>Scan a plugin</h2><button class="icon-btn" data-close aria-label="Close">${ic('close')}</button></div>
  <div class="plcam"><video id="plV" playsinline muted></video><canvas id="plC" hidden></canvas><div class="plframe"><i></i><i></i><i></i><i></i></div><div class="plcamhint" id="plH">Point the camera at the code in Atelier Plugins</div></div>
@@ -3071,10 +3087,10 @@ function plugRemove(id){ask('Remove this plugin from the phone? It also leaves e
 /* ---- plugins in a group ---- */
 function plugToGroup(id){const gs=S.groups.map(gFix).filter(g=>can(g,'manage'));if(!gs.length){toast('Make a group first, or ask its owner');return}
  pickList('Add to a group',gs.map(g=>({id:g.id,html:`${gAv(g,'sm')}<div class="grow"><div class="t">${esc(g.name)}</div><div class="sub sm">${(g.plugins||[]).some(i=>i.pid===id)?'Already added':plugOf(id)?.priv&&plugOf(id).priv.gid!==g.id?'Private to another group':plural((g.plugins||[]).length,'plugin')}</div></div>`})),gid=>{closeSheet();plugAdd(gid,id)},'')}
-function plugAdd(gid,pid){const g=G(gid),pl=plugOf(pid);if(!g||!pl)return;if(pl.priv&&pl.priv.gid!==gid){toast(`${pl.name} is private to ${pl.priv.gname||'another group'}`);return}g.plugins=g.plugins||[];if(g.plugins.some(i=>i.pid===pid)){go('group:'+gid);return}
+function plugAdd(gid,pid){const g=G(gid),pl=plugOf(pid);if(!g||!pl)return;if(pl.priv&&pl.priv.gid!==gid){toast(`${pl.name} is private to ${pl.priv.gname||'another group'}`);return}g.plugins=g.plugins||[];if(g.plugins.some(i=>i.pid===pid)){toast(pl.name+' is already in '+g.name);return}
  if(pl.starter&&!(S.plugins||[]).some(p=>p.id===pid)){S.plugins=S.plugins||[];S.plugins.push(JSON.parse(JSON.stringify(pl)))}
  const inst={id:'i'+uid(),pid,on:true,store:{},at:Date.now()};g.plugins.push(inst);plugStat(pid,'adds');use('plugin_use');led('plugin',`${pl.name} works in ${g.name} now`,{ref:'group:'+g.id});save();toast(pl.name+' added to '+g.name);
- plugFireInst(g,inst,{k:'install',user:plugMe(g)});go('g:'+g.id)}
+ plugFireInst(g,inst,{k:'install',user:plugMe(g)});render()}
 function plugToggle(gid,iid,on){const g=G(gid),i=(g.plugins||[]).find(x=>x.id===iid);if(!i)return;i.on=on;save();toast(on?'On':'Off')}
 function plugDrop(gid,iid){const g=G(gid);ask('Remove this plugin from the group? Its values, like coins, go too.',()=>{g.plugins=(g.plugins||[]).filter(x=>x.id!==iid)},'Remove')}
 function plugGroupHtml(g){const L=(g.plugins||[]).map(i=>({i,pl:plugOf(i.pid)})).filter(x=>x.pl),mg=can(g,'manage');
@@ -3303,7 +3319,7 @@ function projFiles(p){after(()=>{const i=$('#fU');i.onchange=async()=>{for(const
  return`<label class="drop card">${ic('upload',1.6)}<b>Upload files</b><span class="sub">PDFs, images, documents. Kept on this device and available offline.</span><input id="fU" type="file" multiple hidden></label>
  ${p.files.length?`<div class="card list mt">${p.files.slice().reverse().map(f=>`<div class="li" onclick="openFile('${p.id}','${f.id}')"><span class="fic">${ic(f.type.startsWith('image/')?'image':'file')}</span><div class="grow"><div class="t">${esc(f.name)}</div><div class="sub">${fmtSize(f.size)} · ${ago(f.at)} · ${esc(person(f.by)?.name.split(' ')[0]||'')}</div></div><button class="icon-btn sm" onclick="event.stopPropagation();ask('Delete ${esc(f.name).replace(/'/g,'')}?',()=>{const p=proj('${p.id}');IDB.del('${f.fid}').catch(()=>{});p.files=p.files.filter(x=>x.id!=='${f.id}')})" aria-label="Delete">${ic('trash')}</button></div>`).join('')}</div>`:''}`}
 async function openFile(pid,id){const f=proj(pid).files.find(x=>x.id===id);let b=null;try{b=await IDB.get(f.fid)}catch(e){}if(!b){toast('File is not on this device');return}const u=URL.createObjectURL(b);
- openModal(`<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(f.name)}"><div class="sheet-h"><h2 style="font-size:19px;overflow:hidden;text-overflow:ellipsis">${esc(f.name)}</h2><button class="icon-btn" data-close aria-label="Close">${ic('close')}</button></div>${f.type.startsWith('image/')?`<img class="fprev" src="${u}" alt="">`:`<div class="fbig">${ic('file',1.4)}<b>${esc(f.name.split('.').pop().toUpperCase())}</b></div>`}<a class="btn primary full" href="${u}" target="_blank" rel="noopener">${ic('arrow')} Open</a><a class="btn full" href="${u}" download="${esc(f.name)}">${ic('download')} Download</a><button class="btn full" onclick="closeSheet();pickConvo(c=>{sendMsg(c,'',{kind:'file',pid:'${pid}',id:'${id}',title:'${esc(f.name).replace(/'/g,'')}'});go('c:'+c.id)})">${ic('send')} Send in chat</button></div>`)}
+ openModal(`<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(f.name)}"><div class="sheet-h"><h2 style="font-size:19px;overflow:hidden;text-overflow:ellipsis">${esc(f.name)}</h2><button class="icon-btn" data-close aria-label="Close">${ic('close')}</button></div>${f.type.startsWith('image/')?`<img class="fprev" src="${u}" alt="">`:`<div class="fbig">${ic('file',1.4)}<b>${esc(f.name.split('.').pop().toUpperCase())}</b></div>`}<a class="btn primary full" href="${u}" target="_blank" rel="noopener">${ic('arrow')} Open</a><a class="btn full" href="${u}" download="${esc(f.name)}">${ic('download')} Download</a><button class="btn full" onclick="closeSheet();pickConvo(c=>{sendMsg(c,'',{kind:'file',pid:'${pid}',id:'${id}',title:'${esc(f.name).replace(/'/g,'')}'});toast('Sent to '+convoName(c))})">${ic('send')} Send in chat</button></div>`)}
 function projBoards(p){return`<button class="btn primary sm" onclick="newBoard('${p.id}')">${ic('plus',2)} New drawing board</button>
  ${p.boards.length?`<div class="bgrid mt">${p.boards.slice().reverse().map(b=>`<a class="card bcard" href="#board:${p.id}:${b.id}">${b.thumb?`<img src="${b.thumb}" alt="">`:`<div class="bph">${figure('write')}</div>`}<b>${esc(b.name)}</b><span class="sub sm">${ago(b.up||b.at)}</span></a>`).join('')}</div>`:empty('write','A blank board','Sketch flows, layouts and ideas together. Boards are saved on this device.')}`}
 function newBoard(pid){const p=proj(pid),b={id:uid(),name:'Board '+(p.boards.length+1),at:Date.now()};p.boards.push(b);act(p,'me','opened a new board');save();go('board:'+pid+':'+b.id)}
@@ -3775,7 +3791,7 @@ function openWidget(cid,kind,preset,after){const c=cid?S.chats.find(x=>x.id===ci
  onSheetClose(()=>{if(url){const u=url;setTimeout(()=>URL.revokeObjectURL(u),3000)}});
  $('#wSend').onclick=async()=>{if(!a)return;S.widgets=S.widgets||{};S.widgets[kind]=w;let att={...a,w};delete att.src;
   if(kind==='photo'){if(!file)return;const fid='c'+uid();try{await IDB.put(fid,file)}catch(e){toast('Could not save the photo');return}att.fid=fid}
-  const send=t=>{sendMsg(t,'',att);use('widget');if(after)after(t);else if(onChat(t))appendMsgs(t);else go('c:'+t.id)};
+  const send=t=>{sendMsg(t,'',att);use('widget');if(after)after(t);else if(onChat(t))appendMsgs(t);else toast('Sent to '+convoName(t))};
   closeSheet();if(c)send(c);else setTimeout(()=>pickConvo(t=>{send(t);toast('Widget sent to '+convoName(t))},'Send widget to'),230)}}
 /* a note widget opens up right in the chat: tap the page to see all of it, tap the unfold mark to edit it */
 document.addEventListener('click',e=>{const mi=e.target.closest('.w-note .nmini.wmini');if(!mi||e.target.closest('[data-ck],.wopen'))return;const w=mi.closest('.w-note');if(!mi.dataset.h)mi.dataset.h=parseInt(mi.style.height)||150;
@@ -3944,7 +3960,7 @@ async function exportPoster(id){const po=POSTERS.find(p=>p.id===id);let svg=post
  const css=[...document.querySelectorAll('style')].map(s=>s.textContent).join('').match(/@font-face\{[^}]+\}/g)||[];svg=svg.replace('>',`><style>${css.join('')}</style>`);
  const img=new Image(),url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));img.onload=()=>{const c=document.createElement('canvas');c.width=1200;c.height=1600;const x=c.getContext('2d');x.drawImage(img,0,0,1200,1600);URL.revokeObjectURL(url);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`atelier-${id}.png`;a.click();use('poster');toast('Poster downloaded')},'image/png')};img.onerror=()=>toast('Could not export');img.src=url}
 function pSettings(){const s=S.settings;after(()=>{$$('[data-th]').forEach(b=>b.onclick=()=>{s.theme=b.dataset.th;applyTheme();save();render()});$('#sSnd').onchange=e=>{s.sound=e.target.checked;save()};$('#sAwake').onchange=e=>{s.awake=e.target.checked;save();keepAwake()};$('#sAuto').onchange=e=>{s.auto=e.target.checked;save()};
-  $('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{let d;try{d=JSON.parse(r.result)}catch(x){toast('Not a valid backup');return}if(!d||!d.me||!Array.isArray(d.notes)){toast('Not an Atelier backup');return}ask('Replace everything with this backup?',async()=>{const blobs=d._blobs,pf=d._profile;delete d._blobs;delete d._profile;S=fixData(Object.assign(DEF(),d));if(pf)storeProfile(pf);else unlockProfile();if(blobs)for(const [k,v] of Object.entries(blobs)){if(String(k).startsWith('key:'))continue;try{if(v.json)await IDB.put(k,v.json);else{const bin=atob(v.data),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);await IDB.put(k,new Blob([u],{type:v.type}))}}catch(e){}}save();applyTheme();go('today');render();toast('Backup restored')},'Restore')};r.readAsText(f)}});
+  $('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{let d;try{d=JSON.parse(r.result)}catch(x){toast('Not a valid backup');return}if(!d||!d.me||!Array.isArray(d.notes)){toast('Not an Atelier backup');return}ask('Replace everything with this backup?',async()=>{const blobs=d._blobs,pf=d._profile;delete d._blobs;delete d._profile;S=fixData(Object.assign(DEF(),d));if(pf)storeProfile(pf);else unlockProfile();if(blobs)for(const [k,v] of Object.entries(blobs)){if(String(k).startsWith('key:'))continue;try{if(v.json)await IDB.put(k,v.json);else{const bin=atob(v.data),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);await IDB.put(k,new Blob([u],{type:v.type}))}}catch(e){}}save();applyTheme();render();toast('Backup restored')},'Restore')};r.readAsText(f)}});
  return`<div class="page">${header('Settings',{sub:'Atelier',back:'you'})}
  <div class="card"><h3>Appearance</h3><div class="seg mt">${[['light','Light'],['dark','Dark'],['auto','Auto']].map(([k,n])=>`<button data-th="${k}" class="${s.theme===k?'on':''}">${ic(k==='dark'?'moon':'sun')} ${n}</button>`).join('')}</div></div>
  <a class="card list setln" href="#rewards"><span class="li">${ic('sparkle')}<span class="grow"><span class="t">Themes and frames</span><span class="sub sm" style="display:block">${(SKINS.find(x=>x.id===S.settings.skin)||SKINS[0]).n} theme</span></span>${ic('chevr')}</span></a>
@@ -3956,7 +3972,7 @@ function pSettings(){const s=S.settings;after(()=>{$$('[data-th]').forEach(b=>b.
 async function exportAll(){toast('Preparing backup…');const blobs={};try{for(const k of await IDB.keys()){if(String(k).startsWith('key:'))continue;const v=await IDB.get(k);if(v instanceof Blob){blobs[k]={type:v.type,data:await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(v)})}}else blobs[k]={json:v}}}catch(e){}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...S,_blobs:blobs,...(PROFILE?{_profile:PROFILE}:{})})],{type:'application/json'}));a.download=`atelier-${today()}.json`;a.click();toast('Backup exported')}
 /* switch between the student and the work space */
-function setSpace(k){if(space()===k)return;S.settings.space=k;if(!S.focus.run)S.focus.mode=k==='student'?'study':'pomo';use('space');save();applyTheme();go('today');toast(k==='student'?'Student space':'Work space')}
+function setSpace(k){if(space()===k)return;S.settings.space=k;if(!S.focus.run)S.focus.mode=k==='student'?'study':'pomo';use('space');save();applyTheme();render();toast(k==='student'?'Student space':'Work space')}
 /* ============ BOOT ============ */
 function boot(){try{gFixAll(S)}catch(e){}applyTheme();try{plugBoot()}catch(e){}if(S.focus.run){tickOn();if(S.me)catchUp();if(S.focus.zen&&S.focus.run&&S.me)setTimeout(enterZen,60)}else S.focus.zen=false;
  render();unlockProfile();const sp=$('#splash');setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),700)},matchMedia('(prefers-reduced-motion: reduce)').matches?0:1500);
