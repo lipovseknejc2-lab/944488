@@ -13,6 +13,8 @@ The repository also contains other apps (the site root and the other folders). *
 
 **Mintora** (`src/mintora/`, published at `mintora/`) is a second app Nejc asked for: a desktop web app for digital products, with Mintora Blueprint for plugins and designs. Read `src/mintora/NOTES.md` before working on it, test it with `bash src/mintora/tests/run.sh`, and keep it separate from Atelier.
 
+**Tamis** (`src/tamis/`, published at `tamis/`) is a cooking app Nejc asked for: phone first, Atelier's design language in its own colours, an embroidered brand. Read `src/tamis/NOTES.md` before working on it, test it with `bash src/tamis/tests/run.sh`, and keep it separate from Atelier.
+
 ## The four rules that matter most
 1. **Never simplify, remove or downgrade.** Keep every feature, screen, animation, drawing and detail. Changes add or improve. A rewrite must do everything the old version did.
 2. **Never make the design worse.** Follow `DESIGN.md` exactly. New screens must look like they were always part of Atelier: same tokens, glass, line icons, gesture characters, handwriting accents and motion. When unsure, copy an existing Atelier component.
