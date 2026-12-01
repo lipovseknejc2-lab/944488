@@ -11,8 +11,8 @@ const DP_PACKS=[['Handful',500,'$2'],['Workshop',3000,'$10'],['Studio',7000,'$20
 const DP_EARN={plugin:['New plugins',20],public:['Published',60],send:['Sent to phones',5],install:['Installs',8],add:['Added to groups',12],like:['Likes',5],download:['Public downloads',2],day:['Daily allowance',DP_DAY],buy:['Bought',0],start:['Welcome',DP_START]};
 function dpFix(){if(!H.dp)H.dp={bal:DP_START,days:{},log:[{k:'start',n:DP_START,at:Date.now()}],by:{start:DP_START},seen:{},sim:{},spent:0,earned:DP_START,last:dDay()};H.dp.by=H.dp.by||{};H.dp.seen=H.dp.seen||{};H.dp.sim=H.dp.sim||{};H.dp.log=H.dp.log||[];H.dp.days=H.dp.days||{}}
 const dDay=(t=Date.now())=>new Date(t).toISOString().slice(0,10);
-/* the illustrated point: a six-sided token with angle brackets and a spark, in violet */
-const dpIcon=(s=18,cls='')=>`<svg class="dpi ${cls}" viewBox="0 0 32 32" width="${s}" height="${s}" aria-hidden="true"><path class="dpi-b" d="M16 2.6l11.6 6.7v13.4L16 29.4L4.4 22.7V9.3z"/><path class="dpi-r" d="M16 6.2l8.5 4.9v9.8L16 25.8l-8.5-4.9v-9.8z"/><path class="dpi-c" d="M13 12.4l-3.4 3.6l3.4 3.6M19 12.4l3.4 3.6L19 19.6"/><path class="dpi-s" d="M16.8 11.2l-1.6 9.6"/><circle class="dpi-d" cx="25.6" cy="6.4" r="2.2"/></svg>`;
+/* the developer point: a flat, quiet token. A violet disc, a thin inner ring and two angle brackets, nothing else */
+const dpIcon=(s=18,cls='')=>`<svg class="dpi ${cls}" viewBox="0 0 32 32" width="${s}" height="${s}" aria-hidden="true"><circle class="dpi-b" cx="16" cy="16" r="14"/><circle class="dpi-r" cx="16" cy="16" r="10.6"/><path class="dpi-c" d="M13.4 12.2L9.8 16l3.6 3.8M18.6 12.2l3.6 3.8l-3.6 3.8"/></svg>`;
 function dpLines(code){return String(code||'').split('\n').filter(l=>l.trim()&&!/^\s*\/\//.test(l)).length}
 function dpOne(t){if(!t)return 0;return t.mode==='code'?dpLines(t.code)*DPC.line:(t.graph?.nodes||[]).length*DPC.node+(t.graph?.links||[]).length*DPC.wire}
 function dpCost(pl){return dpOne(pl)+(pl.bots||[]).reduce((a,b)=>a+DPC.bot+dpOne(b),0)}

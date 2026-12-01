@@ -34,7 +34,7 @@ function pToday(){const g=greet(),nm=S.me.name.split(' ')[0],d=selDay||today(),L
  return`<div class="page today">
  <header class="th"><a href="#you" class="thav" aria-label="Your account">${avatar(S.me,36)}</a><h1 class="hand ttl">Today<svg class="uline" viewBox="0 0 120 10" preserveAspectRatio="none"><path d="M3 6C30 3 60 8 90 4C100 3 110 4 117 5" fill="none" stroke="var(--blue)" stroke-width="2.4" stroke-linecap="round"/></svg></h1><a href="#groups" class="icon-btn" aria-label="Groups">${ic('group')}</a></header>
  ${weekRow()}
- ${d!==today()?`<div class="dayview"><button type="button" class="dvback" onclick="selDay=null;render()" aria-label="Back to today">${ic('back',2)}<span>Today</span></button><span class="dvday">${ic('calendar',2)}<b>${new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'})}</b></span></div>`:''}
+ ${d!==today()?`${(()=>{const fwd=d<today(),btn=`<button type="button" class="dvback ${fwd?'fwd':''}" onclick="selDay=null;render()" aria-label="Back to today">${fwd?'':ic('back',2)}<span>Today</span>${fwd?ic('back',2):''}</button>`,day=`<span class="dvday">${ic('calendar',2)}<b>${new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'})}</b></span>`;return`<div class="dayview ${fwd?'fwd':''}">${fwd?day+btn:btn+day}</div>`})()}`:''}
  ${d===today()?spaceHero():''}
  ${d===today()&&space()==='student'?nextClassCard():''}
  ${pulseCard(d)}

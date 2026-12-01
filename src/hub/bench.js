@@ -4,7 +4,7 @@ function simNew(){const me=H.acct?.name||'You';return{members:[{id:'me',name:me,
  channels:[{id:'general',name:'general',type:'talk'},{id:'files',name:'files',type:'files'},{id:'gallery',name:'gallery',type:'gallery'},{id:'news',name:'news',type:'announce'}],msgs:{general:[],files:[],gallery:[],news:[]},store:{},clock:0,day:{},ch:'general',as:'me',log:[],guests:0}}
 function sim(){const pl=curPl();if(!H.sims[pl.id])H.sims[pl.id]=simNew();return H.sims[pl.id]}
 const simNow=()=>Date.now()+sim().clock;
-const simSnap=()=>{const s=sim();return{group:{id:'test',name:'Test group'},me:'me',members:s.members.map(m=>({id:m.id,name:m.name,bot:!!m.bot,roles:m.roles.slice()})),channels:s.channels.map(c=>({id:c.id,name:c.name,type:c.type}))}};
+const simSnap=()=>{const s=sim();return{group:{id:'test',name:'Test group'},me:'me',members:s.members.map(m=>({id:m.id,name:m.name,bot:!!m.bot,roles:m.roles.slice(),rank:m.id==='me'?'owner':m.rank||'member'})),channels:s.channels.map(c=>({id:c.id,name:c.name,type:c.type}))}};
 const simMem=id=>sim().members.find(m=>m.id===id);
 let _simQ=Promise.resolve();
 function simFire(ev,label){_simQ=_simQ.then(()=>simRun(ev,label)).catch(e=>console.warn(e));return _simQ}
@@ -14,8 +14,13 @@ async function simRun(ev,label){const pl=curPl(),s=sim();ev.now=simNow();const R
  V.lit=new Set(tr.filter(t=>t.by===(V.bot||'')).map(t=>t.id));clearTimeout(V._lt);V._lt=setTimeout(()=>{V.lit=new Set()},4000);
  R.runs.forEach(({as,r})=>(r.actions||[]).forEach(a=>a.at?setTimeout(()=>{simAct(as,a,ev);benchRefresh()},Math.min(a.at,8000)):simAct(as,a,ev)));saveSoon();benchRefresh()}
 function simAct(pl,a,ev){const s=sim(),chOk=id=>s.channels.find(c=>c.id===id)?id:'general',push=(ch,m)=>{(s.msgs[ch]=s.msgs[ch]||[]).push(m);if(s.msgs[ch].length>200)s.msgs[ch].shift()};
- const as=pl.bot?{bot:pl.bot,name:pl.name,pic:pl.pic,of:pl.of}:null;
- switch(a.t){case'send':push(chOk(a.ch),{id:uid(),from:'pl',text:a.text,card:a.card||null,as,at:simNow()});break;
+ const as=pl.bot?{bot:pl.bot,name:pl.name,pic:pl.pic,of:pl.of}:null,rk=id=>id==='me'?'owner':simMem(id)?.rank||'member',tg=a.t==='blur'?((s.msgs[a.ch]||[]).find(x=>x.id===a.msg)||{}).from:a.who,no=PK.allow(a,pl,tg==='pl'?'member':rk(tg),false);
+ if(no){s.log.unshift({at:Date.now(),label:no,nodes:[],acts:0,err:null,bots:pl.bot?[pl.name]:[],deny:1});toast(no);return}
+ const nm=id=>(simMem(id)?.name||'Someone').split(' ')[0];
+ switch(a.t){case'mute':{s.mutes=s.mutes||{};if(a.mins>0){s.mutes[a.who]=simNow()+a.mins*6e4;push(chOk(a.ch),{id:uid(),from:'pl',text:'',card:{title:'Muted',value:String(a.mins),unit:a.mins===1?'minute':'minutes',text:`${nm(a.who)} can write again later.${a.reason?' '+a.reason+'.':''}`,tone:'red',style:'outline',size:'sm'},as,at:simNow()})}else delete s.mutes[a.who];break}
+  case'whisper':push(chOk(a.ch),{id:uid(),from:'pl',text:'',card:{title:'Only '+nm(a.who)+' can see this',value:'',unit:'',text:a.text,tone:'blue',style:'outline',size:'sm'},as,at:simNow()});break;
+  case'kick':{if(a.who==='me')break;const n=nm(a.who);s.members=s.members.filter(m=>m.id!==a.who);if(s.as===a.who)s.as='me';push(chOk(a.ch),{id:uid(),from:'pl',text:'',card:{title:'Removed',value:'',unit:'',text:`${pl.name} took ${n} out of the group.${a.reason?' '+a.reason+'.':''}`,tone:'red',style:'outline',size:'sm'},as,at:simNow()});break}
+  case'send':push(chOk(a.ch),{id:uid(),from:'pl',text:a.text,card:a.card||null,as,at:simNow()});break;
   case'blur':{const m=(s.msgs[a.ch]||[]).find(x=>x.id===a.msg);if(m&&m.from!=='pl')m.mod={mode:a.mode,reason:a.reason,words:a.words||[],by:pl.name};break}
   case'popup':{if(a.who==='all'||a.who==='me'){const w=document.createElement('div');w.className='plpopw';w.innerHTML=PK.popHtml(a,as||pl);document.body.appendChild(w);w.onclick=e=>{if(e.target===w||e.target.closest('[data-ppok]')){w.classList.add('out');setTimeout(()=>w.remove(),260)}}}else toast(`${pl.name} showed ${simMem(a.who)?.name.split(' ')[0]||'someone'} a pop-up: ${a.title}`);break}
   case'react':{const m=(s.msgs[a.ch]||[]).find(x=>x.id===a.msg);if(m){m.rx=m.rx||{};const L=m.rx[a.key]=m.rx[a.key]||[];if(!L.includes('pl'))L.push('pl')}break}
@@ -43,7 +48,7 @@ function bMsg(m,ch){const s=sim(),pl=m.as||curPl(),me=m.from==='me',p=m.from==='
  return`<div class="bmsg ${me?'me':''} ${m.from==='pl'?'pl':''} ${V.rx&&V.rx!==true?'pickable':''}" data-m="${m.id}">${m.from==='pl'?PK.picHtml(pl,'sm'):`<span class="bav" style="--c:${p?.col||'var(--muted)'}">${esc((p?.name||'?')[0])}</span>`}<div class="bb"><div class="bw">${m.from==='pl'?`${esc(pl.name)} <span class="pltag ${pl.bot?'bot':''}">${pl.bot?'Bot':'Plugin'}</span>`:esc(p?.name.split(' ')[0]||'')}${m.pin?` <span class="mono pinm">PINNED</span>`:''}</div>${m.file?`<div class="bfile">${ic('file',1.8)}<div><b>${esc(m.file.name)}</b><span>${esc(m.file.kind)} · ${esc(m.file.sizeText)}</span></div></div>`:''}${m.from==='pl'&&(m.text||m.card)?PK.plCard(m,pl):m.text?`${m.mod?`<div class="mmod">${ic('shield',2)}<span>${m.mod.mode==='hide'?'Hidden':'Blurred'} by ${esc(m.mod.by)}${m.mod.reason?' · '+esc(m.mod.reason):''}</span></div>`:''}<div class="bt2 ${m.mod?'mtx '+(m.mod.mode==='hide'?'mh':m.mod.mode==='words'?'mw':'mb'):''}">${m.mod&&m.mod.mode==='words'?benchWords(m):PK.fmt(m.text)}</div>`:''}
  ${m.rx&&Object.keys(m.rx).length?`<div class="rxs">${Object.entries(m.rx).map(([k,v])=>`<span class="rx">${PK.rxHtml(k)}<b>${v.length}</b></span>`).join('')}</div>`:''}</div></div>`}
 function benchRefresh(){if(V.view!=='test')return;const y=$('#bM')?.scrollTop;render();const b=$('#bM');if(b)b.scrollTop=b.scrollHeight}
-function benchSend(text,as){const s=sim(),ch=s.channels.find(c=>c.id===s.ch),m={id:uid(),from:as,text,at:simNow()},u=simMem(as);(s.msgs[ch.id]=s.msgs[ch.id]||[]).push(m);
+function benchSend(text,as){const s=sim();if(s.mutes&&s.mutes[as]>simNow()){toast(`${simMem(as)?.name.split(' ')[0]||'They'} is muted for ${Math.ceil((s.mutes[as]-simNow())/6e4)} more minutes`);return}const ch=s.channels.find(c=>c.id===s.ch),m={id:uid(),from:as,text,at:simNow()},u=simMem(as);(s.msgs[ch.id]=s.msgs[ch.id]||[]).push(m);
  const base={user:{id:u.id,name:u.name},ch:{id:ch.id,name:ch.name},msg:{id:m.id},text},t=text.trim();
  if(t.startsWith('/')){const [cmd,...args]=t.slice(1).split(/\s+/);simFire({...base,k:'command',cmd:cmd.toLowerCase(),args},`/${cmd} by ${u.name.split(' ')[0]}`);return}
  const day=new Date(simNow()).toDateString();if(s.day[u.id]!==day){s.day[u.id]=day;simFire({...base,k:'daily'},`First message today, ${u.name.split(' ')[0]}`)}

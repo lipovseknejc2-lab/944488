@@ -19,6 +19,7 @@ echo "== stress";    (cd "$T" && node ../stress.js) | grep -E "ms|heap|taps|exte
 echo "== notes";    (cd "$T" && node ../notes.js)  | grep -E "FAIL|passed"
 echo "== groups";   (cd "$T" && node ../groups.js) | grep -E "FAIL|passed"
 echo "== plugins";  (cd "$T" && node ../plugins.js) | grep -E "FAIL|passed"
+echo "== versions"; (cd "$T" && node ../versions.js) | grep -E "FAIL|passed"
 echo "== focus";    (cd "$T" && node ../focus.js)  | grep -E "FAIL|passed"
 echo "== offline";   node tests/offl.js "$PWD/$T"   | grep -E "FAIL|passed"
 # Atelier Plugins, the desktop hub, on its own and together with Atelier (same site, like GitHub Pages)

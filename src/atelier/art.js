@@ -1,6 +1,7 @@
 /* ============ ATELIER · ART ============
    One ink line, one accent. Icons on a 24 grid, characters on a 100 grid, avatars on a 40 grid. */
 const ICON={
+ mute:'M4 9.5h4l5-4v13l-5-4H4zM16.5 9.5l4 5M20.5 9.5l-4 5',
 home:'M4 11L12 4.6L20 11M6.2 9.4V19.4H10.2V14.6H13.8V19.4H17.8V9.4',
 focus:'M4 13a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M12 8.8V13L14.8 14.6M9.5 2.8H14.5',
 notes:'M6 3.6H14.6L18.4 7.4V20.4H6ZM14.4 3.8V7.6H18.2M8.6 11.6C10 10.6 11.2 12.6 12.6 11.6S15 11 15.6 11.4M8.6 15H13.4',
