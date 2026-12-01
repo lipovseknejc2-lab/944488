@@ -72,10 +72,13 @@ const noteGlyph=(col='var(--accent)')=>`<svg class="ng" viewBox="0 0 48 48" fill
 const KNOT='M11 51C17 41 24 31 21 22C18 13 7 17 10.5 27C14 37 35 38 45 27C53 18 47.5 9 40.5 13C33 17 40 34 53 51';
 const knot=(cls='kn',sw=4.4)=>`<svg class="${cls}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${KNOT}"/></svg>`;
 /* app mark: a symmetrical A in one ink line; a soft rounded top; the clay crossbar runs through it like a thread and curls up to a small knot at the end */
-const MARK_A='M10.5 47L23.6 15.2C24.4 13.2 25.2 12.2 26 12.2C26.8 12.2 27.6 13.2 28.4 15.2L41.5 47';
-const MARK_B='M12.6 34.2C18 31.8 22.6 31.2 26 31.2C31.8 31.2 37.4 32.6 42.2 30.4C45.4 28.9 46.6 25.8 45.6 23.4';
-const MARK_DOT=[44.4,19.6]; // the end of the thread
-function markSVG(bg=true,sw=4){return`<svg viewBox="0 0 56 56" aria-hidden="true">${bg?'<rect width="56" height="56" rx="13" fill="#f4efe6"/>':''}<g fill="none" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="${MARK_A}" stroke="${bg?'#24211d':'currentColor'}"/><path d="${MARK_B}" stroke-width="${(sw*.9).toFixed(2)}" stroke="${bg?'#d9764f':'var(--accent)'}"/></g><circle cx="${MARK_DOT[0]}" cy="${MARK_DOT[1]}" r="${(sw*.65).toFixed(2)}" fill="${bg?'#d9764f':'var(--accent)'}"/></svg>`}
+const MARK_A='M11.4 46.4L23.1 16.4C24.1 13.8 25 12.6 26 12.6C27 12.6 27.9 13.8 28.9 16.4L40.6 46.4';
+const MARK_B='M13.4 34.4C18.6 32 22.8 31.4 26 31.4C31.4 31.4 36.6 32.8 41.4 30.8C44.6 29.4 46.2 26.6 45.6 24';
+const MARK_DOT=[44.4,18.4]; // the end of the thread
+/* the weights of the mark: a bold, even ink A, a thread a little lighter, a full round knot */
+const MARK_W={a:5.4,b:4.8,r:3.1};
+/* with bg: the app icon itself, a lit mark on plain charcoal. Without: the mark in the page's own ink and accent. */
+function markSVG(bg=true,sw=MARK_W.a){const k=sw/MARK_W.a,g='mkg'+Math.round(sw*10);return`<svg viewBox="0 0 56 56" aria-hidden="true">${bg?`<defs><filter id="${g}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.3" result="b"/><feColorMatrix in="b" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .55 0" result="s"/><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="56" height="56" rx="13" fill="#191714"/><g transform="translate(5.6 5.4) scale(.8)" filter="url(#${g})">`:'<g>'}<g fill="none" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="${MARK_A}" stroke="${bg?'#f7f1e7':'currentColor'}"/><path d="${MARK_B}" stroke-width="${(MARK_W.b*k).toFixed(2)}" stroke="${bg?'#f0906a':'var(--accent)'}"/></g><circle cx="${MARK_DOT[0]}" cy="${MARK_DOT[1]}" r="${(MARK_W.r*k).toFixed(2)}" fill="${bg?'#f0906a':'var(--accent)'}"/></g></svg>`}
 
 /* ---- characters: gesture figures, unfinished on purpose. P = ink paths, A = accent paths ---- */
 const FIG={cheer:{P:['M46 20C40 20 37 25 38.5 30C40 35 46 36.5 49.5 33C53 29.5 51.5 23 47.5 21.6','M46 37C45 48 44.5 58 45 68','M45 68C42 76 40 84 38 93','M45 68C48 76 51 84 54 93','M46 44C40 48 36 53 37 58C38.5 61 41.5 61 44.5 59','M47 43C54 40 59 35 61.5 28'],A:['M58.6 28.6C57.6 25.6 58.6 22.6 61.6 22.4L66 22.2C68 22.2 68.6 24.6 67.6 26.4L66.6 28.6C65 30 60.6 30.4 58.6 28.6Z','M62.4 22.4C62 19 62.6 15.6 64.6 14.2C66.2 13.2 67.2 15 66.6 17L65.6 22.2','M73 13C75.5 14.5 76.6 17 76.2 19.6','M71 7.5C74.6 8.4 77.4 10.6 78.6 13.4']},
@@ -111,7 +114,7 @@ function posterSVG(po,w){const bg=po.dark?'#1f1d1a':'#f4efe6',ink=po.dark?'#f2ec
  <g transform="translate(58 46) scale(2.1)" fill="none">${figure(po.fig,{ink,acc:po.acc,sw:2.1}).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</g>
  <text x="28" y="${po.t.includes('\n')?312:330}" font-size="27" fill="${ink}" letter-spacing="-.3">${po.t.split('\n').map((l,i)=>`<tspan x="28" dy="${i?31:0}">${escH(l)}</tspan>`).join('')}</text>
  <text x="28" y="364" font-size="9.5" fill="${mu}" letter-spacing="2.4" font-family="Instrument Sans, Helvetica, sans-serif" font-weight="600">${escH(po.s)}</text>
- <g transform="translate(246 342) scale(.5)" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="${MARK_A}" stroke="${ink}"/><path d="${MARK_B}" stroke="${po.acc}" stroke-width="3.6"/><circle cx="${MARK_DOT[0]}" cy="${MARK_DOT[1]}" r="2.6" fill="${po.acc}" stroke="none"/></g></svg>`}
+ <g transform="translate(246 342) scale(.5)" fill="none" stroke-width="${MARK_W.a}" stroke-linecap="round" stroke-linejoin="round"><path d="${MARK_A}" stroke="${ink}"/><path d="${MARK_B}" stroke="${po.acc}" stroke-width="${MARK_W.b}"/><circle cx="${MARK_DOT[0]}" cy="${MARK_DOT[1]}" r="${MARK_W.r}" fill="${po.acc}" stroke="none"/></g></svg>`}
 /* ---- focus clock ---- */
 function clockSVG(frac,phase){const R=118,C=2*Math.PI*R,ticks=[];for(let i=0;i<60;i++){const a=i/60*Math.PI*2-Math.PI/2,big=i%5===0,r1=R+16,r2=R+(big?27:22),j=((i*37)%7-3)*.12;
   ticks.push(`<line x1="${(150+Math.cos(a+j*.01)*r1).toFixed(1)}" y1="${(150+Math.sin(a+j*.01)*r1).toFixed(1)}" x2="${(150+Math.cos(a)*r2).toFixed(1)}" y2="${(150+Math.sin(a)*r2).toFixed(1)}" stroke-width="${big?2.2:1.3}" opacity="${big?.75:.35}"/>`)}

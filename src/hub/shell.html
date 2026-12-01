@@ -7,8 +7,8 @@
 <meta name="description" content="Build plugins for Atelier groups with nodes or code, test them, and send them to your phone.">
 <meta name="theme-color" content="#151412">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon.svg?v=lit" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=lit">
 <style>
 /*FONTS*/
 :root{color-scheme:dark;--bg:#141311;--bg2:#1a1917;--card:#201f1c;--card2:#272522;--card3:#2f2d29;--line:rgba(239,232,220,.09);--line2:rgba(239,232,220,.16);--fill:rgba(239,232,220,.06);--text:#efe8dc;--ink2:#cbc3b6;--muted:#8f877b;
@@ -37,7 +37,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 .lab{display:flex;align-items:center;gap:7px;font:700 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--lc,var(--muted))}.lab .ic{width:16px;height:16px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--text);color:var(--bg);padding:11px 18px;border-radius:14px;font-weight:650;font-size:14px;z-index:99;transition:.35s var(--ease);pointer-events:none;max-width:80vw;text-align:center}#toast.show{opacity:1;transform:translate(-50%,0)}
 /* marks and shared bits */
-.hubm{fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}.hubm .ha{stroke:var(--text);stroke-width:4}.hubm .hb{stroke:var(--accent);stroke-width:3.6}.hubm .hp{fill:var(--accent);stroke:none}
+.hubm{fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}.hubm .ha{stroke:var(--text);stroke-width:5.4}.hubm .hb{stroke:var(--accent);stroke-width:4.8}.hubm .hp{fill:var(--accent);stroke:none}
 .fig{width:100%;height:100%;color:var(--text)}.fig path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .pkpic{--pc:var(--accent);width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--pc) 16%,var(--bg));color:var(--pc);overflow:hidden;border:1px solid color-mix(in srgb,var(--pc) 26%,transparent)}
 .pkpic svg{width:56%;height:56%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.pkpic.img img{width:100%;height:100%;object-fit:cover}.pkpic.md{width:40px;height:40px;border-radius:12px}.pkpic.lg{width:52px;height:52px;border-radius:16px}.pkpic.sm{width:30px;height:30px;border-radius:9px}
@@ -64,7 +64,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 .licrights{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:13.5px;color:var(--ink2)}.licrights li{display:flex;gap:8px;align-items:center}.licrights .ic{width:16px;height:16px;color:var(--green)}
 .licfoot{position:relative;display:flex;align-items:center;gap:20px;border-top:1px solid var(--line);padding-top:14px}.licsig{font:600 34px/1 var(--hand);color:var(--accent);transform:rotate(-4deg)}.licbar{display:flex;gap:2px;height:30px;align-items:stretch;flex:1;max-width:220px}.licbar i{background:var(--ink2);opacity:.8}
 .licseal{width:96px;height:96px;margin-left:auto;transform:rotate(-12deg);animation:seal .7s .6s var(--spring) both}.liccard:not(.fresh) .licseal{animation:none}@keyframes seal{from{opacity:0;transform:rotate(-12deg) scale(1.6)}}
-.licseal .s1{fill:none;stroke:var(--accent);stroke-width:2}.licseal .s2{fill:none;stroke:var(--accent);stroke-width:1;opacity:.6}.licseal text{font:700 8.6px var(--mono);letter-spacing:.14em;fill:var(--accent)}.licseal .ha{stroke:var(--accent);stroke-width:4;fill:none}.licseal .hb{stroke:var(--accent);stroke-width:3.6;fill:none;stroke-linecap:round}.licseal .hp{fill:var(--accent)}
+.licseal .s1{fill:none;stroke:var(--accent);stroke-width:2}.licseal .s2{fill:none;stroke:var(--accent);stroke-width:1;opacity:.6}.licseal text{font:700 8.6px var(--mono);letter-spacing:.14em;fill:var(--accent)}.licseal .ha{stroke:var(--accent);stroke-width:5.4;fill:none}.licseal .hb{stroke:var(--accent);stroke-width:4.8;fill:none;stroke-linecap:round}.licseal .hp{fill:var(--accent)}
 /* ===== shell ===== */
 .shell{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
 .side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px;padding:20px 14px;border-right:1px solid var(--line);background:var(--bg2)}
@@ -210,7 +210,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 .phone{fill:var(--card3);stroke:currentColor;stroke-width:2}.pscr{fill:var(--bg)}.notch{fill:currentColor;opacity:.5}.chpl{fill:color-mix(in srgb,var(--blue) 22%,transparent)}.bt7{font:700 7px var(--sans);fill:var(--blue)}.bt8{font:700 6px var(--mono);fill:var(--violet);letter-spacing:.08em}.bt9{font:700 14px var(--sans);fill:var(--text)}
 .rxc{fill:var(--card2);stroke:var(--line2)}.av1{fill:color-mix(in srgb,var(--accent) 55%,var(--card))}.av2{fill:color-mix(in srgb,var(--blue) 55%,var(--card))}.av3{fill:color-mix(in srgb,var(--green) 55%,var(--card))}
 .scan{fill:var(--accent);opacity:.85;animation:scan 2.2s ease-in-out infinite}@keyframes scan{0%,100%{transform:translateY(0)}50%{transform:translateY(124px)}}
-.plq{fill:var(--card2);stroke:currentColor;stroke-width:2}.plq2{fill:none;stroke:var(--accent);stroke-width:1;stroke-dasharray:3 3}.pa{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.ppb{fill:none;stroke:var(--accent);stroke-width:3.6;stroke-linecap:round}.pp{fill:var(--accent)}
+.plq{fill:var(--card2);stroke:currentColor;stroke-width:2}.plq2{fill:none;stroke:var(--accent);stroke-width:1;stroke-dasharray:3 3}.pa{fill:none;stroke:currentColor;stroke-width:5.4;stroke-linecap:round;stroke-linejoin:round}.ppb{fill:none;stroke:var(--accent);stroke-width:4.8;stroke-linecap:round}.pp{fill:var(--accent)}
 .pt1{font:400 18px var(--serif);fill:var(--text);letter-spacing:.02em}.pt2{font:700 7px var(--mono);letter-spacing:.16em;fill:var(--accent)}.pt3{font:600 10px var(--mono);letter-spacing:.14em;fill:var(--muted)}.raise{animation:lift 3.6s var(--ease) infinite}
 .spark path{stroke:var(--accent);stroke-width:2;stroke-linecap:round;fill:none}.spark{animation:twinkle 2.4s infinite}.spark.s2{animation-delay:.8s}.spark.s3{animation-delay:1.6s}@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:none}}
 .spark.s1{transform-origin:70px 76px}.spark.s2{transform-origin:296px 57px}.spark.s3{transform-origin:300px 154px}

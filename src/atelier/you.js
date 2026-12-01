@@ -63,7 +63,7 @@ function pSettings(){const s=S.settings;after(()=>{$$('[data-th]').forEach(b=>b.
  <div class="card"><h3>Data</h3><p class="sub">Everything is saved on this device with a backup copy. Export to move it to another device.</p>
  <p class="sub sm">Backup files hold everything in this app, so keep them somewhere safe.</p><button class="btn full" onclick="exportAll()">${ic('download')} Export backup</button><label class="btn full">${ic('upload')} Import backup<input id="imp" type="file" accept="application/json,.json" hidden></label>
  <button class="btn danger full" onclick="ask('Sign out and erase everything on this device?',async()=>{try{await IDB.clear()}catch(e){};VAULT.forget();PROFILE=null;LS.removeItem(KEY);LS.removeItem(BKEY);S=DEF();OB={i:0,h:0,c:0};go('today')},'Erase')">${ic('logout')} Sign out and erase</button></div>
- <div class="brand">${markSVG(false,3.4)}Atelier</div></div>`}
+ <div class="brand">${markSVG(false,4.8)}Atelier</div></div>`}
 async function exportAll(){toast('Preparing backup…');const blobs={};try{for(const k of await IDB.keys()){if(String(k).startsWith('key:'))continue;const v=await IDB.get(k);if(v instanceof Blob){blobs[k]={type:v.type,data:await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(v)})}}else blobs[k]={json:v}}}catch(e){}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...S,_blobs:blobs,...(PROFILE?{_profile:PROFILE}:{})})],{type:'application/json'}));a.download=`atelier-${today()}.json`;a.click();toast('Backup exported')}
 /* switch between the student and the work space */

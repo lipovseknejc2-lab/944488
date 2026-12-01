@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f6f3ee">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Atelier">
-<link rel="manifest" href="manifest.webmanifest?v=matte"><link rel="icon" href="icon.svg?v=matte" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=matte">
+<link rel="manifest" href="manifest.webmanifest?v=lit"><link rel="icon" href="icon.svg?v=lit" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=lit">
 <!--HEAD-END-->
 <script>try{var _t=(JSON.parse(localStorage.getItem('atelier-v1')||'{}').settings||{}).theme;if(_t==='dark'||(_t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <style>
@@ -124,7 +124,7 @@ input.bad,.seg.bad{border-color:var(--red)!important;box-shadow:0 0 0 3px color-
 body:has(.convop) #mini{bottom:calc(76px + env(safe-area-inset-bottom))}
 /* splash */
 #splash{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s var(--ease),visibility .6s}#splash.out{opacity:0;visibility:hidden}
-#splash svg{width:96px;height:96px}#splash path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s var(--ease) .1s forwards}#splash path+path{animation-delay:.7s;animation-duration:.7s}#splash .sdot{opacity:0;transform-origin:44.4px 19.6px;animation:sdot .5s var(--ease) 1.3s forwards}@keyframes sdot{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+#splash svg{width:96px;height:96px}#splash path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s var(--ease) .1s forwards}#splash path+path{animation-delay:.7s;animation-duration:.7s}#splash .sdot{opacity:0;transform-origin:44.4px 18.4px;animation:sdot .5s var(--ease) 1.3s forwards}@keyframes sdot{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
 #splash b{font-family:var(--serif);font-weight:400;font-size:28px;letter-spacing:.02em;opacity:0;animation:fadeUp .8s var(--ease) .8s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 /* motion */
@@ -142,7 +142,7 @@ body:has(.convop) #mini{bottom:calc(76px + env(safe-area-inset-bottom))}
 .ob{max-width:440px;margin:0 auto;min-height:calc(100vh - 80px);display:flex;flex-direction:column;justify-content:center;padding:20px 0 30px}
 .obart .fig{width:min(70vw,280px);height:min(70vw,280px);margin:0 auto;display:block;color:var(--text)}.ob .hand{font-size:42px;line-height:1.05;margin:10px 0 8px;font-family:var(--hand)}.lead{color:var(--muted);font-size:17px;margin:0 0 18px}
 .dots{display:flex;gap:6px;justify-content:center;margin:8px 0}.dots i{width:7px;height:7px;border-radius:9px;background:var(--fill2);transition:width .3s}.dots i.on{width:22px;background:var(--text)}
-.obmark{width:64px;height:64px;margin-bottom:14px;filter:drop-shadow(0 10px 24px rgba(60,45,25,.18))}.obmark svg{width:100%;height:100%}.avpick{display:flex;justify-content:center;margin:16px 0 6px}
+.obmark{width:72px;height:72px;margin-bottom:14px;border-radius:17px;filter:drop-shadow(0 12px 26px rgba(30,22,12,.28))}.obmark svg{width:100%;height:100%}.avpick{display:flex;justify-content:center;margin:16px 0 6px}
 /* today */
 .th{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;margin:4px 0 12px}.thav .av{box-shadow:0 0 0 2px var(--card2)}
 .ttl{position:relative;justify-self:center;font-size:34px;font-family:var(--hand);font-weight:600}.uline{position:absolute;left:-6%;bottom:-4px;width:112%;height:10px}.uline path{stroke-dasharray:130;stroke-dashoffset:130;animation:ul 1s var(--ease) .3s forwards}@keyframes ul{to{stroke-dashoffset:0}}
@@ -938,7 +938,7 @@ body.svl #rail,body.svr #rail,body.svl #mini,body.svr #mini{opacity:0;pointer-ev
 .plin{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:650;color:var(--green)}.plin .ic{width:14px;height:14px}
 .plhub{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(165deg,color-mix(in srgb,var(--text) 6%,var(--card)),var(--card) 70%)}.plhub b{font-size:17px}.plhub p{margin:4px 0 10px}
 .plhubm{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--text);flex:none}
-.hubm{fill:none;stroke-linecap:round;stroke-linejoin:round}.hubm .ha{stroke:var(--bg);stroke-width:4}.hubm .hb{stroke:var(--accent);stroke-width:3.6}.hubm .hp{fill:var(--accent);stroke:none}
+.hubm{fill:none;stroke-linecap:round;stroke-linejoin:round}.hubm .ha{stroke:var(--bg);stroke-width:5.4}.hubm .hb{stroke:var(--accent);stroke-width:4.8}.hubm .hp{fill:var(--accent);stroke:none}
 .plhero{display:flex;gap:16px;align-items:flex-start}.plhero h2{font-family:var(--serif);font-weight:400;font-size:28px;margin:0 0 2px;line-height:1.1}.plhero p{margin:10px 0 12px}
 .plinfo{margin-top:12px}.plrow{padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px}.plrow:last-child{border-bottom:none}
 .plcmds{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.plcmds p{flex-basis:100%;margin:4px 0 0}
@@ -1049,6 +1049,6 @@ li.added .plnk{color:var(--green);background:color-mix(in srgb,var(--green) 14%,
 </head>
 <body>
 <div class="bgwash"><i></i><i></i><i></i></div>
-<div id="splash"><svg viewBox="0 0 56 56" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" stroke="var(--text)" d="M10.5 47L23.6 15.2C24.4 13.2 25.2 12.2 26 12.2C26.8 12.2 27.6 13.2 28.4 15.2L41.5 47"/><path pathLength="1" stroke="var(--accent)" stroke-width="3.3" d="M12.6 34.2C18 31.8 22.6 31.2 26 31.2C31.8 31.2 37.4 32.6 42.2 30.4C45.4 28.9 46.6 25.8 45.6 23.4"/><circle class="sdot" cx="44.4" cy="19.6" r="2.4" fill="var(--accent)"/></svg><b>Atelier</b></div>
+<div id="splash"><svg viewBox="0 0 56 56" fill="none" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" stroke="var(--text)" d="M11.4 46.4L23.1 16.4C24.1 13.8 25 12.6 26 12.6C27 12.6 27.9 13.8 28.9 16.4L40.6 46.4"/><path pathLength="1" stroke="var(--accent)" stroke-width="4.8" d="M13.4 34.4C18.6 32 22.8 31.4 26 31.4C31.4 31.4 36.6 32.8 41.4 30.8C44.6 29.4 46.2 26.6 45.6 24"/><circle class="sdot" cx="44.4" cy="18.4" r="3.1" fill="var(--accent)"/></svg><b>Atelier</b></div>
 <div id="shell"><main id="view"></main><nav id="tabs" aria-label="Main"></nav><div id="mini" hidden onclick="go('focus')"></div><aside id="rail" class="rail" aria-label="Palette" hidden></aside></div>
 <div id="modal"></div><div id="toast" role="status"></div>

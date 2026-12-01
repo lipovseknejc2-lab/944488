@@ -389,7 +389,7 @@ await p.setInputFiles('#obF input[type=file]',[]).catch(()=>{});
  ok(await E(()=>S.usage.days[today()].space===1),'switching space uses a knot');
  await G('you');await r.click('.spseg [data-sp=student]');await Z(700);
  // logo
- ok(await E(()=>MARK_A.startsWith('M10.5 47L23.6 15.2')&&MARK_B.startsWith('M12.6 34.2')&&Array.isArray(MARK_DOT)&&posterSVG(POSTERS[0]).includes(MARK_B)&&markSVG().includes(MARK_A)&&document.querySelector('#splash')===null||document.querySelector('#splash path').getAttribute('d')===MARK_A),'the new mark is used in the app, splash and posters');
+ ok(await E(()=>MARK_A.startsWith('M11.4 46.4L23.1 16.4')&&MARK_B.startsWith('M13.4 34.4')&&MARK_W.a>=5&&Array.isArray(MARK_DOT)&&posterSVG(POSTERS[0]).includes(MARK_B)&&markSVG().includes(MARK_A)&&document.querySelector('#splash')===null||document.querySelector('#splash path').getAttribute('d')===MARK_A),'the new mark is used in the app, splash and posters');
  ok(await E(()=>{const n=MARK_A.match(/[\d.]+/g).map(Number);const xs=n.filter((_,i)=>i%2===0);return xs.every((x,i)=>Math.abs(x+xs[xs.length-1-i]-(xs[0]+xs[xs.length-1]))<.01)}),'the A is exactly symmetrical');
  // knot scale
  let k=await E(()=>S.usage.total);await E(()=>use('msg'));ok(await E(k=>S.usage.total===k+8,k),'one message is 8 knots');
