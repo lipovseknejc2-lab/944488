@@ -4,7 +4,7 @@ const REDUCE=matchMedia('(prefers-reduced-motion: reduce)');
 const LS={m:{},get(k){try{return localStorage.getItem(k)}catch(e){return this.m[k]||null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){this.m[k]=v;return false}},del(k){try{localStorage.removeItem(k)}catch(e){}delete this.m[k]}};
 const KEY='tamis-v1';
 const DEF=()=>({v:1,me:null,theme:'auto',skin:'mint',sound:true,awake:true,flip:false,home:[{id:'hello',s:2},{id:'trackers',s:2},{id:'today',s:2},{id:'timers',s:1},{id:'learn',s:1},{id:'shortcuts',s:2},{id:'community',s:2}],
- pins:['tool:timer','tool:salt','rec:sauerkraut'.replace('sauerkraut','kraut'),'tech:julienne'],saved:[],mine:[],cooked:[],lessons:{},practiced:{},trackers:[],timers:[],shop:[],posts:[],liked:{},bookmarks:{},comments:{},ws:{},follows:{},chats:[],patches:{},play:null,shared:0});
+ pins:['tool:timer','tool:salt','rec:sauerkraut'.replace('sauerkraut','kraut'),'tech:julienne'],saved:[],mine:[],cooked:[],lessons:{},practiced:{},trackers:[],timers:[],shop:[],posts:[],liked:{},bookmarks:{},comments:{},ws:{},follows:{},chats:[],ratings:{},patches:{},ranks:{},play:null,shared:0});
 let S=DEF();
 try{const raw=LS.get(KEY);if(raw){const d=JSON.parse(raw);if(d&&typeof d==='object')S={...DEF(),...d}}}catch(e){try{const b=LS.get(KEY+'-backup');if(b)S={...DEF(),...JSON.parse(b)}}catch(_){}}
 let _sv=0,_warned=false,_dirty=false;
@@ -17,7 +17,27 @@ const IDB={mem:{},db:null,open(){return this.db||(this.db=new Promise(res=>{try{
  async tx(mode,fn){const db=await this.open();if(!db)return null;return new Promise(res=>{try{const t=db.transaction('blobs',mode),r=fn(t.objectStore('blobs'));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>res(null)}catch(e){res(null)}})},
  async set(k,v){this.mem[k]=v;await this.tx('readwrite',s=>s.put(v,k))},async get(k){if(this.mem[k])return this.mem[k];const v=await this.tx('readonly',s=>s.get(k));if(v)this.mem[k]=v;return v||null},
  async del(k){delete this.mem[k];await this.tx('readwrite',s=>s.delete(k))},async clear(){this.mem={};await this.tx('readwrite',s=>s.clear())},async keys(){const k=await this.tx('readonly',s=>s.getAllKeys());return[...new Set([...(k||[]),...Object.keys(this.mem)])]}};
-function hydrate(root=document){$$('[data-blob]',root).forEach(async el=>{const v=await IDB.get(el.dataset.blob);if(!v){el.alt='Photo not on this phone';return}if(el.tagName==='IMG')el.src=v;else el.href=v})}
+/* ---- update what is on screen in place: nothing blinks, scroll and typing stay, only new things move in ---- */
+const keyOf=n=>n.nodeType!==1?null:n.id||n.getAttribute('data-key')||n.getAttribute('data-wg')||(n.hasAttribute('data-a')?`a:${n.getAttribute('data-a')}:${n.getAttribute('data-x')}:${n.getAttribute('data-y')}`:null)||(n.hasAttribute('data-f')?'f:'+n.getAttribute('data-f'):null)||(n.hasAttribute('data-i')||n.hasAttribute('data-s')?`d:${n.getAttribute('data-i')}:${n.getAttribute('data-s')}:${n.getAttribute('data-k')}`:null);
+function morph(a,b){if(a.nodeType!==1){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return}
+ const tag=a.tagName,oldVal=a.getAttribute('value'),oldText=tag==='TEXTAREA'?a.defaultValue:null,live=a.hasAttribute('data-scene')||a.hasAttribute('data-cook'),was=live?a.getAttribute('data-scene')+a.getAttribute('data-cook')+a.getAttribute('data-o'):'',blob=a.getAttribute('data-blob');
+ for(const{name}of[...a.attributes])if(!b.hasAttribute(name)&&!(name==='open'&&tag==='DETAILS')&&!((name==='src'||name==='href')&&a.hasAttribute('data-blob')&&b.hasAttribute('data-blob')))a.removeAttribute(name);
+ for(const{name,value}of[...b.attributes])if(a.getAttribute(name)!==value)a.setAttribute(name,value);
+ if(blob&&b.getAttribute('data-blob')!==blob){a.removeAttribute('src')}
+ if(tag==='INPUT'&&a.type!=='file'&&b.getAttribute('value')!==oldVal)a.value=b.getAttribute('value')||'';
+ if(tag==='TEXTAREA'){if(b.defaultValue!==oldText){a.defaultValue=b.defaultValue;a.value=b.defaultValue}return}
+ if(live){if(was!==b.getAttribute('data-scene')+b.getAttribute('data-cook')+b.getAttribute('data-o')){a.replaceChildren(...b.childNodes);a._o=null}return}
+ morphKids(a,b);if(tag==='SELECT'&&b.value!==a.value)a.value=b.value}
+function morphKids(a,b){const keyed=new Map,used=new Set;for(const o of a.childNodes){const k=keyOf(o);if(k&&!keyed.has(k))keyed.set(k,o)}
+ let ref=a.firstChild;
+ for(const n of[...b.childNodes]){while(ref&&used.has(ref))ref=ref.nextSibling;const k=keyOf(n);let m=k?keyed.get(k):null;
+  if(m&&(used.has(m)||m.nodeName!==n.nodeName))m=null;
+  if(!m&&!k&&ref&&!keyOf(ref)&&ref.nodeName===n.nodeName)m=ref;
+  if(m){used.add(m);if(m===ref)ref=ref.nextSibling;else a.insertBefore(m,ref);morph(m,n)}
+  else{a.insertBefore(n,ref);used.add(n);if(n.nodeType===1&&n.namespaceURI==='http://www.w3.org/1999/xhtml'&&!REDUCE.matches){n.classList.add('fresh');setTimeout(()=>n.classList.remove('fresh'),460)}}}
+ for(const o of[...a.childNodes])if(!used.has(o))o.remove()}
+function repaint(el,html){const t=el.cloneNode(false);t.innerHTML=html;morphKids(el,t)}
+function hydrate(root=document){$$('[data-blob]',root).forEach(async el=>{const v=await IDB.get(el.dataset.blob);if(!v){el.alt='Photo not on this phone';return}if(el.tagName==='IMG'||el.tagName==='VIDEO'){if(el.getAttribute('src')!==v){el.src=v;if(el.tagName==='VIDEO'){el.muted=true;el.play().catch(()=>{})}}}else el.href=v})}
 
 /* ---- time and numbers ---- */
 const NOW=()=>Date.now(),DAY=864e5;
@@ -34,7 +54,8 @@ const ingText=(i,k=1)=>`${amt(i[0]*k,i[1])}${i[1]?' '+i[1]:''} ${i[2]}`;
 const recipe=id=>RECIPES.find(r=>r.id===id)||S.mine.find(r=>r.id===id)||null;
 const allRecipes=()=>[...S.mine,...RECIPES];
 const topic=id=>TOPICS.find(t=>t.id===id)||TOPICS[0];
-const stepText=(r,st,k=1)=>escH(st.t).replace(/\[(\d+)\]/g,(m,i)=>r.ing[+i]?`<b>${escH(ingText(r.ing[+i],k))}</b>`:m);
+const ingHTML=(i,k=1)=>{const q=`${amt(i[0]*k,i[1])}${i[1]?' '+i[1]:''}`.trim();return`<b class="ingx">${q?`<span class="q">${escH(q)}</span> `:''}<span class="w">${escH(i[2])}</span></b>`};
+const stepText=(r,st,k=1)=>keyWords(escH(st.t)).replace(/\[(\d+)\]/g,(m,i)=>r.ing[+i]?ingHTML(r.ing[+i],k):m);
 /* the kitchen check: simple, honest rules that a shared recipe has to pass before it can be pinned */
 function kitchenCheck(r){const bad=[],text=(r.title+' '+r.ing.map(i=>i[2]).join(' ')+' '+r.steps.map(s=>s.t).join(' ')).toLowerCase(),ing=r.ing.map(i=>String(i[2]).toLowerCase()).join(' '),temps=[...text.matchAll(/(\d{2,3})\s*°\s*c/g)].map(m=>+m[1]).concat(r.steps.map(s=>s.temp||0));
  if(!r.title.trim())bad.push('Give it a name.');if(r.ing.length<2)bad.push('List at least two ingredients.');if(r.steps.length<2)bad.push('Write at least two steps.');
@@ -62,7 +83,7 @@ const timerLeft=t=>t.left?t.left:Math.max(0,(t.end-NOW())/1000);
 function tick(){let rang=null;for(const t of S.timers)if(!t.done&&!t.left&&t.end<=NOW()){t.done=true;rang=t}
  if(rang){save();beep([784,988,1175,988,1175],.22);buzz([200,120,200,120,300]);toast(rang.name+' is done');if(!$('#play'))refresh()}
  $$('[data-timer]').forEach(el=>{const t=S.timers.find(x=>x.id===el.dataset.timer);if(t)el.textContent=t.done?'Done':clock(timerLeft(t))});
- $$('[data-until]').forEach(el=>{const s=(+el.dataset.until-NOW())/1000;el.textContent=s<=0?'now':s<3600?'in '+clock(s):s<86400?'in '+Math.floor(s/3600)+' h '+Math.round(s%3600/60)+' min':'in '+Math.round(s/86400)+' d'});
+ $$('[data-until]').forEach(el=>{const s=(+el.dataset.until-NOW())/1000;el.textContent=s<=0?'now':s<3600?'in '+clock(s):s<86400?'in '+Math.floor(Math.round(s/60)/60)+' h '+Math.round(s/60)%60+' min':'in '+Math.round(s/86400)+' d'});
  pill();if(typeof playTick==='function')playTick()}
 setInterval(tick,500);
 function pill(){const run=S.timers.filter(t=>!t.done).sort((a,b)=>timerLeft(a)-timerLeft(b))[0],done=S.timers.find(t=>t.done),t=done||run;let el=$('#timerpill');
@@ -75,10 +96,16 @@ function pill(){const run=S.timers.filter(t=>!t.done).sort((a,b)=>timerLeft(a)-t
 let _tt=0;
 function toast(msg){let t=$('#toast');if(t)t.remove();t=document.createElement('div');t.id='toast';t.setAttribute('role','status');t.textContent=msg;document.body.appendChild(t);clearTimeout(_tt);_tt=setTimeout(()=>t.remove(),2600)}
 let _sheet=null;
-function sheet(title,html,{onClose}={}){closeSheet(true);const sc=document.createElement('div');sc.id='scrim';sc.dataset.a='close';
+function sheet(title,html,{onClose}={}){const open=$('#sheet');
+ if(open){/* already open: change what is inside, never slide away and back */
+  const body=$('.sbody',open);
+  if(open.getAttribute('aria-label')===title){repaint(body,html);_sheet={onClose}}
+  else{const c=_sheet&&_sheet.onClose;c&&c();_sheet={onClose};open.setAttribute('aria-label',title);$('.shead h2',open).textContent=title;body.innerHTML=html;body.classList.remove('swap');void body.offsetWidth;body.classList.add('swap');open.scrollTop=0}
+  hydrate(open);animScan();return}
+ const sc=document.createElement('div');sc.id='scrim';sc.dataset.a='close';
  const sh=document.createElement('div');sh.id='sheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-label',title);
  sh.innerHTML=`<div class="grab"></div><div class="shead"><h2>${escH(title)}</h2><button class="icon-btn" data-a="close" aria-label="Close">${ic('close')}</button></div><div class="sbody">${html}</div>`;
- $('#layers').append(sc,sh);_sheet={onClose};hydrate(sh);
+ $('#layers').append(sc,sh);_sheet={onClose};hydrate(sh);animScan();
  /* swipe the head down to close */
  let y0=null;const hd=sh.firstElementChild.nextElementSibling;[sh.firstElementChild,hd].forEach(h=>{h.addEventListener('touchstart',e=>y0=e.touches[0].clientY,{passive:true});h.addEventListener('touchend',e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>60)closeSheet();y0=null},{passive:true})})}
 function closeSheet(now){const sh=$('#sheet'),sc=$('#scrim');if(!sh)return;const c=_sheet&&_sheet.onClose;_sheet=null;sh.id='';sc.id='';sc.remove();if(now===true||REDUCE.matches)sh.remove();else{sh.id='';sh.className='';sh.style.cssText='display:none';sh.remove()}if(c)c()}
@@ -91,8 +118,10 @@ let route={name:'today',arg:null},stack=[];
 function go(name,arg=null,{replace=false,tab=false}={}){if(!VIEWS[name])return;closeSheet(true);if(tab)stack=[];else if(!replace&&(route.name!==name||route.arg!==arg))stack.push({...route,y:scrollY});route={name,arg};render(true);scrollTo(0,0)}
 function back(){closeSheet(true);const p=stack.pop();route=p?{name:p.name,arg:p.arg}:{name:'today',arg:null};render(true);scrollTo(0,p?p.y:0)}
 function render(entering){const v=VIEWS[route.name]||VIEWS.today,el=$('#view');
- el.innerHTML=`<div class="page ${entering?'enter':'still'}">${v.html(route.arg)}</div>`;
- const pg=el.firstElementChild;[...pg.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,9)));$$('.grid2,.grid3,.wgrid,.list,.stag',pg).forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,12))));
+ const box=document.createElement('div');box.innerHTML=`<div class="page ${entering?'enter':'still'}">${v.html(route.arg)}</div>`;
+ const next=box.firstElementChild;[...next.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,9)));$$('.grid2,.grid3,.wgrid,.list,.stag',next).forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,12))));
+ if(!entering&&el.firstElementChild)morph(el.firstElementChild,next);else el.replaceChildren(next);
+ const pg=el.firstElementChild;
  hydrate(el);v.after&&v.after(route.arg);navSync(v.tab||route.name);animScan();countUp(pg,entering)}
 function refresh(){if(!S.me)return;const y=scrollY;const f=document.activeElement,fid=f&&f.id;render(false);scrollTo(0,y);if(fid){const e=document.getElementById(fid);e&&e.focus()}}
 function countUp(root,entering){if(!entering||REDUCE.matches)return;$$('[data-n]',root).forEach(el=>{const to=+el.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/650);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
@@ -105,18 +134,20 @@ const li=(o)=>`<button class="li" data-a="${o.a}" data-x="${escH(o.x||'')}" ${o.
 
 /* one click handler for everything */
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;const f=ACT[el.dataset.a];if(!f)return;e.preventDefault();f(el.dataset.x,el.dataset.y,el,e)});
-ACT.close=()=>closeSheet();ACT.back=()=>back();ACT.go=(n,a)=>go(n,a||null);ACT.tab=n=>{if(route.name===n&&!stack.length){scrollTo({top:0,behavior:'smooth'});return}go(n,null,{tab:true})};
+ACT.close=()=>closeSheet();
+/* a change of colours cross-fades */
+const smooth=fn=>document.startViewTransition&&!REDUCE.matches?document.startViewTransition(fn):fn();ACT.back=()=>back();ACT.go=(n,a)=>go(n,a||null);ACT.tab=n=>{if(route.name===n&&!stack.length){scrollTo({top:0,behavior:'smooth'});return}go(n,null,{tab:true})};
 addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#sheet'))closeSheet();else if($('#play'))ACT.pclose()}});
 
 /* ---- tab bar (built once) and the side rail ---- */
 function navBuild(){const n=$('#tabs');if(!n.childElementCount)n.innerHTML=`<div class="brand">${mark(34,{flat:true})}Tamis</div><i id="tabhi"></i>`+TABS.map(([id,l,i])=>`<button data-a="tab" data-x="${id}" data-tab="${id}">${ic(i)}<span>${l}</span></button>`).join('');
- n.hidden=false;const r=$('#rail');r.hidden=false;if(!r.childElementCount)r.innerHTML=`<button class="handle" data-a="rail" aria-label="Quick actions" aria-expanded="false"><span></span></button><div class="panel"><button data-a="newtimer">${ic('timer')}Timer</button><button data-a="tool" data-x="convert">${ic('scale')}Convert</button><button data-a="tool" data-x="salt">${ic('jar')}Salt</button><button data-a="compose">${ic('edit')}Post</button><button data-a="tool" data-x="temps">${ic('temp')}Temps</button></div>`}
+ n.hidden=false;const r=$('#rail');r.hidden=false;if(!r.childElementCount)r.innerHTML=`<button class="handle" data-a="rail" aria-label="Quick actions. Hold to move to the other side." aria-expanded="false"><span></span></button><div class="panel"><button data-a="newtimer">${ic('timer')}Timer</button><button data-a="tool" data-x="convert">${ic('scale')}Convert</button><button data-a="tool" data-x="salt">${ic('jar')}Salt</button><button data-a="compose">${ic('edit')}Post</button><button data-a="tool" data-x="temps">${ic('temp')}Temps</button></div>`}
 function navSync(tab){$$('#tabs button[data-tab]').forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
  const i=TABS.findIndex(t=>t[0]===tab),h=$('#tabhi');if(h){h.style.opacity=i<0?0:1;if(i>=0){h.style.translate=`${i*100}% 0`;const b=$(`#tabs [data-tab="${tab}"]`);b&&$('#tabs').style.setProperty('--hitop',b.offsetTop+'px')}}
- railSet(false);$('#rail').style.display=['chat','new','compose'].includes(route.name)?'none':''}
+ railPlace();railSet(false);$('#rail').style.display=['chat','new','compose'].includes(route.name)?'none':''}
 function railSet(o){const r=$('#rail');r.classList.toggle('open',o);const h=r.querySelector('.handle');h&&h.setAttribute('aria-expanded',o)}
 ACT.rail=()=>railSet(!$('#rail').classList.contains('open'));
-document.addEventListener('click',e=>{if($('#rail').classList.contains('open')&&!e.target.closest('#rail .handle'))railSet(false)},true);
+document.addEventListener('click',e=>{if($('#rail').classList.contains('open')&&!e.target.closest('#rail .handle,#railgrab'))railSet(false)},true);
 
 /* ---- theme ---- */
 const darkMQ=matchMedia('(prefers-color-scheme: dark)');
@@ -134,9 +165,16 @@ const scene=(name,o={})=>`<div data-scene="${name}" data-o="${escH(JSON.stringif
 const cook=(pose,vb='-24 -116 80 120')=>`<div data-cook="${pose}" style="width:100%;height:100%">${cookSVG(pose,.6,{vb})}</div>`;
 
 /* ---- patches ---- */
-function award(id){if(S.patches[id])return;S.patches[id]=NOW();save();const p=PATCHES.find(x=>x[0]===id);if(!p)return;beep([523,659,784,1047],.13);
+/* ranks are counted from what you have really done; once sewn on, a rank never comes off */
+const cookedIn=f=>S.cooked.filter(c=>{const r=recipe(c.r);return r&&f(r)}).length;
+const HOT=r=>r.topic==='heat'||/steak|chicken|salmon|braise|beef|fish|pork|goulash|schnitzel/.test(r.id);
+const COUNT={first:()=>S.cooked.length,knife:()=>CUTS.filter(c=>S.practiced[c.id]).length,starter:()=>S.trackers.filter(t=>t.tpl.startsWith('starter')).reduce((n,t)=>n+t.log.filter(l=>l.stage!=null||l.weighed).length,0),
+ ferment:()=>S.trackers.filter(t=>(t.lacto||t.tpl==='lacto'||t.tpl==='hotsauce'||t.tpl==='lemons')&&t.log.length).length,bread:()=>cookedIn(r=>r.topic==='bread'),sauce:()=>cookedIn(r=>r.topic==='sauce'),heat:()=>cookedIn(HOT),share:()=>S.posts.filter(p=>p.by==='me').length,cheese:()=>cookedIn(r=>r.topic==='dairy'),scholar:()=>Object.keys(S.lessons).length,roll:()=>cookedIn(r=>r.topic==='rolls'||/roulade|roll|potica|struklji/.test(r.id)),table:()=>cookedIn(r=>!!r.country)};
+const rankOf=id=>(S.ranks&&S.ranks[id])||(S.patches[id]?1:0);
+function award(id){const p=PATCHES.find(x=>x[0]===id);if(!p)return;const count=COUNT[id](),now=Math.max(S.patches[id]?1:0,p[3].filter(n=>count>=n).length),had=rankOf(id);if(now<=had&&S.patches[id])return;if(!now)return;
+ S.ranks={...S.ranks,[id]:now};if(!S.patches[id])S.patches[id]=NOW();save();beep([523,659,784,1047],.13);
  /* never cover something you are filling in: wait for a quiet screen */
- const show=()=>{if(!S.me)return;if($('#sheet')||$('#play')){setTimeout(show,800);return}sheet('New patch',`<div class="center"><div class="stag" style="display:grid;place-items:center;padding:8px;animation:pop .6s var(--spring)">${patch(id,160)}</div><h2 class="serif" style="font-size:28px">${escH(p[1])}</h2><p class="sub">${escH(p[2])} Done.</p><button class="btn primary full" data-a="close">Sew it on</button></div>`)};
+ const show=()=>{if(!S.me)return;if($('#sheet')||$('#play')){setTimeout(show,800);return}sheet(now>1?'Patch rank '+RANKN[now]:'New patch',`<div class="center"><div class="stag sewn" style="display:grid;place-items:center;padding:8px">${patch(id,170,true,now)}</div><h2 class="serif" style="font-size:28px">${escH(p[1])}${now>1?' '+RANKN[now]:''}</h2><p class="sub">${count} ${escH(p[4])}. ${now<3?`Rank ${RANKN[now+1]} at ${p[3][now]}.`:'Top rank, in gold thread.'}</p><button class="btn primary full" data-a="close">Sew it on</button></div>`)};
  setTimeout(show,900)}
 
 /* ============ WIDGETS: the way Tamis carries information ============ */
@@ -145,7 +183,7 @@ const WREG={};
 function widget(w,key){const k=WK[w.k];if(!k)return'';WREG[key]=w;const st=S.ws[key]||{};
  return`<div class="wg ${k[2]}" data-wg="${escH(key)}"><span class="mk">${mark(20,{flat:true,domeC:'currentColor',threadC:'currentColor'})}</span><div class="lab">${ic(k[1])}<span>${k[0]}</span></div>${WB[w.k](w,st,key)}</div>`}
 function wstate(key,patchObj){S.ws[key]={...(S.ws[key]||{}),...patchObj};save();redrawW(key)}
-function redrawW(key){const w=WREG[key];if(!w)return;$$('[data-wg]').filter(e=>e.dataset.wg===key).forEach(el=>{const t=document.createElement('div');t.innerHTML=widget(w,key);el.replaceWith(t.firstElementChild)})}
+function redrawW(key){const w=WREG[key];if(!w)return;$$('[data-wg]').filter(e=>e.dataset.wg===key).forEach(el=>{const t=document.createElement('div');t.innerHTML=widget(w,key);morph(el,t.firstElementChild)})}
 const wbtn=(label,a,key,y='',cls='')=>`<button class="btn sm ${cls}" data-a="${a}" data-x="${escH(key)}" data-y="${escH(y)}">${label}</button>`;
 const stepper=(key,field,val,step,label)=>`<div class="stepper" role="group" aria-label="${field}"><button data-a="wstep" data-x="${escH(key)}" data-y="${field}:${-step}" aria-label="Less">${ic('minus')}</button><b>${label}</b><button data-a="wstep" data-x="${escH(key)}" data-y="${field}:${step}" aria-label="More">${ic('plus')}</button></div>`;
 const WB={
@@ -178,45 +216,20 @@ async function shareOut(title,text,url){try{if(navigator.share){await navigator.
 function copyText(t,msg='Copied'){const done=()=>toast(msg);if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>manualCopy(t));else manualCopy(t)}
 function manualCopy(t){sheet('Copy this',`<textarea class="in mono" readonly rows="6">${escH(t)}</textarea>`);const a=$('#sheet textarea');a.select()}
 /* anything arriving from outside is rebuilt field by field */
-function cleanRecipe(r){const s=(v,n)=>String(v??'').slice(0,n);if(!r||!Array.isArray(r.ing)||!Array.isArray(r.steps))return null;
- return{id:'u'+uid(''),title:s(r.title,80),topic:TOPICS.some(t=>t.id===r.topic)?r.topic:'world',level:clamp(Math.round(num(r.level,1)),1,3),active:clamp(num(r.active,30),0,9999),total:s(r.total,30),serves:clamp(num(r.serves,2),1,100),unit:s(r.unit||'servings',20),desc:s(r.desc,200),
+function cleanRecipe(r,keep){const media=m=>{const k=m&&keep&&keep(String(m.key));return k?{media:{key:k,kind:m.kind==='video'?'video':'photo',start:clamp(num(m.start),0,3600)}}:{}};const s=(v,n)=>String(v??'').slice(0,n);if(!r||!Array.isArray(r.ing)||!Array.isArray(r.steps))return null;
+ return{id:'u'+uid(''),rk:String(r.rk||'').replace(/[^\w-]/g,'').slice(0,40)||undefined,title:s(r.title,80),topic:TOPICS.some(t=>t.id===r.topic)?r.topic:'world',level:clamp(Math.round(num(r.level,1)),1,3),active:clamp(num(r.active,30),0,9999),total:s(r.total,30),serves:clamp(num(r.serves,2),1,100),unit:s(r.unit||'servings',20),desc:s(r.desc,200),letter:s(r.letter,1500),country:s(r.country,30),cover:r.cover&&keep&&keep(String(r.cover))||null,occ:(Array.isArray(r.occ)?r.occ:[]).filter(o=>OCCASIONS.some(x=>x[0]===o)).slice(0,12),fl:(Array.isArray(r.fl)?r.fl:[]).filter(o=>FLAVOURS.some(x=>x[0]===o)).slice(0,10),
   ing:r.ing.slice(0,40).map(i=>[clamp(num(i&&i[0]),0,1e6),['g','ml',''].includes(i&&i[1])?i[1]:'g',s(i&&i[2],80)]),
-  steps:r.steps.slice(0,40).map(x=>({t:s(x&&x.t,400),s:SCENES[x&&x.s]?x.s:'stir',...(num(x&&x.m)>0?{m:clamp(num(x.m),1,172800)}:{}),...(num(x&&x.temp)>0?{temp:clamp(num(x.temp),1,320)}:{})})),
+  steps:r.steps.slice(0,40).map(x=>({t:s(x&&x.t,400),s:SCENES[x&&x.s]?x.s:'stir',...(num(x&&x.m)>0?{m:clamp(num(x.m),1,172800)}:{}),...(num(x&&x.temp)>0?{temp:clamp(num(x.temp),1,320)}:{}),...media(x&&x.media)})),
   tech:[],src:[],w:[],veg:!!r.veg,safe:s(r.safe,200),by:s(r.by||'A friend',30),shared:true}}
-function importLink(hash){const m=/#s=([\w-]+)/.exec(hash||'');if(!m)return false;try{const o=JSON.parse(unb64u(m[1]));if(o.t==='recipe'){const r=cleanRecipe(o.r);if(!r)return false;const bad=kitchenCheck(r);
-   sheet('A recipe for you',`<h2 class="serif" style="font-size:26px">${escH(r.title)}</h2><p class="sub">by ${escH(r.by)} · ${r.ing.length} ingredients · ${r.steps.length} steps</p><div class="mt">${bad.length?`<div class="pill c-yellow">${ic('warn')}Check before cooking</div><ul class="sub mt2">${bad.map(b=>`<li>${escH(b)}</li>`).join('')}</ul>`:`<div class="pill c-green">${ic('verified')}Passes kitchen check</div>`}</div><button class="btn primary full" id="imp">Add to my recipes</button>`);
-   $('#imp').onclick=()=>{S.mine.unshift(r);save();closeSheet();go('recipe',r.id);toast('Added to your recipes')};return true}}catch(e){toast('That link could not be read')}return false}
+function importLink(hash){const m=/#s=([\w-]+)/.exec(hash||'');if(!m)return false;try{const o=JSON.parse(unb64u(m[1]));if(o.t==='rating')return takeRating(o.r);if(o.t==='recipe'){const r=cleanRecipe(o.r);if(!r)return false;const bad=kitchenCheck(r);
+   presentRecipe(r);return true}}catch(e){toast('That link could not be read')}return false}
 addEventListener('hashchange',()=>{if(S.me&&importLink(location.hash))history.replaceState(null,'',location.pathname)});
 
-/* ============ SPLASH: the needle sews the mark while you watch ============ */
-function splash(done,quick){const el=document.createElement('div');el.id='splash';el.setAttribute('role','img');el.setAttribute('aria-label','Tamis is opening');
- const size=Math.min(230,innerWidth*.6);
- el.innerHTML=`<svg id="spm" width="${size}" height="${size}" viewBox="0 0 100 100">${mark(100,{cls:'m'}).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg><svg id="spw" width="${size}" height="${size*84/224}" viewBox="${WORD.view}">${wordmark(224).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg><div class="tag">Cook slowly. Learn by hand.</div><div class="skip">Tap to skip</div>`;
+/* ============ SPLASH: the hoop closes round the loaf and the knot drops in, in about a second ============ */
+function splash(done,quick){const el=document.createElement('div');el.id='splash';if(quick)el.className='quick';el.setAttribute('role','img');el.setAttribute('aria-label','Tamis is opening');
+ const size=Math.min(150,innerWidth*.4);
+ el.innerHTML=`<div class="sm">${mark(size,{cls:'smark',hoopC:TH.ink,stitch:true})}<i class="ripple"></i></div>${wordmark(size*1.15,{cls:'sword'})}<div class="tag">Cook slowly. Learn by hand.</div>`;
  document.body.appendChild(el);
- let over=false;const finish=()=>{if(over)return;over=true;el.classList.add('bye');setTimeout(()=>el.remove(),500);done()};el.addEventListener('click',finish);
- if(REDUCE.matches){$('.tag',el).classList.add('on');setTimeout(finish,700);return}
- const NS='http://www.w3.org/2000/svg';
- /* each part is uncovered by a mask whose stroke the needle follows */
- const zig=(()=>{let d='M24 50';for(let i=0,y=44;y<=72;i++,y+=4.2)d+=i%2?`L22 ${y+3}L78 ${y}`:`L78 ${y}L22 ${y+3}`;return d})();
- const parts=(svg,list)=>list.map(([sel,d,w,time],i)=>{const els=$$(sel,svg);const id='mk'+(++_uid),m=document.createElementNS(NS,'mask');m.id=id;m.setAttribute('maskUnits','userSpaceOnUse');m.setAttribute('x','-30');m.setAttribute('y','-30');m.setAttribute('width','300');m.setAttribute('height','160');
-   const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke','#fff');p.setAttribute('stroke-width',w);p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');m.appendChild(p);svg.appendChild(m);
-   const g=document.createElementNS(NS,'g');g.setAttribute('mask',`url(#${id})`);if(els[0]){els[0].parentNode.insertBefore(g,els[0]);els.forEach(e=>g.appendChild(e))}
-   const L=p.getTotalLength();p.style.strokeDasharray=L+' '+(L+10);p.style.strokeDashoffset=L+.5;g.style.visibility='hidden';return{svg,p,g,L,time}});
- const ms=$('#spm',el),ws=$('#spw',el);
- const seq=[...parts(ms,[['.m-hoop',M.hoop+M.screwL+M.screwR,9,520],['.m-dome',zig,7.5,820],['.m-score',M.score,6,170],['.m-table',M.table,7,260],['.m-steam',M.steam,8,430],['.fknot',`M${M.knot[0]-1} ${M.knot[1]}h2`,10,120]]),
-   ...parts(ws,WORD.strokes.map((d,i)=>[`.wst:nth-of-type(${i+1})`,d,11,0]).slice(0,0))];
- const wsts=$$('.wst',ws),wk=$('.fknot',ws);
- WORD.strokes.forEach((d,i)=>{wsts[i].classList.add('w'+i);seq.push(...parts(ws,[['.w'+i,d,11,[170,70,190,300,110,200][i]]]))});
- wk.style.visibility='hidden';
- const needle=document.createElementNS(NS,'g');needle.innerHTML=`<path class="trail" fill="none" style="stroke:var(--th-coral)" stroke-width="1" stroke-linecap="round"/><g class="nd"><path d="M0 0L13 -15.4C14.4 -17.2 17.6 -16.6 17.4 -14C17.3 -12.4 15.8 -11.4 14.4 -11.8Z" style="fill:var(--card2);stroke:var(--text)" stroke-width="1" stroke-linejoin="round"/><ellipse cx="14.8" cy="-14" rx="1.5" ry=".7" transform="rotate(-48 14.8 -14)" style="fill:var(--th-coral)"/></g>`;
- const k=quick?.5:1;let i=0,t0=null,trail=[];
- const frame=ts=>{if(over)return;const s=seq[i];if(!s){needle.remove();wk.style.visibility='';wk.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:300,easing:'cubic-bezier(.34,1.36,.64,1)'});$('.tag',el).classList.add('on');setTimeout(finish,quick?420:900);return}
-  if(t0==null){t0=ts;s.g.style.visibility='';s.svg.appendChild(needle);trail=[]}
-  const q=Math.min(1,(ts-t0)/(s.time*k)),e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;s.p.style.strokeDashoffset=s.L*(1-e);
-  const pt=s.p.getPointAtLength(s.L*e),sc=s.svg===ws?1.7:1,bob=Math.sin(ts/38)*1.6*sc;
-  $('.nd',needle).setAttribute('transform',`translate(${pt.x} ${pt.y+bob}) scale(${sc})`);
-  const ex=pt.x+14.8*sc,ey=pt.y-14*sc+bob;trail.push(ex);$('.trail',needle).setAttribute('d',`M${ex} ${ey}C${ex+16*sc} ${ey-10*sc} ${ex+22*sc} ${ey+14*sc+Math.sin(ts/130)*5} ${ex+34*sc} ${ey+4*sc}`);
-  $('.trail',needle).setAttribute('stroke-width',sc);
-  if(q>=1){i++;t0=null}requestAnimationFrame(frame)};
- requestAnimationFrame(frame);setTimeout(finish,quick?4000:7000)}
+ let over=false;const finish=()=>{if(over)return;over=true;el.classList.add('bye');setTimeout(()=>el.remove(),380);done()};el.addEventListener('click',finish);
+ setTimeout(finish,REDUCE.matches?450:quick?750:1500)}
 const cutSize=c=>c.id==='chiffonade'?'ribbons about 3 mm wide':c.id==='concasse'?'about 6 mm dice, peeled and seeded':`${c.w} × ${c.h} × ${c.l} mm`;

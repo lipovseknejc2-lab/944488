@@ -11,15 +11,24 @@ One self-contained offline HTML file. Live: https://lipovseknejc2-lab.github.io/
 - Fonts are read from `src/atelier/` (the same files). Nothing there is changed.
 
 ## Files
-`shell.html` (all CSS and the page), `awake.js`, `art.js` (icons, embroidery, logo, patches, posed cook, posters),
-`scenes.js` (step animations), `data.js` (recipes, lessons, techniques, trackers, sources, sample cooks),
-`core.js` (state, router, timers, sheets, widgets, share links, loading screen), `home.js`, `learn.js`,
-`recipes.js`, `cook.js` (play mode), `track.js`, `social.js`, `you.js` (account, settings, boot).
+Joined in this order by `build.py`: `awake.js`, `art.js` (icons, mark, patches, posed cook, posters), `scenes.js` (step
+animations, food-aware), `data.js` and `data2.js` (recipes, countries, flavours, occasions, lessons, techniques),
+`core.js` (state, router, in-place morphing, sheets, links), `ui.js` (slide to start, the movable side knob, key words),
+`home.js`, `learn.js`, `recipes.js`, `dynamic.js` (writing a recipe: timers from words, photos, five-second clips,
+covers, letters, recipe files), `rate.js` (ratings, Tamis Knots, filters, search), `cook.js` (play and Spotlight),
+`track.js` (trackers and the starter you already have), `social.js`, `you.js`. `shell.html` holds all CSS.
+All files share one scope: never reuse a top-level name.
 
 ## Brand
-Name: Tamis, the French drum sieve. Mark: a sieve that is also an embroidery hoop, a risen loaf inside it,
-a running-stitch table, and one thread of steam that leaves through the clasp and ends in a French knot.
-`M` and `WORD` in `art.js` are the only source for the mark and lettering. The loading screen sews them.
+Name: Tamis, the French drum sieve. Mark: a simple embroidery hoop with a risen loaf, one stitch line and a French knot.
+Lettering is monoline. `M` and `WORD` in `art.js` are the only source; `icons.js` draws the icons from them.
+
+## Behaviour to keep
+- An action never leaves the page. Same-page renders and sheets are morphed in place, so nothing blinks.
+- Recipe media: IndexedDB keys `rm...`, photos cropped square, clips at most 5 s, silent. `dropUnused()` frees them.
+- Ratings: `S.ratings[rk or id]`, one per person; a writer's own rating never counts for their dish.
+  Knots: 3 ratings avg 4, 7 avg 4.3, 15 avg 4.6. Only real ratings; they travel as `#s=` links.
+- Outside data (links, recipe files, backups) is rebuilt field by field (`cleanRecipe`).
 
 ## Rules
 - Design follows the Atelier design language (glass, line icons, gesture figures, handwritten Today); only the colours differ. No emojis.
@@ -32,4 +41,6 @@ a running-stitch table, and one thread of steam that leaves through the clasp an
   Cards travel between phones as links (`#s=`) or the share sheet. Real shared feeds and chats need a backend.
 - The kitchen check is a few automatic safety rules, not an expert review.
 - A web app cannot ring while closed. Trackers offer a calendar file instead.
+- Knot ratings only count what reaches this phone. A shared public score needs a server.
+- Where a phone cannot re-record video, a small original is kept and only five seconds are played, muted.
 - The name has not had a trademark check.

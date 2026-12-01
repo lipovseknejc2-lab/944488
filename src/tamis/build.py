@@ -15,7 +15,7 @@ for sub in ('latin', 'latin-ext'):
     for w in (400, 500, 600, 700):
         fonts.append(font('Instrument Sans', w, f'fonts/fontsource-instrument-sans-*/package/files/instrument-sans-{{sub}}-{w}-normal.woff2', sub))
     fonts.append(font('Caveat', 600, 'f/package/files/caveat-{sub}-600-normal.woff2', sub))
-modules = ['awake.js', 'art.js', 'scenes.js', 'data.js', 'core.js', 'home.js', 'learn.js', 'recipes.js', 'cook.js', 'track.js', 'social.js', 'you.js']
+modules = ['awake.js', 'art.js', 'scenes.js', 'data.js','data2.js', 'core.js','ui.js', 'home.js', 'learn.js', 'recipes.js','dynamic.js','rate.js', 'cook.js', 'track.js', 'social.js', 'you.js']
 shell = (here / 'shell.html').read_text().replace('/*FONTS*/', ''.join(fonts))
 js = "'use strict';\n" + '\n'.join((here / m).read_text() for m in modules)
 assert '</script' not in js.lower()

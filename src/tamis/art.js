@@ -8,7 +8,7 @@ learn:'M12 6.6C9.8 4.9 6.8 4.7 4 5.6V18.4C6.8 17.5 9.8 17.8 12 19.4C14.2 17.8 17
 cook:'M5 11H19V15.6C19 17.8 17.2 19.4 15 19.4H9C6.8 19.4 5 17.8 5 15.6ZM3 11.2H21M9.4 8.2C8.8 7 10.4 6.2 9.8 4.8M14.2 8.2C13.6 7 15.2 6.2 14.6 4.8',
 track:'M7 4.5H17M8 4.5V7.2C6.8 8 6.2 9 6.2 10.4V18C6.2 19.2 7 20 8.2 20H15.8C17 20 17.8 19.2 17.8 18V10.4C17.8 9 17.2 8 16 7.2V4.5M6.4 13.4C8.4 12.4 9.6 14.4 11.8 13.6S15.6 12.6 17.6 13.4M10 16.6H10.01M13.6 17H13.61',
 social:'M4.2 10.8C4.2 7.4 7 5.2 10.4 5.2S16.6 7.4 16.6 10.8S13.8 16.4 10.4 16.4C9.5 16.4 8.7 16.2 7.9 15.9L4.6 17L5.5 14.1C4.7 13.2 4.2 12.1 4.2 10.8ZM18.4 9.6C19.5 10.5 20 11.8 20 13.2C20 14.4 19.6 15.4 18.9 16.2L19.6 19L16.8 17.9C15 18.7 13 18.6 11.6 17.8',
-plus:'M12 5.5V18.5M5.5 12H18.5',minus:'M5.5 12H18.5',search:'M4.8 10.8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M15.2 15.2L19.6 19.6',
+plus:'M12 5.5V18.5M5.5 12H18.5',sliders:'M4 7.5H13M17 7.5H20M4 16.5H7M11 16.5H20M15 5.4a2.1 2.1 0 1 0 .1 0M9 14.4a2.1 2.1 0 1 0 .1 0',minus:'M5.5 12H18.5',search:'M4.8 10.8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M15.2 15.2L19.6 19.6',
 back:'M14.5 5L8 12L14.5 19',chevr:'M9.5 5L16 12L9.5 19',close:'M6.5 6.5L17.5 17.5M17.5 6.5L6.5 17.5',
 up:'M12 19V6M7 11L12 5.6L17 11',down:'M12 5V18M7 13L12 18.4L17 13',
 send:'M4.5 11.6L19.5 4.6L15.2 19.4L11.6 13L4.5 11.6ZM11.6 13L19.5 4.6',
@@ -25,6 +25,7 @@ temp:'M10 14.4V5.8A2 2 0 0 1 14 5.8V14.4A4 4 0 1 1 10 14.4ZM12 10V16.4',
 knife:'M3.6 15.4C8 9.4 13.6 6 20.4 4.6C19.6 9.6 16.6 13.4 11.6 15.6ZM11.6 15.4L9.8 16.4L7 20.2L4.6 18.6L7.2 15',
 whisk:'M14.4 9.6L19.8 4.2M14.4 9.6C10.8 8.4 6.2 11 4.8 14.8C3.6 18.2 6 20.6 9.4 19.4C13.2 18 15.8 13.4 14.4 9.6ZM14.4 9.6C11 12 8 15.4 6.8 19.2M14.4 9.6C12 13 8.8 16 5 17.4',
 jar:'M7.6 4H16.4M8.6 4V6.6C7 7.6 6.4 8.8 6.4 10.6V18C6.4 19.2 7.2 20 8.4 20H15.6C16.8 20 17.6 19.2 17.6 18V10.6C17.6 8.8 17 7.6 15.4 6.6V4M9.4 12.4H14.6',
+roll:'M12.4 12.2C13.6 12 14.2 13.4 13.2 14.2C11.8 15.3 9.6 14.2 9.6 12.2C9.6 9.8 11.8 8.6 13.8 9.2C16.6 10 17.4 13.4 15.8 15.8C13.8 18.8 9 18.8 6.8 15.8C4.4 12.4 5.4 7.4 9.2 5.4C14 3 20 6.4 20 12.4V19H12',
 bread:'M4 12.6C4 8.4 7.6 6 12 6S20 8.4 20 12.6C20 14 19.2 14.6 18.4 14.8V18.4H5.6V14.8C4.8 14.6 4 14 4 12.6ZM8.6 10L10 12.2M12.4 9.6L13.8 11.8',
 meat:'M13.6 4.6C17.6 4.6 20.2 7.4 19.6 11C19 14.4 15.8 15.4 13.4 15.2C11 15 10 16 8.8 17.8C7.2 20 4 19 4 16.2C4 14.6 4.8 13.8 5.4 12.4C6.6 8 9.4 4.6 13.6 4.6ZM13 8.6a2 2 0 1 0 2.6 2.6a2 2 0 1 0 -2.6 -2.6',
 fish:'M3.6 12C6.4 7.8 9.8 6.4 13 6.8C15.6 7.2 17.4 9.4 18.2 10.4L20.8 7.8V16.2L18.2 13.6C17.4 14.6 15.6 16.8 13 17.2C9.8 17.6 6.4 16.2 3.6 12ZM8 10.8H8.01',
@@ -87,49 +88,64 @@ function cord(d,color,w=3,cls=''){return`<g class="cord ${cls}" fill="none" stro
 const knotDot=(x,y,r,c)=>`<g class="fknot"><circle cx="${x+.5}" cy="${y+1}" r="${r}" style="fill:var(--th-shadow)"/><circle cx="${x}" cy="${y}" r="${r}" style="fill:${mix(c,'#000',82)}"/><path d="M${x-r*.62} ${y}a${r*.62} ${r*.62} 0 1 1 ${r*.62} ${r*.62}a${r*.34} ${r*.34} 0 1 1 0 ${-r*.68}" fill="none" style="stroke:${mix(c,'#fff',62)}" stroke-width="${r*.34}" stroke-linecap="round"/></g>`;
 
 /* ============ THE MARK ============
-   A drum sieve that is also an embroidery hoop. Inside: a risen loaf (or a cloche, or a rising sun),
-   scored once, resting on a stitched table line, with one thread of steam that leaves through the hoop's
-   open screw clasp and ties off in a knot. Master geometry on a 100 grid. */
-const M={hoop:'M57.8 14.6C75.8 18 89 33.6 89 53C89 74.5 71.5 92 50 92S11 74.5 11 53C11 33.6 24.2 18 42.2 14.6',
- dome:'M24.5 66C24.5 51.2 35.8 40.5 50 40.5S75.5 51.2 75.5 66C75.5 68 74.2 68.8 72.4 68.8H27.6C25.8 68.8 24.5 68 24.5 66Z',
- domeBox:[24,40,52,29],score:'M37 56C42.5 50.6 50.5 49 58.5 51.4',
- table:'M23 76.5C34 75.4 44 77.6 55 76.4C63 75.6 70 76 77 76.4',
- steam:'M50 40.5C50 33 42.6 31.4 43.4 25C44.2 18.8 55.4 19.8 55 13.6C54.8 10.2 52.2 8.4 49.6 9',
- knot:[49.2,9.2],screwL:'M42.2 14.6L41 8.6',screwR:'M57.8 14.6L59 8.6'};
-function mark(size=48,{cls='mark',flat=false,hoopC=TH.ink,domeC=TH.coral,threadC=TH.coral,tableC=TH.mint,scoreC=TH.cream}={}){
- if(flat||size<44)return`<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-label="Tamis"><path d="${M.hoop}" style="stroke:currentColor" stroke-width="6.4"/><path d="${M.screwL}M57.8 14.6L59 8.6" style="stroke:currentColor" stroke-width="5"/><path d="${M.dome}" style="fill:${domeC}"/><path d="${M.score}" style="stroke:var(--card2)" stroke-width="4"/><path d="${M.table}" style="stroke:currentColor" stroke-width="5"/><path d="${M.steam}" style="stroke:${threadC}" stroke-width="5"/><circle cx="${M.knot[0]}" cy="${M.knot[1]}" r="4.6" style="fill:${threadC}"/></svg>`;
- return`<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 100 100" aria-label="Tamis">${cord(M.hoop,hoopC,5.6,'m-hoop')}${cord(M.screwL,hoopC,4.4,'m-hoop')}${cord(M.screwR,hoopC,4.4,'m-hoop')}${satin(M.dome,M.domeBox,domeC,{angle:68,gap:1.55,wid:1.8,cls:'m-dome'})}${cord(M.score,scoreC,2.6,'m-score')}${running(M.table,tableC,{w:3,dash:'5 3.2',cls:'m-table'})}${cord(M.steam,threadC,3.1,'m-steam')}${knotDot(M.knot[0],M.knot[1],3.6,threadC)}</svg>`}
-/* custom lettering: one monoline thread spelling tamis, drawn for stitching */
-const WORD={view:'0 0 224 84',strokes:[
- 'M24 15C23.4 30 21.6 47 23 57C24.2 66 32 68.6 40 61','M11 33.5C19 32.6 28 32.4 36.5 32',
- 'M78 38C72 31 58 33 52 44C46.5 54.5 50 66 59 66C68 66 76 53 78.5 36C77 48 74.6 61 79.5 65C83 67.4 87.5 65 91 60',
- 'M99 65C101 55 101.6 44 101 34C102 46 107 33 115.5 33.5C124 34.5 121 52 121 65C121.4 52 126.5 33.5 136 33.5C145 34 142.4 50 142.4 57C142.4 64.5 148 68.5 155 62',
- 'M167 34C166.4 44 165.6 55 167.4 61C169 66.4 173.6 66.6 177.6 62.6',
- 'M207 36.4C202 31.4 190.6 33.4 190 40C189.4 47.4 207.6 48.6 208 56.6C208.4 65.4 195 69 186.4 63.4'],dot:[168,21]};
-function wordmark(w=180,{stitched=true,color=TH.ink,cls='word'}={}){
- return`<svg class="${cls}" width="${w}" height="${f1(w*84/224)}" viewBox="${WORD.view}" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-label="tamis">${WORD.strokes.map(d=>stitched?cord(d,color,5.4,'wst'):`<path d="${d}" style="stroke:${color}" stroke-width="5.4"/>`).join('')}${knotDot(WORD.dot[0],WORD.dot[1],4.4,TH.coral)}</svg>`}
+   Three shapes on a 100 grid: the sieve ring, which is also an embroidery hoop, left open at the top;
+   a risen loaf (or cloche) inside it; and one French knot sitting in the opening. */
+const M={ring:'M64 16.8A38 38 0 1 1 36 16.8',dome:'M24.5 69C24.5 52.6 35.9 40 50 40S75.5 52.6 75.5 69Z',stitch:'M31.2 64C32.4 54 40.2 46.6 50 46.6S67.6 54 68.8 64',knot:[50,13.4]};
+function mark(size=48,{cls='mark',hoopC='currentColor',domeC=TH.coral,threadC=TH.coral,stitch=size>=56,flat}={}){
+ return`<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-label="Tamis"><path class="m-ring" d="${M.ring}" pathLength="1" style="stroke:${hoopC}" stroke-width="8.5"/><path class="m-dome" d="${M.dome}" style="fill:${domeC}"/>${stitch?`<path class="m-stitch" d="${M.stitch}" style="stroke:var(--th-cream)" stroke-width="2.2" stroke-dasharray="4 4.6"/>`:''}<circle class="m-knot" cx="${M.knot[0]}" cy="${M.knot[1]}" r="7.2" style="fill:${threadC}"/></svg>`}
+/* lettering: clean geometric lowercase from one line weight; the only play is the knot over the i */
+const WORD={view:'0 4 214 72',strokes:['M14 14V56Q14 68 26 68M5 30H26','M76 48A19 19 0 1 0 38 48A19 19 0 1 0 76 48M76 29V68','M94 68V29M94 43C94 34 99.5 29 107 29S120 34 120 43V68M120 43C120 34 125.5 29 133 29S146 34 146 43V68','M164 29V68','M204 35.5C201 31 196.5 29 191 29C184.5 29 180 32.8 180 38.4C180 51.4 205 45.8 205 58.4C205 64.4 199.4 68 192.4 68C186.4 68 182 65.8 179 61.6'],dot:[164,13]};
+function wordmark(w=180,{color=TH.ink,cls='word'}={}){
+ return`<svg class="${cls}" width="${w}" height="${f1(w*72/214)}" viewBox="${WORD.view}" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-label="tamis">${WORD.strokes.map((d,i)=>`<path class="w" style="--i:${i};stroke:${color}" d="${d}" stroke-width="8.4"/>`).join('')}<circle class="wdot" cx="${WORD.dot[0]}" cy="${WORD.dot[1]}" r="6.4" style="fill:${TH.coral}"/></svg>`}
 
-/* ============ PATCHES: earned, stitched ============ */
-const star5=(cx,cy,r)=>{let d='';for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,R=i%2?r*.46:r;d+=(i?'L':'M')+f1(cx+Math.cos(a)*R)+' '+f1(cy+Math.sin(a)*R)}return d+'Z'};
-const SHAPES={round:'M50 6C74.3 6 94 25.7 94 50S74.3 94 50 94S6 74.3 6 50S25.7 6 50 6Z',
- shield:'M50 6C63 13 76 15 90 14C92 48 82 78 50 94C18 78 8 48 10 14C24 15 37 13 50 6Z',
- hex:'M50 5L89 27.5V72.5L50 95L11 72.5V27.5Z',
- square:'M20 8H80C87 8 92 13 92 20V80C92 87 87 92 80 92H20C13 92 8 87 8 80V20C8 13 13 8 20 8Z'};
+/* ============ PATCHES: embroidered badges with three ranks ============
+   Built the way a real patch is: twill cloth, filled shapes in directional satin stitch, back-stitched
+   detail, French knots, and a thick overlocked edge. Rank II is edged in silver thread, rank III in gold. */
+const SHAPES={round:'M50 4C75.4 4 96 24.6 96 50S75.4 96 50 96S4 75.4 4 50S24.6 4 50 4Z',
+ shield:'M50 4C63 11 77 14 92 12C95 50 84 80 50 97C16 80 5 50 8 12C23 14 37 11 50 4Z',
+ hex:'M50 3L91 26V74L50 97L9 74V26Z',
+ square:'M21 6H79C88 6 94 12 94 21V79C94 88 88 94 79 94H21C12 94 6 88 6 79V21C6 12 12 6 21 6Z'};
+const STEEL='#dfe7ea',STEEL2='#aebbc1',WOOD='#8a5a37',CRUST='#d99a4e',CRUST2='#b9762f',COPPER='#d57b4a',LEAF='#8ccf7a',LEAF2='#5cab5c',PLUM='#8d4b86',INKT='#173b36';
+/* layer kinds: s satin fill [d,box,colour,angle], b back stitch [d,colour,width], k French knot [x,y,r,colour] */
+const sa=(d,box,c,a=-30)=>['s',d,box,c,a],bk=(d,c,w=1.3)=>['b',d,c,w],kn=(x,y,r,c)=>['k',x,y,r,c];
 const PATCHART={
- first:[['M27 56H73V65C73 72 67 77 60 77H40C33 77 27 72 27 65Z',[27,56,46,21],TH.cream],['M22 52H78V57H22Z',[22,52,56,5],TH.ink]],
- knife:[['M22 66C36 46 54 34 78 28C75 46 63 60 44 67Z',[22,28,56,39],TH.cream],['M44 67L36 70L28 80L21 75L29 65Z',[21,65,23,15],TH.ink]],
- starter:[['M34 38H66V72C66 76 63 78 59 78H41C37 78 34 76 34 72Z',[34,38,32,40],TH.cream],['M36 55C44 51 52 59 64 53V72C64 75 62 76 59 76H41C38 76 36 75 36 72Z',[36,51,28,25],TH.butter],['M32 29H68V37H32Z',[32,29,36,8],TH.coral]],
- ferment:[['M30 74C30 52 42 30 72 25C73 55 58 76 30 74Z',[30,25,43,51],TH.mint]],
- bread:[['M22 62C22 46 34 36 50 36S78 46 78 62C78 68 74 70 70 70H30C26 70 22 68 22 62Z',[22,36,56,34],TH.butter]],
- sauce:[['M24 48H70C70 66 60 76 47 76S24 66 24 48Z',[24,48,46,28],TH.cream],['M68 49L82 41L84 47L69 56Z',[68,41,16,15],TH.cream]],
- heat:[['M50 22C54 36 72 44 72 62C72 73 62 80 50 80S28 74 28 62C28 52 33 46 38 41C39 49 43 52 47 53C44 42 45 31 50 22Z',[28,22,44,58],TH.coral],['M50 54C54 60 60 64 60 70C60 76 55 79 50 79S40 76 40 70C40 65 46 62 50 54Z',[40,54,20,25],TH.butter]],
- share:[[star5(50,52,30),[20,22,60,60],TH.butter]],
- cheese:[['M20 50L62 30C73 33 79 41 80 50V72H20Z',[20,30,60,42],TH.butter]],
- scholar:[['M50 30L84 44L50 58L16 44Z',[16,30,68,28],TH.ink],['M30 52V66C37 73 63 73 70 66V52L50 61Z',[30,52,40,21],TH.cream]]};
-const PATCH_BG={first:[TH.sky,'round'],knife:[TH.green,'shield'],starter:[TH.mint,'round'],ferment:[TH.green,'hex'],bread:[TH.coral,'square'],sauce:[TH.berry,'round'],heat:[TH.ink,'shield'],share:[TH.sky,'hex'],cheese:[TH.mint,'square'],scholar:[TH.berry,'shield']};
-function patch(id,size=84,earned=true){const[bg,sh]=PATCH_BG[id]||[TH.sky,'round'],d=SHAPES[sh],art=PATCHART[id]||PATCHART.share;
- if(!earned)return`<svg class="patch locked" width="${size}" height="${size}" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="${d}" stroke-width="1.6" stroke-dasharray="4 4"/>${art.map(a=>`<path d="${a[0]}" stroke-width="1.3" stroke-dasharray="2.4 3"/>`).join('')}</svg>`;
- return`<svg class="patch" width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true">${satin(d,[0,0,100,100],bg,{angle:45,gap:2.3,wid:2.7,rimW:5.5,rimC:TH.cream})}${running(d.replace(/^/,''),TH.ink,{w:.9,dash:'2 2.4',shadow:false,cls:'inner'}).replace('<g class="run inner"','<g class="run inner" transform="translate(7 7) scale(.86)"')}${art.map(a=>satin(a[0],a[1],a[2],{angle:-30,gap:1.8,wid:2.1,rimW:2})).join('')}</svg>`}
+ first:[sa('M17 63C17 55 31 52 50 52S83 55 83 63C83 71 69 76 50 76S17 71 17 63Z',[17,52,66,24],'#fbf6ea',0),bk('M27 63C27 58 37 57 50 57S73 58 73 63C73 68 63 70 50 70S27 68 27 63','#9fb4ae'),
+  sa('M33 62C33 49 40 41 50 41S67 49 67 62C60 66 40 66 33 62Z',[33,41,34,25],'#ee8458',60),sa('M52 43C55 32 66 29 72 32C69 42 60 46 52 43Z',[52,30,20,16],LEAF,25),bk('M53 43C58 39 63 36 69 33',LEAF2,1),kn(41,52,2.4,'#fcf5e6'),
+  bk('M30 40C27 35 33 32 30 26M42 34C39 29 45 26 42 20','#fcf5e6',1.6)],
+ knife:[sa('M17 71C30 48 52 30 84 20C84 34 74 52 53 66Z',[17,20,67,51],STEEL,-38),sa('M17 71C34 62 60 46 84 20C84 34 74 52 53 66Z',[17,20,67,51],STEEL2,-38),bk('M22 68C40 56 62 42 80 24','#fff',1.2),
+  sa('M52 66L58 61L67 70L60 76Z',[52,61,15,15],'#e9b949',45),sa('M60 76L67 70L83 83C85 87 80 91 76 89Z',[60,70,25,21],WOOD,40),kn(69,78,1.9,'#e9d3a6'),kn(76,84,1.9,'#e9d3a6')],
+ starter:[sa('M32 41C32 37 35 36 37 34H63C65 36 68 37 68 41V75C68 79 65 81 61 81H39C35 81 32 79 32 75Z',[32,34,36,47],'#e8f4f6',88),sa('M33 53C41 46 47 58 56 51C61 47 65 50 67 52V75C67 78 65 80 61 80H39C35 80 33 78 33 75Z',[33,46,34,34],'#f3d58c',20),
+  kn(42,64,2.6,'#fbeac0'),kn(55,61,1.9,'#fbeac0'),kn(60,71,2.9,'#fbeac0'),kn(47,73,1.7,'#fbeac0'),kn(50,55,1.5,'#fbeac0'),sa('M33 45H67V50H33Z',[33,45,34,5],'#e2574a',0),sa('M34 24H66C68 24 69 25 69 27V34H31V27C31 25 32 24 34 24Z',[31,24,38,10],'#ee7a55',90),bk('M38 40V74','#fff',1.4)],
+ ferment:[sa('M22 62C16 44 28 26 50 24C72 26 84 44 78 62C72 76 62 80 50 80S28 76 22 62Z',[18,24,64,56],LEAF2,70),sa('M30 62C26 48 36 33 50 32C64 33 74 48 70 62C64 73 57 76 50 76S36 73 30 62Z',[28,32,44,44],LEAF,-55),sa('M39 62C37 52 43 43 50 42C57 43 63 52 61 62C58 69 54 71 50 71S42 69 39 62Z',[38,42,24,29],'#d6efb4',20),
+  bk('M50 78C50 66 50 54 50 45M50 66C44 60 39 55 33 52M50 60C56 54 62 49 68 46M50 72C42 70 34 66 28 60M50 70C58 68 66 63 73 56','#f3fbe4',1.2),kn(76,30,2.4,'#d8f4ff'),kn(83,40,1.7,'#d8f4ff'),kn(70,21,1.5,'#d8f4ff')],
+ bread:[sa('M15 64C15 45 31 33 50 33S85 45 85 64C85 71 80 74 73 74H27C20 74 15 71 15 64Z',[15,33,70,41],CRUST,25),sa('M16 66C30 70 70 70 84 66C83 72 79 74 73 74H27C21 74 17 72 16 66Z',[16,66,68,8],CRUST2,0),
+  sa('M31 48C37 43 43 45 46 53C40 55 34 54 31 48Z',[31,43,15,12],'#fbe7bd',40),sa('M47 44C53 39 59 41 62 49C56 51 50 50 47 44Z',[47,39,15,12],'#fbe7bd',40),sa('M63 48C69 44 74 47 76 55C70 56 65 54 63 48Z',[63,44,13,12],'#fbe7bd',40),bk('M26 60l3 -2M36 63h3M52 62l3 1M66 63l3 -1','#8a521e',1)],
+ sauce:[sa('M24 47H68V66C68 74 60 79 46 79S24 74 24 66Z',[24,47,44,32],COPPER,80),sa('M22 43H70V49H22Z',[22,43,48,6],'#f0a574',0),sa('M68 51L85 40C88 39 90 43 87 45L70 59Z',[68,40,20,19],'#7a4a30',40),bk('M30 55V68C32 73 36 75 40 75','#ffd7b8',1.8),
+  bk('M36 37C32 32 40 29 36 22M48 37C44 31 52 28 48 19M59 37C55 33 62 30 59 25','#fcf5e6',1.7),kn(87,42,1.8,'#e9d3a6')],
+ heat:[sa('M50 14C55 30 76 38 76 58C76 72 65 80 50 80S24 72 24 58C24 48 30 41 36 35C37 44 42 48 46 49C42 36 43 25 50 14Z',[24,14,52,66],'#e5533c',80),sa('M50 35C54 46 66 51 66 63C66 73 59 79 50 79S34 73 34 63C34 56 39 52 43 49C44 55 47 57 50 58C47 50 47 43 50 35Z',[34,35,32,44],'#f59a3c',70),sa('M50 54C55 61 60 64 60 70C60 76 55 79 50 79S40 76 40 70C40 65 46 62 50 54Z',[40,54,20,25],'#fbdc6a',60),
+  sa('M18 79H82C80 86 72 88 66 88H34C28 88 20 86 18 79Z',[18,79,64,9],'#33474f',0),bk('M22 82H78','#8aa0a8',1)],
+ share:[sa('M50 79C30 66 19 55 19 42C19 33 26 27 34 27C41 27 47 31 50 37C53 31 59 27 66 27C74 27 81 33 81 42C81 55 70 66 50 79Z',[19,27,62,52],'#ee7a55',45),bk('M27 41C27 36 31 33 35 33','#ffd9c9',2),
+  bk('M36 53C42 62 58 62 64 53','#fcf5e6',2),kn(39,45,2.2,'#fcf5e6'),kn(61,45,2.2,'#fcf5e6'),kn(18,22,1.8,'#fbdc6a'),kn(82,21,2.2,'#fbdc6a'),kn(85,66,1.6,'#fbdc6a')],
+ cheese:[sa('M17 49L64 29C75 32 83 40 83 49Z',[17,29,66,20],'#fbe38a',-18),sa('M17 49H83V73C83 75 81 76 79 76H21C19 76 17 75 17 73Z',[17,49,66,27],'#f3c443',88),bk('M17 49H83','#fff2bd',1.6),
+  sa('M29 59a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z',[29,54,10,10],'#d69a22',0),sa('M52 66a6 5.4 0 1 0 12 0a6 5.4 0 1 0 -12 0Z',[52,60,12,11],'#d69a22',0),sa('M68 56a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0Z',[68,52,7,7],'#d69a22',0),sa('M48 40a4 2.6 0 1 0 8 0a4 2.6 0 1 0 -8 0Z',[48,37,8,6],'#d69a22',0)],
+ scholar:[sa('M50 36C42 29 28 28 17 32V72C28 68 42 69 50 76Z',[17,28,33,48],'#fbf6ea',4),sa('M50 36C58 29 72 28 83 32V72C72 68 58 69 50 76Z',[50,28,33,48],'#f2ead8',-4),bk('M50 36V76',INKT,1.4),
+  bk('M23 41C30 39 37 40 44 43M23 49C30 47 37 48 44 51M23 57C30 55 37 56 44 59M56 43C63 40 70 39 77 41M56 51C63 48 70 47 77 49M56 59C63 56 70 55 77 57','#7a8f89',1.1),sa('M66 27H75V50L70.5 45L66 50Z',[66,27,9,23],'#ee7a55',90)],
+ roll:[sa('M19 63C19 45 33 31 51 31S81 45 81 61C81 74 70 80 59 80H31C24 80 19 73 19 63Z',[19,31,62,49],'#c97b3f',30),sa('M30 59C30 48 39 41 50 41S70 49 70 60C70 69 62 73 54 73S30 69 30 59Z',[30,41,40,32],'#f7dc96',-20),
+  bk('M51 58C54 56 57 59 55 62C52 66 45 64 44 59C44 52 52 49 58 52C65 56 64 66 57 69C49 73 38 69 37 59','#c0362f',3),kn(30,40,1.8,'#fcf5e6'),kn(72,38,1.8,'#fcf5e6')],
+ table:[sa('M16 55H84C82 72 68 82 50 82S18 72 16 55Z',[16,55,68,27],'#fbf6ea',70),bk('M23 62C38 68 62 68 77 62',"#ee7a55",2.2),sa('M24 54C28 40 39 34 50 34S72 40 76 54Z',[24,34,52,20],'#f3c443',-40),kn(40,47,3,'#e2574a'),kn(56,43,2.6,LEAF2),kn(62,50,3,'#e2574a'),
+  bk('M60 33L84 14M66 35L89 20','#d8b88a',2.6),bk('M33 31C30 26 36 23 33 17M45 29C42 24 48 21 45 15','#fcf5e6',1.6)]};
+const PATCH_BG={first:['#4f93c4','round'],knife:['#245c4e','shield'],starter:['#3d9e86','round'],ferment:['#1f6b55','hex'],bread:['#c8573a','square'],sauce:['#6d57a8','round'],heat:['#22353c','shield'],share:['#3f7fb8','hex'],cheese:['#2f8f7c','square'],scholar:['#5b4a92','shield'],roll:['#8a3f4a','round'],table:['#24607a','hex']};
+const EDGE={1:['#f1e7cf','#c9b98f'],2:['#dfe8ee','#93a6b3'],3:['#f4c95a','#b4812a']};
+const RANKN=['','I','II','III'];
+function patch(id,size=84,earned=true,rank){const[bg,sh]=PATCH_BG[id]||['#4f93c4','round'],d=SHAPES[sh],art=PATCHART[id]||PATCHART.share;
+ if(!earned)return`<svg class="patch locked" width="${size}" height="${size}" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}" stroke-width="1.6" stroke-dasharray="4 4"/>${art.filter(a=>a[0]!=='k').map(a=>`<path d="${a[1]}" stroke-width="1.2" stroke-dasharray="2.4 3"/>`).join('')}</svg>`;
+ const r=rank||(typeof S!=='undefined'&&S&&S.ranks&&S.ranks[id])||1,[e1,e2]=EDGE[r],cl='pc'+(++_uid),big=size>=60;
+ const weave=[...Array(26)].map((_,i)=>`<path d="M${i*8-100} 100L${i*8} 0" style="stroke:${i%2?'#fff':'#000'}" stroke-width="2.2" opacity="${i%2?.07:.09}"/>`).join('')+[...Array(18)].map((_,i)=>`<path d="M0 ${i*6+2}H100" style="stroke:#fff" stroke-width=".5" opacity=".08" stroke-dasharray="1.4 2.2"/>`).join('');
+ const layer=a=>a[0]==='s'?satin(a[1],a[2],a[3],{angle:a[4],gap:1.45,wid:1.75,rimW:1.7}):a[0]==='b'?running(a[1],a[2],{w:a[3],dash:'3.6 .7'}):knotDot(a[1],a[2],a[3],a[4]);
+ return`<svg class="patch r${r}" width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true"><clipPath id="${cl}"><path d="${d}"/></clipPath><path d="${d}" style="fill:${bg}"/><g clip-path="url(#${cl})" fill="none">${weave}<ellipse cx="38" cy="28" rx="46" ry="34" style="fill:#fff;stroke:none" opacity=".09"/><path d="${d}" style="stroke:#000" stroke-width="17" opacity=".2"/></g>
+ <g fill="none">${running(d,e1,{w:1.1,dash:'2.6 2.2'}).replace('<g class="run "','<g class="run" transform="translate(8.5 8.5) scale(.83)"')}</g>${art.map(layer).join('')}
+ <g fill="none" stroke-linejoin="round"><path d="${d}" style="stroke:${e2}" stroke-width="6.4"/><path d="${d}" style="stroke:${e1}" stroke-width="5.4" stroke-dasharray="1.35 .8"/><path d="${d}" style="stroke:#fff" stroke-width="1.4" stroke-dasharray="1.35 .8" opacity=".55" transform="translate(-.35 -.55)"/></g>
+ ${big?`<g><path d="M36 83H64L61 89L64 95H36L39 89Z" style="fill:${e1};stroke:${e2}" stroke-width="1"/>${[...Array(r)].map((_,i)=>`<path d="M${50-(r-1)*3.4+i*6.8} 86V92" style="stroke:${INKT}" stroke-width="2.4" stroke-linecap="round"/>`).join('')}</g>`:''}</svg>`}
 
 /* ============ THE COOK: a posed figure with true proportions ============
    Segment lengths are fixed fractions of stature (after Drillis and Contini), joints are solved with
@@ -214,4 +230,4 @@ function posterSVG(po){const bg=po.dark?'#132422':'#f2f6ef',ink=po.dark?'#eaf5f0
  <path d="M46 273C100 271 190 275 256 272" fill="none" stroke="${ink}" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
  <text x="30" y="${po.t.includes('\n')?310:326}" font-size="27" fill="${ink}" letter-spacing="-.3">${po.t.split('\n').map((l,i)=>`<tspan x="30" dy="${i?30:0}">${escH(l)}</tspan>`).join('')}</text>
  <text x="30" y="366" font-size="9" fill="${mu}" letter-spacing="2.2" font-family="Instrument Sans, Helvetica, sans-serif" font-weight="600">${escH(po.s)}</text>
- <g transform="translate(236 334) scale(.42)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${M.hoop}" stroke="${ink}" stroke-width="6.4"/><path d="${M.dome}" fill="${po.acc}"/><path d="${M.table}" stroke="${ink}" stroke-width="5"/><path d="${M.steam}" stroke="${po.acc}" stroke-width="5"/><circle cx="${M.knot[0]}" cy="${M.knot[1]}" r="4.6" fill="${po.acc}"/></g></svg>`}
+ <g transform="translate(236 334) scale(.42)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${M.ring}" stroke="${ink}" stroke-width="8.5"/><path d="${M.dome}" fill="${po.acc}"/><circle cx="${M.knot[0]}" cy="${M.knot[1]}" r="7.2" fill="${po.acc}"/></g></svg>`}
