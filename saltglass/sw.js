@@ -1,12 +1,14 @@
-// Saltglass offline worker (v1).
+// Saltglass offline worker (v2): the phone game (index.html) and the desktop game (desktop.html).
 // Lives in its own folder and only handles requests inside it, so it never touches
 // other apps on the same site (their pages, caches or saves).
 // Install only finishes once the game page itself is saved, so "ready" really means ready offline.
-const VERSION = 'saltglass-v1';
+const VERSION = 'saltglass-v2';
 const PREFIX = 'saltglass-';
 const SCOPE = new URL('./', self.location).pathname;
 const PAGE = SCOPE + 'index.html';
-const EXTRA = ['manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','icon-512-maskable.png'];
+const DESK = SCOPE + 'desktop.html';
+const pageFor = p => p === DESK ? DESK : PAGE;
+const EXTRA = ['manifest.webmanifest','desktop.webmanifest','icon-180.png','icon-192.png','icon-512.png','icon-512-maskable.png'];
 
 // Safari refuses to show a page that was reached through a redirect when it comes from a worker,
 // so every page answer is rebuilt as a plain, clean response.
@@ -23,6 +25,7 @@ self.addEventListener('install', e => {
     const r = await fetch(new Request(PAGE, { cache: 'reload' }));
     if (!r.ok) throw new Error('page not saved');
     await c.put(PAGE, await clean(r));
+    try { const d = await fetch(new Request(DESK, { cache: 'reload' })); if (d.ok) await c.put(DESK, await clean(d)); } catch (x) {}
     await Promise.all(EXTRA.map(u => fetch(new Request(SCOPE + u, { cache: 'reload' })).then(x => x.ok && c.put(SCOPE + u, x)).catch(() => {})));
     await self.skipWaiting();
   })());
@@ -51,12 +54,13 @@ self.addEventListener('fetch', e => {
 
   // The game page: the saved copy opens instantly (works with no internet at all);
   // a fresh copy is fetched quietly in the background for next time.
-  if (req.mode === 'navigate' || url.pathname === SCOPE || url.pathname === PAGE) {
+  if (req.mode === 'navigate' || url.pathname === SCOPE || url.pathname === PAGE || url.pathname === DESK) {
+    const PG = pageFor(url.pathname);
     e.respondWith((async () => {
-      const hit = await fromCache(PAGE);
-      const net = fetch(new Request(PAGE, { cache: 'no-cache' })).then(async r => { if (r && r.ok) { const cl = await clean(r); const c = await caches.open(VERSION); await c.put(PAGE, cl.clone()); return cl } return r; });
+      const hit = await fromCache(PG);
+      const net = fetch(new Request(PG, { cache: 'no-cache' })).then(async r => { if (r && r.ok) { const cl = await clean(r); const c = await caches.open(VERSION); await c.put(PG, cl.clone()); return cl } return r; });
       if (hit) { e.waitUntil(net.catch(() => {})); return clean(hit); }
-      try { return await net; } catch (err) { return new Response('<meta name=viewport content="width=device-width"><body style="font:16px system-ui;background:#071a2e;color:#eaf6f7;padding:24px">Connect to the internet once to save this game for offline play.</body>', { headers: { 'Content-Type': 'text/html' } }); }
+      try { return await net; } catch (err) { return new Response('<meta name=viewport content="width=device-width"><body style="font:16px system-ui;background:#0b1716;color:#efe6d4;padding:24px">Connect to the internet once to save this game for offline play.</body>', { headers: { 'Content-Type': 'text/html' } }); }
     })());
     return;
   }

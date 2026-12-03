@@ -1,0 +1,17 @@
+{
+  "id": "./desktop.html",
+  "name": "Saltglass for desktop",
+  "short_name": "Saltglass",
+  "description": "Run a luxury spirits and wine house on a tropical island, on a big screen. Grow grapes, blend cuvées, design bottles and gift boxes, win medals. Works offline.",
+  "start_url": "./desktop.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1716",
+  "theme_color": "#0b1716",
+  "categories": ["games", "simulation"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

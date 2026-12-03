@@ -11,3 +11,8 @@ Open it once on GitHub Pages, add it to the home screen, and it saves an offline
 - **Design everything:** sculpt bottles, glass, textures, closures, foil type and seals, plus your logo, social posts, website, shop signs and magazine adverts.
 - **Selling:** a cellar door, an online shop, boutiques in ten cities, bars and clubs, resorts and grand hotels, auctions, and signature cocktails on menus.
 - **Aura:** how the world sees you. Perception, taste tribes, a market map against rival brands, Lustre magazine, patrons, seals and the world map.
+
+## Desktop
+`desktop.html` is Saltglass for a big screen, with a full winery (grapes, cuvées, champagne methods,
+ageing), gift boxes, competitions, more magazines, a deeper bar and an archive. It starts from your phone
+house the first time and then keeps its own save. Built from `src/saltglass-desktop/`.

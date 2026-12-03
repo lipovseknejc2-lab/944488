@@ -1,0 +1,121 @@
+/* ===================================================================
+   SALTGLASS FOR DESKTOP · THE GLASSWORKS
+   More bottles (wine, champagne, perfume, obelisk, bell…), more glass,
+   wine closures (capsule, champagne cage, screw cap, glass stopper,
+   dripping wax), embossing, labels, wine templates, more house marks,
+   and a gift box studio: forms, materials, lining, ribbon, window, foil.
+   =================================================================== */
+Object.assign(SHAPES,{
+ bordeaux:{n:'Bordeaux',pts:[[22,12],[34,12],[118,12],[150,40],[170,46],[396,46],[410,44]]},
+ burgundy:{n:'Burgundy',pts:[[22,12],[34,12],[96,13],[170,40],[232,52],[396,52],[410,49]]},
+ champagne:{n:'Champagne',pts:[[20,16],[38,16],[92,15],[172,44],[232,57],[394,57],[410,53]]},
+ alsace:{n:'Alsace flute',pts:[[22,11],[34,11],[132,12],[222,33],[262,39],[398,39],[410,37]]},
+ port:{n:'Port',pts:[[22,14],[34,14],[98,14],[134,50],[150,54],[392,54],[410,52]]},
+ teardrop:{n:'Teardrop',pts:[[22,12],[34,12],[92,12],[150,30],[262,74],[372,64],[406,40]]},
+ perfume:{n:'Perfume block',pts:[[22,16],[36,16],[150,16],[164,70],[176,74],[396,74],[410,72]]},
+ obelisk:{n:'Obelisk',pts:[[22,10],[34,10],[70,12],[110,30],[150,40],[396,56],[410,56]]},
+ bell:{n:'Bell',pts:[[22,13],[34,13],[100,13],[160,30],[262,60],[382,82],[408,76]]},
+ amphora:{n:'Amphora',pts:[[22,14],[34,14],[86,14],[122,34],[222,70],[362,40],[406,22]]},
+ sake:{n:'Tokkuri',pts:[[22,10],[34,10],[64,10],[150,30],[300,70],[390,64],[410,52]]}});
+Object.assign(GLASS,{leaf:{n:'Feuille morte',c:'#5a4a1e',a:.62},antique:{n:'Antique green',c:'#2f4a2a',a:.64},champ:{n:'Champagne green',c:'#3a5a3a',a:.55},quartz:{n:'Smoky quartz',c:'#6a5a50',a:.45},blush:{n:'Blush',c:'#f2c4c0',a:.36},aqua:{n:'Aquamarine',c:'#7fd0c8',a:.34},ruby:{n:'Ruby',c:'#8a1a2a',a:.6},ink:{n:'Ink blue',c:'#1a2a5a',a:.72},honey:{n:'Honey amber',c:'#d9a040',a:.44},frostw:{n:'Frost white',c:'#f4f6f6',a:.72}});
+/* new closures, drawn over the neck */
+const WCLOS=[['capsule','Foil capsule'],['champ','Champagne cork & cage'],['screw','Long screw cap'],['vinolok','Glass stopper (Vinolok)'],['waxdrip','Dripping wax'],['tinbell','Tin bell & wire']];
+{const _cl=closureSVG;closureSVG=function(C,nw){const c=C.c&&!String(C.c).startsWith('foil')?C.c:(C.c?`url(#${C.c})`:'#c9a35f'),w=nw+2,f=String(C.c||'').startsWith('foil')?foilDefs():'';switch(C.k){
+ case'capsule':return`${f}<path d="M${100-w} -4Q${100-w} -10 ${100-w+5} -10H${100+w-5}Q${100+w} -10 ${100+w} -4V76H${100-w}Z" fill="${c}"/><rect x="${100-w}" y="60" width="${w*2}" height="3" fill="#000" opacity=".2"/><rect x="${100-w}" y="-8" width="${w*2}" height="4" fill="#fff" opacity=".22"/><rect x="${100-w+3}" y="-6" width="3" height="80" fill="#fff" opacity=".18"/>`;
+ case'champ':return`${f}<path d="M${100-w-2} -2H${100+w+2}L${100+w+10} 108H${100-w-10}Z" fill="${c}"/><path d="M${100-w-10} 96H${100+w+10}" stroke="#000" stroke-opacity=".25" stroke-width="2"/><ellipse cx="100" cy="-14" rx="${w+4}" ry="14" fill="#d8c3a0"/><rect x="${100-w+2}" y="-16" width="${w*2-4}" height="16" fill="#cdb48e"/><g stroke="#e8e2d0" stroke-width="1.2" fill="none"><path d="M${100-w-2} -2Q100 -34 ${100+w+2} -2"/><path d="M${100-w+2} -2L${100-w-2} 16M${100+w-2} -2L${100+w+2} 16M100 -28V-2"/><rect x="${100-w-3}" y="14" width="${w*2+6}" height="4"/></g><circle cx="100" cy="-26" r="5" fill="${c}" stroke="#e8e2d0"/>`;
+ case'screw':return`${f}<rect x="${100-w}" y="-8" width="${w*2}" height="76" rx="3" fill="${c}"/>${Array.from({length:4},(_,i)=>`<line x1="${100-w}" y1="${-2+i*3}" x2="${100+w}" y2="${-2+i*3}" stroke="#000" stroke-opacity=".18"/>`).join('')}<line x1="${100-w}" y1="22" x2="${100+w}" y2="22" stroke="#000" stroke-opacity=".25"/><rect x="${100-w+3}" y="-6" width="3" height="72" fill="#fff" opacity=".2"/>`;
+ case'vinolok':return`<rect x="${100-nw*.85}" y="6" width="${nw*1.7}" height="24" fill="#eef4f4" opacity=".5"/><path d="M${100-w-4} 4Q${100-w-4} -16 100 -18Q${100+w+4} -16 ${100+w+4} 4Z" fill="#f2f8f8" opacity=".78" stroke="#fff"/><rect x="${100-w-5}" y="2" width="${w*2+10}" height="6" rx="3" fill="${c}"/>`;
+ case'waxdrip':return`<path d="M${100-w-2} 34 Q${100-w-4} 4 ${100-w*.6} -8 L${100+w*.6} -8 Q${100+w+4} 4 ${100+w+2} 34 L${100+w+2} 46 Q${100+w-2} 70 ${100+w-4} 46 L${100+w*.2} 40 Q${100} 86 ${100-w*.2} 40 L${100-w+6} 44 Q${100-w+2} 60 ${100-w-2} 42Z" fill="${c}"/><path d="M${100-w*.5} -6Q100 -12 ${100+w*.5} -6" stroke="#fff" stroke-opacity=".35" fill="none"/>`;
+ case'tinbell':return`${f}<rect x="${100-w}" y="-2" width="${w*2}" height="40" fill="${c}"/><path d="M${100-w-6} 0Q100 -30 ${100+w+6} 0Z" fill="${c}"/><g stroke="#e8e2d0" stroke-width="1.1" fill="none"><path d="M${100-w-4} 30H${100+w+4}M${100-w-4} 36H${100+w+4}"/></g>`;
+ default:return _cl(C,nw)}}}
+/* edge shapes for labels and wine marks */
+Object.assign(SHAPE_K,{
+ label:'<rect x="-52" y="-36" width="104" height="72" rx="6"/>',
+ scallop:'<path d="'+Array.from({length:20},(_,i)=>{const a=i*Math.PI/10;const r=i%2?46:50;return(i?'L':'M')+(Math.cos(a)*r*1.08).toFixed(1)+' '+(Math.sin(a)*r*.78).toFixed(1)}).join('')+'Z"/>',
+ ticket:'<path d="M-56-30H56V-10A10 10 0 0 0 56 10V30H-56V10A10 10 0 0 0-56-10Z"/>',
+ neckband:'<rect x="-60" y="-9" width="120" height="18"/><rect x="-60" y="-13" width="120" height="2" opacity=".7"/><rect x="-60" y="11" width="120" height="2" opacity=".7"/>',
+ shield2:'<path d="M-44-48H44Q44 20 0 52Q-44 20-44-48Z"/>',
+ laurel:'<g fill="none" stroke-width="3"><path d="M-6 46Q-46 20-40-34"/><path d="M6 46Q46 20 40-34"/></g>'+[...Array(6)].map((_,i)=>{const y=34-i*13,x=-40+i*1.2+(i>3?(i-3)*1.5:0);return`<ellipse cx="${(x+6).toFixed(1)}" cy="${y}" rx="9" ry="4" transform="rotate(-40 ${(x+6).toFixed(1)} ${y})"/><ellipse cx="${(-x-6).toFixed(1)}" cy="${y}" rx="9" ry="4" transform="rotate(40 ${(-x-6).toFixed(1)} ${y})"/>`}).join(''),
+ grapes:[[0,-30],[-12,-18],[12,-18],[-18,-4],[0,-4],[18,-4],[-12,10],[12,10],[0,24],[-6,36]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="10"/>`).join('')+'<path d="M0-40Q6-54 20-56" fill="none" stroke-width="4"/>',
+ vineleaf:'<path d="M0 48V0M0 0C-10-30-46-24-40 2C-52 10-38 32-20 22C-24 40 0 44 0 30C0 44 24 40 20 22C38 32 52 10 40 2C46-24 10-30 0 0Z"/>',
+ bubbles:[[0,30,10],[-14,8,7],[12,0,6],[-4,-18,5],[14,-30,4],[-12,-36,3],[4,-46,2.5]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke-width="2.5"/>`).join(''),
+ flute:'<path d="M-12-50Q-14 0 0 14Q14 0 12-50Z" fill="none" stroke-width="3"/><path d="M0 14V46M-14 50H14" fill="none" stroke-width="3"/><circle cx="-2" cy="-20" r="2"/><circle cx="3" cy="-32" r="1.6"/><circle cx="0" cy="-8" r="2.2"/>',
+ dring:'<circle r="48" fill="none" stroke-width="3"/><circle r="40" fill="none" stroke-width="1.2"/>',
+ cartouche:'<path d="M-58 0C-58-24-40-36 0-36S58-24 58 0S40 36 0 36S-58 24-58 0Z"/>',
+ fan:Array.from({length:9},(_,i)=>{const a=Math.PI+i*Math.PI/8;return`<path d="M0 30L${(Math.cos(a-.17)*60).toFixed(1)} ${(30+Math.sin(a-.17)*60).toFixed(1)}A60 60 0 0 1 ${(Math.cos(a+.17)*60).toFixed(1)} ${(30+Math.sin(a+.17)*60).toFixed(1)}Z" opacity="${i%2?.55:1}"/>`}).join('')});
+['laurel','bubbles','flute','dring'].forEach(k=>STROKED.add(k));['label','scallop','ticket','neckband','shield2','laurel','grapes','vineleaf','bubbles','flute','dring','cartouche','fan'].forEach(k=>{if(!SHAPE_LIST.includes(k))SHAPE_LIST.push(k)});
+/* embossing: the glass itself raised into the shape. Rendered as light and shadow, no ink */
+{const _es=elSVG;elSVG=function(e,i,o={}){if(!e||!e.emb)return _es(e,i,o);const base=Object.assign({},e,{emb:0});const sh=_es(Object.assign({},base,{c:'#000',o:.32,x:e.x+1.2,y:e.y+1.4}),i,{}),hi=_es(Object.assign({},base,{c:'#ffffff',o:.5,x:e.x-.8,y:e.y-.9}),i,{}),body=_es(Object.assign({},base,{o:(e.o==null?1:e.o)*.18}),i,o);return`<g>${sh}${hi}</g>${body}`}}
+/* wine and champagne label templates */
+{const _bt=bottleTemplates;bottleTemplates=function(){const t=_bt();const p=S.brand.pal,n=S.house;return Object.assign(t,{
+ chateau:{n:'Château',els:[SH('label',100,300,1.25,'#f4efe2'),SH('frame',100,300,.98,'#2a2418'),{t:'logo',x:100,y:276,s:.3,r:0},T(n,100,310,{z:15,c:'#2a2418',f:'bodoni',up:1,ls:2}),T('Grand Vin',100,330,{z:12,c:'#7a1e2a',f:'script'})]},
+ grandcru:{n:'Grand cru',els:[SH('cartouche',100,300,1.1,'#efe6cf'),T(n,100,292,{z:16,c:'#1f1a12',f:'serif',up:1,ls:2}),SH('line',100,306,.4,'#a8833a'),T('Premier Cru',100,320,{z:10,c:'#1f1a12',f:'mono',up:1,ls:3})]},
+ maison:{n:'Champagne house',els:[SH('neckband',100,120,.62,'foil-gold'),SH('shield2',100,296,.92,p[0]),T(n.split(' ').slice(-1)[0],100,290,{z:20,c:'foil-gold',f:'bodoni',up:1,ls:2}),T('Brut',100,314,{z:12,c:p[1],f:'script'}),SH('bubbles',150,250,.3,'foil-gold')]},
+ natural:{n:'Natural wine',els:[SH('label',100,304,1.2,'#d8c7a4'),T(n,100,294,{z:26,c:'#2b2b2b',f:'script'}),T('vin de soif',100,322,{z:10,c:'#2b2b2b',f:'mono',up:1,ls:3}),SH('vineleaf',148,268,.28,'#4f7a46')]},
+ prestige:{n:'Prestige cuvée',els:[SH('rect',100,300,1.7,'#111111'),SH('frame',100,300,.9,'foil-gold'),T(n,100,292,{z:15,c:'foil-gold',f:'italiana',up:1,ls:3}),T('Cuvée Prestige',100,314,{z:11,c:'#f6f0e4',f:'serif',it:1})]},
+ vineyard:{n:'Single vineyard',els:[SH('grapes',100,250,.38,p[2]),T(n,100,300,{z:17,c:p[0],f:'serif',it:1}),SH('line',100,316,.35,p[2]),T('Single vineyard',100,330,{z:9,c:p[0],f:'mono',up:1,ls:3})]}})}}
+/* more house marks for the logo studio */
+function moreLogo(i,name,pal){pal=pal||S.brand.pal;const n=name||S.house;const I=n.trim().charAt(0).toUpperCase()||'S';const a=pal[2],b=pal[1],c0=pal[0];
+ const P=[()=>[SH('vineleaf',100,74,.85,a),T(n,100,150,{z:20,c:b,f:'bodoni',up:1,ls:3}),T('Vignerons',100,172,{z:10,c:a,f:'mono',up:1,ls:4})],
+  ()=>[SH('dring',100,90,1.3,a),T(I+(n.split(' ')[1]||'').charAt(0),100,92,{z:54,c:b,f:'italiana'}),T(n,100,172,{z:12,c:a,f:'mono',up:1,ls:4})],
+  ()=>[SH('fan',100,92,.9,a),T(n,100,150,{z:24,c:b,f:'syne',up:1,ls:2})],
+  ()=>[SH('laurel',100,90,1,a),T(I,100,90,{z:62,c:b,f:'bodoni'}),T(n,100,170,{z:12,c:a,f:'mono',up:1,ls:4})],
+  ()=>[SH('flute',72,96,.8,a),SH('flute',128,96,.8,a),T(n,100,166,{z:20,c:b,f:'script'})],
+  ()=>[SH('shield2',100,90,1.2,a),SH('grapes',100,80,.45,c0),T(n,100,176,{z:12,c:b,f:'mono',up:1,ls:4})],
+  ()=>[SH('cartouche',100,96,1.4,a),T(n,100,96,{z:20,c:c0,f:'bodoni',up:1,ls:2})],
+  ()=>[T(n,100,94,{z:30,c:b,f:'serif',it:1}),SH('wave',100,126,.6,a),T('Est. Y1',100,150,{z:10,c:a,f:'mono',up:1,ls:4})]];
+ return{w:200,h:200,bg:c0,els:P[i%P.length]()}}
+const MORE_LOGO=8;
+/* the studio picks up the new choices */
+{const _et=edTools;edTools=function(){let h=_et();if(!ED)return h;const C=ED.C,e=C.els&&C.els[ED.sel];
+ if(ED.kind==='bottle'&&ED.mode==='closure')h=h.replace('<div class="kick" style="margin-bottom:8px">Colour</div>',`<div class="kick" style="margin-bottom:8px">Wine &amp; champagne closures</div><div class="chips" style="margin-bottom:12px">${WCLOS.map(([k,n])=>`<button class="chip ${C.closure.k===k?'on':''}" data-act="edclos" data-v="${k}">${n}</button>`).join('')}</div><div class="kick" style="margin-bottom:8px">Colour</div>`);
+ if(ED.kind==='logo'&&!e)h=h.replace('<p class="mut small">Tap anything',`<div class="kick" style="margin-bottom:8px">Wine &amp; cellar marks</div><div class="chips" style="margin-bottom:10px">${Array.from({length:MORE_LOGO},(_,i)=>`<button class="chip" data-act="edlogo2" data-v="${i}" style="width:54px;height:54px;padding:2px;border-radius:14px">${canvasSVG(moreLogo(i,S.house,S.brand.pal))}</button>`).join('')}</div><p class="mut small">Tap anything`);
+ if(e&&ED.mode==='decorate'&&e.t!=='logo'&&e.t!=='bottle')h=h.replace('<div class="slab"><span>Size</span></div>',`<div class="chips" style="margin:2px 0 10px"><button class="chip ${e.emb?'on':''}" data-act="edemb">${ED.kind==='bottle'?'Embossed in the glass':ED.kind==='box'?'Blind embossed':'Embossed'}</button></div><div class="slab"><span>Size</span></div>`);
+ return h}}
+ACT.edlogo2=d=>{edPush();const L=moreLogo(+d.v,S.house,S.brand.pal);ED.C.els=L.els;ED.C.bg=L.bg;ED.sel=-1;edRender()};
+ACT.edemb=()=>{const e=ED.C.els[ED.sel];if(!e)return;edPush();e.emb=e.emb?0:1;edRender()};
+{const _bc=bottleCostOf;bottleCostOf=function(D){let c=_bc(D);const k=D.closure&&D.closure.k;if(k==='champ')c+=1.6;if(k==='capsule')c+=.5;if(k==='screw')c+=.3;if(k==='vinolok')c+=2.2;if(k==='waxdrip')c+=1.6;if(k==='tinbell')c+=1.2;c+=(D.els||[]).filter(e=>e.emb).length*.35;return +c.toFixed(2)}}
+/* =================== GIFT BOXES =================== */
+const BOXF={coffret:{n:'Hinged coffret',d:'A case that opens like a jewellery box.',cost:4,lux:8},sleeve:{n:'Slide sleeve',d:'An outer sleeve over a drawer.',cost:2.5,lux:4},tube:{n:'Tube',d:'A cylinder with a lid. Classic for whisky and champagne.',cost:2,lux:3},crate:{n:'Wooden crate',d:'Pine or oak, branded with a hot iron.',cost:6,lux:7},book:{n:'Book box',d:'Opens like a book, with a story on the inside cover.',cost:5,lux:9},trunk:{n:'Travel trunk',d:'Brass corners and a handle. For the rarest bottles.',cost:16,lux:16}};
+const BOXM={kraft:{n:'Recycled kraft',c:'#b89468',cost:.8,lux:0,eco:6},card:{n:'Soft-touch card',c:'#1c2a28',cost:1.5,lux:3},linen:{n:'Linen',c:'#d8cdb4',cost:3,lux:6},velvet:{n:'Velvet',c:'#3a1f3a',cost:4.5,lux:9},leather:{n:'Leather',c:'#5a3420',cost:9,lux:13},wood:{n:'Oak',c:'#a07040',cost:5,lux:8},lacquer:{n:'Piano lacquer',c:'#0d0d0f',cost:7,lux:12},tin:{n:'Tin',c:'#b8c2c4',cost:2.4,lux:3}};
+const BOXX={ribbon:{n:'Ribbon',cost:1,lux:2},window:{n:'Window onto the bottle',cost:.8,lux:1},foil:{n:'Foil stamping',cost:1.8,lux:4},emboss:{n:'Blind emboss',cost:1.2,lux:3},magnet:{n:'Magnetic close',cost:1.5,lux:2},lining:{n:'Satin lining',cost:1.6,lux:3},cert:{n:'Numbered certificate',cost:.6,lux:3}};
+function boxInit(){if(!S.boxes)S.boxes=[]}
+const boxBy=id=>(S.boxes||[]).find(b=>b.id===id);
+function boxUnit(id){const B=boxBy(id);if(!B)return 0;return +(BOXF[B.form].cost+BOXM[B.mat].cost+B.x.reduce((a,k)=>a+BOXX[k].cost,0)).toFixed(2)}
+function boxLux(id){const B=boxBy(id);if(!B)return 0;return BOXF[B.form].lux+BOXM[B.mat].lux+B.x.reduce((a,k)=>a+BOXX[k].lux,0)+(B.art?designScore(B.art,'box').s/12:0)}
+function newBox(){const p=S.brand.pal;return{id:uid('X'),name:'Gift box',form:'coffret',mat:'card',col:p[0],lin:p[2],rib:p[2],x:['lining'],art:{w:240,h:300,bg:null,els:[{t:'logo',x:120,y:118,s:.9,r:0},T(S.house,120,214,{z:22,c:p[1],f:S.brand.font,up:1,ls:3}),SH('line',120,236,.5,p[2])]}}}
+function texOf(mat,col,w,h,id){switch(mat){case'wood':return Array.from({length:9},(_,i)=>`<path d="M0 ${(i+.5)*h/9}Q${w/3} ${(i+.5)*h/9+6} ${w*.66} ${(i+.5)*h/9-4}T${w} ${(i+.5)*h/9}" stroke="#000" stroke-opacity=".14" fill="none"/>`).join('');
+ case'leather':return`<rect x="6" y="6" width="${w-12}" height="${h-12}" rx="4" fill="none" stroke="#fff" stroke-opacity=".28" stroke-dasharray="3 3"/>`;case'linen':return Array.from({length:Math.ceil(w/4)},(_,i)=>`<line x1="${i*4}" y1="0" x2="${i*4}" y2="${h}" stroke="#000" stroke-opacity=".05"/>`).join('')+Array.from({length:Math.ceil(h/4)},(_,i)=>`<line x1="0" y1="${i*4}" x2="${w}" y2="${i*4}" stroke="#fff" stroke-opacity=".05"/>`).join('');
+ case'velvet':return`<rect width="${w}" height="${h}" fill="url(#vv${id})"/>`;case'lacquer':return`<path d="M0 0H${w*.5}L0 ${h*.6}Z" fill="#fff" opacity=".1"/>`;case'kraft':return Array.from({length:40},(_,i)=>`<circle cx="${(i*53)%w}" cy="${(i*97)%h}" r=".9" fill="#5a3a20" opacity=".35"/>`).join('');case'tin':return Array.from({length:6},(_,i)=>`<rect x="0" y="${i*h/6}" width="${w}" height="1.4" fill="#fff" opacity=".25"/>`).join('');default:return''}}
+/* the box, drawn in three quarters: front with your art, side, top. A window shows the bottle inside */
+function boxSVG(B,o={}){const id='bx'+(++_sid);const M=BOXM[B.mat];const col=B.col||M.c;const fw=150,fh=190,dx=46,dy=-30;const tube=B.form==='tube';const P=o.pid?S.products.find(x=>x.id===o.pid):S.products.find(p=>p.box===B.id)||S.products[0];const D=P?designById(P.design):S.designs[0];
+ const art=B.art?`<g transform="scale(${fw/240} ${fh/300})">${inner2(canvasSVG(B.art))}</g>`:'';const win=B.x.includes('window')&&D?`<rect x="${fw*.28}" y="${fh*.08}" width="${fw*.44}" height="${fh*.5}" rx="${fw*.2}" fill="#0b1716"/><g transform="translate(${fw*.31} ${fh*.02}) scale(${fw*.0019*1.0})">${inner2(bottleSVG(D,{liquid:P?P.liq:undefined,noShadow:1}))}</g><rect x="${fw*.28}" y="${fh*.08}" width="${fw*.44}" height="${fh*.5}" rx="${fw*.2}" fill="none" stroke="#fff" stroke-opacity=".5"/>`:'';
+ const defs=`<defs><radialGradient id="vv${id}" cx=".3" cy=".2" r="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient><clipPath id="cf${id}"><rect width="${fw}" height="${fh}" rx="${B.form==='trunk'?6:2}"/></clipPath>${foilDefs()}</defs>`;
+ const rx=fw*.86,ry=fh*.13;const rib=B.x.includes('ribbon')?`<path d="M${fw*.66} 0H${fw*.8}L${fw} ${fh*.25}V${fh*.42}Z" fill="${B.rib}"/><path d="M${fw*.66} 0H${fw*.69}L${fw} ${fh*.39}V${fh*.42}Z" fill="#fff" opacity=".14"/><path d="M${rx} ${ry}l-18 -12q-7 9 0 17zM${rx} ${ry}l18 -12q7 9 0 17zM${rx} ${ry}l-9 26l6 -2l3 6zM${rx} ${ry}l9 26l-6 -2l-3 6z" fill="${B.rib}" stroke="#000" stroke-opacity=".18" stroke-width=".8"/><circle cx="${rx}" cy="${ry}" r="5" fill="${B.rib}" stroke="#000" stroke-opacity=".25"/>`:'';
+ const corners=B.form==='trunk'?[[0,0],[fw-14,0],[0,fh-14],[fw-14,fh-14]].map(([x,y])=>`<rect x="${x}" y="${y}" width="14" height="14" fill="url(#foil-gold)"/>`).join('')+`<rect x="${fw/2-22}" y="-8" width="44" height="10" rx="5" fill="none" stroke="url(#foil-gold)" stroke-width="3"/>`:'';
+ if(tube){const r=fw/2;return`<svg viewBox="-20 -60 ${fw+60} ${fh+100}" class="boxart" xmlns="http://www.w3.org/2000/svg">${defs}<ellipse cx="${r}" cy="${fh+10}" rx="${r*1.1}" ry="12" fill="#000" opacity=".3"/><rect x="0" y="0" width="${fw}" height="${fh}" fill="${col}"/>${texOf(B.mat,col,fw,fh,id)}<g clip-path="url(#cf${id})">${art}</g>${rib}<rect x="0" y="0" width="${fw}" height="${fh}" fill="url(#vv${id})" opacity=".6"/><rect x="0" y="0" width="${fw*.14}" height="${fh}" fill="#000" opacity=".18"/><rect x="${fw*.86}" y="0" width="${fw*.14}" height="${fh}" fill="#000" opacity=".28"/><ellipse cx="${r}" cy="0" rx="${r}" ry="14" fill="${mixC(col,'#ffffff',.18)}"/><rect x="0" y="-4" width="${fw}" height="38" fill="${mixC(col,'#000000',.18)}" opacity=".55"/><ellipse cx="${r}" cy="-4" rx="${r}" ry="14" fill="${mixC(col,'#ffffff',.25)}"/><ellipse cx="${r}" cy="${fh}" rx="${r}" ry="14" fill="${col}"/></svg>`}
+ return`<svg viewBox="-10 -50 ${fw+dx+30} ${fh+80}" class="boxart" xmlns="http://www.w3.org/2000/svg">${defs}<ellipse cx="${fw/2+dx/2}" cy="${fh+8}" rx="${fw*.7}" ry="12" fill="#000" opacity=".32"/>
+  <path d="M${fw} 0L${fw+dx} ${dy}V${fh+dy}L${fw} ${fh}Z" fill="${mixC(col,'#000000',.3)}"/><path d="M0 0L${dx} ${dy}H${fw+dx}L${fw} 0Z" fill="${mixC(col,'#ffffff',.14)}"/>${B.form==='coffret'||B.form==='book'||B.form==='trunk'?`<path d="M0 ${fh*.18}H${fw}L${fw+dx} ${fh*.18+dy}" stroke="#000" stroke-opacity=".3" fill="none"/>`:''}
+  <g clip-path="url(#cf${id})"><rect width="${fw}" height="${fh}" fill="${col}"/>${texOf(B.mat,col,fw,fh,id)}${art}${win}${rib}</g>${corners}${B.form==='sleeve'?`<rect x="${fw*.82}" y="0" width="${fw*.18}" height="${fh}" fill="${B.lin}" opacity=".9"/>`:''}${B.form==='crate'?`<rect width="${fw}" height="${fh}" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="5"/>`:''}${B.x.includes('magnet')?`<circle cx="${fw/2}" cy="${fh*.9}" r="3" fill="url(#foil-gold)"/>`:''}</svg>`}
+/* Atelier tab: boxes */
+function boxesHTML(){boxInit();let h=`<button class="btn wide brass nogroup" data-act="newbox" style="margin-bottom:12px">${IC.plus} Design a gift box</button><p class="mut small nogroup">A box turns a bottle into a gift. Better materials and finishing lift what buyers expect to pay and win over the luxury set, collectors and visitors buying something to take home.</p>`;
+ if(!S.boxes.length)return h+`<div class="empty"><div class="h2" style="margin-bottom:6px">No boxes yet.</div>Coffrets, tubes, crates, book boxes and trunks, in kraft, linen, velvet, leather, oak, lacquer or tin.</div>`;
+ return h+`<div class="wboxes">${S.boxes.map(B=>{const used=S.products.filter(p=>p.box===B.id).length;return`<button class="card wbox" data-act="editbox" data-v="${B.id}"><div class="wboxart">${boxSVG(B)}</div><div class="kick">${BOXF[B.form].n} · ${BOXM[B.mat].n}</div><div class="h3" style="margin:4px 0">${esc(B.name)}</div><div class="small mut">${fmt$(boxUnit(B.id))} a box · luxury +${Math.round(boxLux(B.id))}${used?' · on '+plural(used,'bottle'):''}</div></button>`}).join('')}</div>`}
+let BX=null;
+ACT.newbox=()=>{boxInit();BX=newBox();bxRender()};ACT.editbox=d=>{const B=boxBy(d.v);if(!B)return;BX=JSON.parse(JSON.stringify(B));bxRender()};
+function bxRender(){const B=BX;openSheet(`<div class="kick">Gift box · ${fmt$(+(BOXF[B.form].cost+BOXM[B.mat].cost+B.x.reduce((a,k)=>a+BOXX[k].cost,0)).toFixed(2))} each</div><div class="h2">${esc(B.name)}</div>`,`<div class="bxprev">${boxSVG(B)}</div>
+ <div class="kick" style="margin:12px 0 6px">Name</div><input class="field" id="bxN" maxlength="28" value="${esc(B.name)}">
+ <div class="kick" style="margin:12px 0 8px">Form</div><div class="chips">${Object.entries(BOXF).map(([k,F])=>`<button class="chip ${B.form===k?'on':''}" data-act="bxf" data-v="${k}" title="${esc(F.d)}">${F.n}</button>`).join('')}</div>
+ <div class="kick" style="margin:12px 0 8px">Material</div><div class="chips">${Object.entries(BOXM).map(([k,M])=>`<button class="chip ${B.mat===k?'on':''}" data-act="bxm" data-v="${k}"><i style="width:12px;height:12px;border-radius:50%;background:${M.c};display:inline-block"></i>${M.n}</button>`).join('')}</div>
+ <div class="kick" style="margin:12px 0 8px">Colour</div>${bxSw(B.col,'col')}<div class="kick" style="margin:12px 0 8px">Ribbon &amp; lining</div>${bxSw(B.rib,'rib')}
+ <div class="kick" style="margin:12px 0 8px">Finishing</div><div class="chips">${Object.entries(BOXX).map(([k,X])=>`<button class="chip ${B.x.includes(k)?'on':''}" data-act="bxx" data-v="${k}">${X.n} · ${fmt$(X.cost)}</button>`).join('')}</div>
+ <div class="row" style="gap:8px;margin-top:16px"><button class="btn ghost sp" data-act="bxart">Design the front</button><button class="btn brass sp" data-act="bxsave">Save the box</button></div>${boxBy(B.id)?`<button class="btn ghost wide sm" style="margin-top:8px" data-act="bxdel">Retire this box</button>`:''}`,el=>{const n=el.querySelector('#bxN');n.oninput=()=>{BX.name=n.value}},bxRender)}
+const bxSw=(cur,k)=>`<div class="chips">${[...new Set([...S.brand.pal,...SWATCH,...Object.values(BOXM).map(m=>m.c)])].map(c=>`<button class="chip sw ${cur&&cur.toLowerCase()===c.toLowerCase()?'on':''}" data-act="bxc" data-k="${k}" data-v="${c}"><i style="background:${c}"></i></button>`).join('')}</div>`;
+ACT.bxf=d=>{BX.form=d.v;bxRender()};ACT.bxm=d=>{BX.mat=d.v;BX.col=BOXM[d.v].c;bxRender()};ACT.bxc=d=>{BX[d.k]=d.v;bxRender()};ACT.bxx=d=>{const i=BX.x.indexOf(d.v);if(i>=0)BX.x.splice(i,1);else BX.x.push(d.v);bxRender()};
+ACT.bxart=()=>{closeSheet();const keep=BX;openStudio({kind:'box',title:'Front of '+keep.name,C:Object.assign({w:240,h:300},keep.art,{bg:keep.art.bg||keep.col}),onSave:C=>{keep.art=C;BX=keep;bxRender()}})};
+ACT.bxsave=()=>{boxInit();const ex=boxBy(BX.id);if(ex)Object.assign(ex,JSON.parse(JSON.stringify(BX)));else S.boxes.push(JSON.parse(JSON.stringify(BX)));closeSheet();blip('ok');toast(`${BX.name} saved`,'gold');chron('First gift box: '+BX.name,'box');save();refresh()};
+ACT.bxdel=()=>{S.products.forEach(p=>{if(p.box===BX.id)delete p.box});S.boxes=S.boxes.filter(b=>b.id!==BX.id);closeSheet();refresh()};
+/* a box lifts shelf appeal and the people who buy gifts */
+{const _sh=shelfOf;shelfOf=function(P){const s=_sh(P);return P.box&&boxBy(P.box)?Math.min(100,Math.round(s+boxLux(P.box)*.45)):s}}
+{const _su=segUtil;segUtil=function(P,seg){let u=_su(P,seg);if(P.box&&boxBy(P.box)){const l=boxLux(P.box);u*=seg==='lux'?1+l/60:seg==='coll'?1+l/80:seg==='tourist'?1.25:seg==='bargain'?.85:1}return u}}
+{const _bb=bottleBatch;bottleBatch=function(bid,pid,want){const P=S.products.find(x=>x.id===pid);const r=_bb(bid,pid,want);if(r.ok&&P&&P.box){const c=Math.round(r.n*boxUnit(P.box));S.money-=c;r.cost+=c}return r}}
