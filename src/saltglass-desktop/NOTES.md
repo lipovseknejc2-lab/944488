@@ -1,12 +1,13 @@
-# Saltglass for desktop
+# Saltglass (the big-screen game)
 
 A bigger game built on top of `saltglass/index.html` (the phone game). It keeps every spirit, screen and
 feature of the phone game and adds a full winery, a deeper design studio, gift boxes, competitions, more
 press, a deeper bar and an archive.
 
 `python3 src/saltglass-desktop/build.py` reads the phone game, adds `desk.css` after its styles and
-`design.js`, `wine.js`, `world.js`, `deep.js` and `desk.js` after its code (same script, shared scope), and writes
-`saltglass/desktop.html`. The phone game itself is never changed. Names added here must not clash with
+`design.js`, `wine.js`, `world.js`, `deep.js`, `vintners.js`, `harvest.js` and `desk.js` after its code (same script, shared scope), and writes
+`saltglass/saltglass.html` (the game takes the app's name; `desktop.html` is a tiny page that forwards to it,
+and the offline worker serves the game for both addresses). The phone game itself is never changed. Names added here must not clash with
 the game's globals (`BR` exists, so the wine code uses `BRX`).
 
 Save: `saltglass-desktop-save-v1` (plus `-b`). On the first desktop run it copies the phone save
@@ -33,6 +34,21 @@ migrations, so old saves keep working.
   (`S.atlas`), the back label (`P.back`, `backSVG`, `openBack`), designs made for a drink (`D.for`) and
   neck collars (`D.collar`), the creator's starting drinks (`CR.picks`), the magazine *Feral*, the
   full-screen reader, and inset floor machines.
+- `vintners.js`: the world of wine. 56 rival wineries (`vHouses`, tiers 1 also-ran to 5 icon, a philosophy
+  each) release wines every year (`vWines(y)`), made with the same engine as yours, scored by tier and vintage.
+  `processStory()` writes how any wine was made and why; `photoSVG()` draws photographs (vineyard, cellar,
+  harvest, portrait, bottle). Magazines have tiers (`NEED`, `SNEED`, `TMUL`): local papers first, Le Grand Cru
+  last; `S.press.stand` is your standing. Each magazine has its own design and score format (`sty`,
+  `articlePage`, `scoreFmt`). Your wines get `P.buzz` (sales boost that fades) and `P.press`. The annual
+  awards are judged against the world's field; Wine of the Year (`S.woty`, `P.woty`, a ceremony) and five
+  great trophies (`TROPHY`, `S.trophies`). The winery's World of wine tab ranks every wine of the year.
+  Products carry a story (`P.story`) that magazines print.
+- `harvest.js`: harvest windows per kind of harvest (`HWIN` in wine.js: early, ripe, late, noble, ice; the
+  south six months off; the island all year), the harvest calendar, and the harvest queue
+  (`S.wine.queue`, `harvestQueue`, `queueMonth`): each grape is bought and pressed when its own window
+  opens and the cuvée blends itself when the last part is in. Plans that follow the harvest queue a full
+  harvest each year. Ageing earns points at the peak (`J.ageB`, `J.pot`); bottles can be held back to
+  age (`P.hold`); the studio lists what each change would do (`suggestHTML`).
 - `desk.js`/`desk.css`: side rail, columns, wide studio, sheets from the right, keyboard (1 to 7, arrows,
   N, Esc, Ctrl or Cmd + S).
 

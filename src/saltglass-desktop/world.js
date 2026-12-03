@@ -162,7 +162,7 @@ function plansMonth(L){worldInit();for(const pl of S.plans){if(!pl.on)continue;c
 addTabs('lab',Object.assign([['bar','The bar',barHTML],['plans','Plans',planHTML]],{base:'batches'}));
 addTabs('atelier',Object.assign([['boxes','Gift boxes',boxesHTML]],{base:'bottles'}));
 addTabs('market',Object.assign([['comps','Competitions',compsHTML],['archive','Archive',archiveHTML]],{base:'products'}));
-addTabs('aura',Object.assign([['press','Press',pressHTML]],{base:'perception'}));
+addTabs('aura',Object.assign([['press','Press',()=>pressHTML()]],{base:'perception'}));
 /* the product page learns about boxes, wine and the archive */
 let _prodOpen=null;{const _p=ACT.product;ACT.product=d=>{_prodOpen=d.v;_p(d);_prodOpen=null}}
 {const _os=openSheet;openSheet=function(title,html,onMount,re){if(_prodOpen&&typeof html==='string'&&html.includes('id="ppr"')){const P=S.products.find(x=>x.id===_prodOpen);if(P)html+=prodExtras(P)}return _os(title,html,onMount,re)}}

@@ -101,7 +101,7 @@ function deepen(p,c,srcs,A){A=A||0;const aw=Math.max(8,p.aw||30);const st=c.styl
   const T=s.terr&&TERRNOTE[s.terr]?TERRNOTE[s.terr]:TNOTE[s.reg];if(T)add(T[0],w*T[1]);
   const wx=vintWx(s.reg||'island',year);heat+=wx.heat*w;rain+=wx.rain*w;wsum+=w});
  /* the year */
- if(wsum){p.acid=+clamp(p.acid-heat*.7,1,12).toFixed(2);p.abv=+clamp(p.abv+heat*.5,5,16.8).toFixed(1);if(heat>.45){add('sun-baked fruit',heat);add(p.red>.5?'jammy fruit':'ripe tropical fruit',heat*.6)}if(heat<-.35){add('bright citrus pith',-heat);if(p.red>.5)add('green bell pepper',-heat*.4)}
+ if(wsum){p.acid=+clamp(p.acid-heat*.7,1,12).toFixed(2);p.abv=+clamp(p.abv+heat*.5,5,16.8).toFixed(1);if(heat>.45){add('sun-baked fruit',heat);add(p.red>.5?'jammy fruit':'ripe tropical fruit',heat*.6)}if(heat<-.35){add(p.red>.5?'redcurrant':'bright citrus pith',-heat);if(p.red>.5)add('green bell pepper',-heat*.4)}
   if(rain>.72){const sv=sortOf(c);const rot=(rain-.72)*3*(1-sv*.3);if(H==='noble'||H==='late'){add('saffron',rot*.6);add('honey',rot*.5)}else{p.harsh=clamp((p.harsh||0)+rot*1.2,0,10);if(rot>.35)add('wet cardboard',rot*.6)}}}
  p.wx={heat:+heat.toFixed(2),rain:+rain.toFixed(2)};
  /* faults: the price of pushing too far */
@@ -380,7 +380,7 @@ function marketHealth(){const ps=S.products.filter(P=>P.made>0||P.stock>0);if(!p
  ${bad.slice(0,5).map(([P,s])=>`<button class="whyrow l${s.k==='stop'?2:1} wide" data-act="product" data-v="${P.id}"><span class="dot"></span><b>${esc(P.name)}</b><span class="sp small mut">${esc(s.w[0]?s.w[0].t:'')}</span><span class="small brass">Open →</span></button>`).join('')}</div>`}
 AFTER.push(()=>{try{const v=$('#views .view:last-child');if(!v||!S)return;if(view==="market"&&(tabs.market||'products')==='products'&&!v.querySelector('.mhealth')){const tb=v.querySelector('.stag')||v;const first=tb.querySelector('.list');if(first)first.insertAdjacentHTML('beforebegin',marketHealth())}
  v.querySelectorAll('button.item[data-act="product"]').forEach(b=>{if(b.querySelector('.sellst'))return;const P=S.products.find(x=>x.id===b.dataset.v);if(P){const m=b.querySelector('.m');(m||b).insertAdjacentHTML('beforeend',sellPill(P))}})}catch(e){console.warn(e)}});
-addTabs('aura',Object.assign([['honours',()=>'Honours'+(S.awardsUnread?' ●':''),honoursHTML]],{base:'perception'}));
+addTabs('aura',Object.assign([['honours',()=>'Honours'+(S.awardsUnread?' ●':''),()=>honoursHTML()]],{base:'perception'}));
 
 /* ===================== bottle designs: made for a drink, and a neck collar ===================== */
 const FORK=()=>[...SPKEYS.filter(k=>!['wine','sparkling'].includes(k)),'wine','sparkling'];

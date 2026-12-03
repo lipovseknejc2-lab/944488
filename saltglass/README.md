@@ -13,9 +13,11 @@ Open it once on GitHub Pages, add it to the home screen, and it saves an offline
 - **Aura:** how the world sees you. Perception, taste tribes, a market map against rival brands, Lustre magazine, patrons, seals and the world map.
 
 ## Desktop
-`desktop.html` is Saltglass for a big screen, with a full winery (grapes, cuvées, champagne methods,
+`saltglass.html` is Saltglass for a big screen (the old `desktop.html` address forwards to it), with a full winery (grapes, cuvées, champagne methods,
 ageing), layered flavour that changes with time (exceptional and wild notes, faults, classic to
 experimental), wine that keeps ageing in the bottle, why each bottle sells or not, annual awards and badges,
 back labels, gift boxes, competitions, nine magazines read full screen, a deeper bar and an archive.
-You choose the drinks you start with, wine included. It starts from your phone
+You choose the drinks you start with, wine included. 56 rival wineries make wines every year; magazines
+climb from the local paper to Le Grand Cru; Wine of the Year is judged against the whole world. Harvests
+follow the seasons and plan themselves, and wines grow better with time in the cellar. It starts from your phone
 house the first time and then keeps its own save. Built from `src/saltglass-desktop/`.

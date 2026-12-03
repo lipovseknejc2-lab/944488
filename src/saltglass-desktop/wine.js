@@ -78,8 +78,10 @@ const REG={
  barossa:{n:'Barossa',c:'Australia',hemi:'S',q:1.02,pm:1.3,vars:['syrah','grenache','cabernet','riesling'],mods:{spice:.4,sweet:.4},ripe:.8,d:'Old Shiraz vines planted in the 1800s.'},
  stellenbosch:{n:'Stellenbosch',c:'South Africa',hemi:'S',q:1,pm:1,vars:['chenin','pinotage','cabernet','syrah'],mods:{fruit:.3},d:'Mountains, two oceans, old Chenin bush vines.'}};
 const RKEYS=Object.keys(REG);
-const harvestOpen=(rk,m)=>{const h=REG[rk].hemi,mo=(m-1)%12+1;return h==='T'?true:h==='N'?mo>=8&&mo<=10:mo>=2&&mo<=4};
-const nextHarvest=rk=>{for(let i=0;i<12;i++)if(harvestOpen(rk,S.month+i))return S.month+i;return S.month};
+/* each kind of harvest has its own months; the south is six months off the north; the island picks all year */
+const HWIN={early:{N:[7,8],S:[1,2]},ripe:{N:[8,9,10],S:[2,3,4]},late:{N:[10,11],S:[4,5]},noble:{N:[10,11],S:[4,5]},ice:{N:[12,1,2],S:[6,7,8]}};
+const harvestOpen=(rk,m,hv)=>{const h=REG[rk].hemi,mo=(m-1)%12+1;if(h==='T')return true;return(HWIN[hv||'ripe']||HWIN.ripe)[h].includes(mo)};
+const nextHarvest=(rk,hv)=>{for(let i=0;i<12;i++)if(harvestOpen(rk,S.month+i,hv))return S.month+i;return S.month};
 /* island terroirs for your own plots */
 const TERR={sea:{n:'Sea terrace',d:'Salt wind off the reef. Whites taste of the sea.',mods:{salt:1.2,citrus:.3},acid:.4,fit:['albarino','malvasia','colombard','chenin','rebula','riesling','sauvignon']},
  volcanic:{n:'Volcanic slope',d:'Black ash and heat. Reds with spice and a smoky edge.',mods:{earth:.8,spice:.6,smoke:.4},fit:['syrah','grenache','tempranillo','touriga','malbec','zinfandel','nebbiolo']},
@@ -130,7 +132,7 @@ function newCuvee(style){const base={white:[['chardonnay',100]],rose:[['grenache
  return{id:uid('C'),name:'',style,blend:base.map(([v,pct])=>({v,pct,src:'auto'})),harvest:style==='sparkling'?'early':style==='sweet'?'late':'ripe',sort:'auto',cluster:0,crush:style==='sparkling'?'press':'destem',cold:0,skin:{white:0,rose:1,red:14,orange:21,sweet:0,sparkling:0}[style],carb:0,temp:{white:15,rose:15,red:26,orange:22,sweet:16,sparkling:15}[style],yeast:'neutral',mlf:style==='red'?100:0,vessel:style==='red'?'barrique':'steel',months:style==='red'?12:style==='orange'?6:3,lees:style==='sparkling'?2:0,fine:'fined',so2:'std',
   sp:{method:'trad',tirage:24,dosage:'brut',reserve:0,type:'blend',vintage:0},bottleAge:0}}
 /* where a component's grapes come from: your estate stock, or the best open region for that variety */
-function srcFor(b,m){if(b.src&&b.src!=='auto')return b.src;const own=(S.wine.stock[b.v]||0)>0;if(own)return'estate';const open=RKEYS.filter(r=>REG[r].vars.includes(b.v)&&harvestOpen(r,m||S.month));const all=RKEYS.filter(r=>REG[r].vars.includes(b.v));const pool=open.length?open:all;return pool.sort((a,c)=>REG[c].q-REG[a].q)[0]||'island'}
+function srcFor(b,m,hv){if(b.src&&b.src!=='auto')return b.src;const own=(S.wine.stock[b.v]||0)>0;if(own)return'estate';hv=hv||(typeof WS!=='undefined'&&WS&&WS.c&&WS.c.blend&&WS.c.blend.includes(b)?WS.c.harvest:undefined);const open=RKEYS.filter(r=>REG[r].vars.includes(b.v)&&harvestOpen(r,m||S.month,hv));const all=RKEYS.filter(r=>REG[r].vars.includes(b.v));const pool=open.length?open:all;return pool.sort((a,c)=>REG[c].q-REG[a].q)[0]||'island'}
 function estateInfo(v){const ps=S.wine.plots.filter(p=>p.v===v&&p.age>=18).concat(S.wine.parcels.filter(p=>p.v===v));if(!ps.length)return{q:REG.island.q,terr:null,reg:'island',old:0};const p=ps.sort((a,b)=>(b.q||0)-(a.q||0))[0];return p.reg?{q:REG[p.reg].q*vintQ(p.reg,yearOf(S.month))*1.05,reg:p.reg,terr:null,old:p.age>=60}:{q:REG.island.q*(TERR[p.terr].fit.includes(v)?1.06:.95)*(p.age>=60?1.05:1),reg:'island',terr:p.terr,old:p.age>=60}}
 function grapeQ(v,src,m){if(src==='estate')return estateInfo(v).q*1.04;return REG[src].q*vintQ(src,yearOf(m||S.month))}
 /* ---------- the heart: from grapes and choices to a wine ---------- */
@@ -262,9 +264,9 @@ const vesFree=k=>Math.max(0,vesCap(k)-vesUsed(k));
 const caveCap=()=>S.wine.cave;const caveUsed=()=>S.wine.lots.reduce((a,l)=>a+(['tirage','riddle'].includes(l.stage)?Math.ceil(l.L/.75):0),0);
 const pressCap=()=>WEQ.press.lv[S.wine.eq.press].cap;const bottCap=()=>WEQ.bottling.lv[S.wine.eq.bottling].cap;
 /* ---------- starting a wine: buying grapes and filling tanks ---------- */
-function lotPlan(c,L){const srcs=c.blend.map(b=>srcFor(b));const kgL=kgPerL(c);let cost=0;const need=[];const tot=c.blend.reduce((a,b)=>a+b.pct,0)||1;const why=[];
+function lotPlan(c,L){const srcs=c.blend.map(b=>srcFor(b,S.month,c.harvest));const kgL=kgPerL(c);let cost=0;const need=[];const tot=c.blend.reduce((a,b)=>a+b.pct,0)||1;const why=[];
  c.blend.forEach((b,i)=>{const kg=Math.ceil(L*kgL*b.pct/tot);const s=srcs[i];if(s==='estate'){const have=S.wine.stock[b.v]||0;need.push({v:b.v,src:s,kg,have});if(have<kg)why.push(`Only ${fmtN(have)} kg of estate ${VAR[b.v].n} in the press house`)}
-  else{const R=REG[s];if(!R.vars.includes(b.v))why.push(`${R.n} doesn't grow ${VAR[b.v].n}`);if(!harvestOpen(s,S.month))why.push(`${R.n} harvests in ${MONTHS[(nextHarvest(s)-1)%12]}`);const pr=VAR[b.v].kg*R.pm*(1.4-vintQ(s,yearOf(S.month))*.4)*({ice:3,noble:2.5,late:1.2,early:.95}[c.harvest]||1);cost+=kg*pr;need.push({v:b.v,src:s,kg,pr})}});
+  else{const R=REG[s];if(!R.vars.includes(b.v))why.push(`${R.n} doesn't grow ${VAR[b.v].n}`);if(!harvestOpen(s,S.month,c.harvest)&&!c._chill)why.push(`${R.n} picks ${HARVEST[c.harvest].n.toLowerCase()} grapes in ${MONTHS[(nextHarvest(s,c.harvest)-1)%12]}`);const pr=(c._chill?1.1:1)*VAR[b.v].kg*R.pm*(1.4-vintQ(s,yearOf(S.month))*.4)*({ice:3,noble:2.5,late:1.2,early:.95}[c.harvest]||1);cost+=(c._paid?0:kg*pr);need.push({v:b.v,src:s,kg,pr})}});
  if(c.harvest==='ice'&&!srcs.every(s=>s!=='estate'&&REG[s].ice)&&!S.wine.eq.cold)why.push('Ice wine needs grapes from a frozen region (Mosel, Niagara, Štajerska) or a cold room to freeze them');
  if(c.harvest==='noble'&&!srcs.every(s=>s!=='estate'&&REG[s].noble))why.push('Noble rot only comes with autumn mists: Sauternes, Tokaj, Loire, Mosel, Alsace, Štajerska');
  if(c.vessel==='newoak')cost+=L*4;if(c.yeast==='aromatic')cost+=L*.3;if(c.style==='sparkling'&&['trad','transfer'].includes(c.sp.method))cost+=Math.ceil(L/.75)*1.1;cost+=L*.6;

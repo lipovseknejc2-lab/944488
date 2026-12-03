@@ -1,9 +1,9 @@
 {
   "id": "./desktop.html",
-  "name": "Saltglass for desktop",
+  "name": "Saltglass",
   "short_name": "Saltglass",
   "description": "Run a luxury spirits and wine house on a tropical island, on a big screen. Grow grapes, blend cuvées, design bottles and gift boxes, win medals. Works offline.",
-  "start_url": "./desktop.html",
+  "start_url": "./saltglass.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0b1716",
