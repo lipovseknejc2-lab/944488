@@ -2,6 +2,7 @@
 
 Found a fashion house. A game for phones that works fully offline.
 Open it once on GitHub Pages, add it to the home screen, and it saves an offline copy of itself.
+On a computer, open `desktop.html`: the same game and save, laid out for a big screen (built from `src/selvedge-desktop/`).
 
 ## What's in it
 - **Design everything:** 70 kinds of pieces: clothing, shoes, eyewear, jewellery, leather goods, caps, socks and underwear. Shape, fabric, lining, seams, colour, prints, techniques, embellishments, reshaping sliders, and jewels & gold on anything.

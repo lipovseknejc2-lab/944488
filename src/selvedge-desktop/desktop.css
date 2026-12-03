@@ -1,0 +1,150 @@
+/* ============ Selvedge for desktop ============
+   The same house, the same game, the same save. Laid out for a big screen:
+   the dock becomes a side rail, sections sit side by side, the studio puts the stage
+   beside its tools, and sheets slide in from the right like a lookbook drawer. */
+:root{--rail:248px;--maxw:1320px;--padx:clamp(28px,3.6vw,60px)}
+html,body{-webkit-user-select:none;user-select:none}
+body{display:block;overflow:hidden}
+#app{max-width:none;width:100vw;height:100vh;background:radial-gradient(90% 70% at 62% -18%,#30281f 0%,#14110e 46%,#0b0a09 100%)}
+#app::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(60% 50% at 100% 100%,rgba(201,163,95,.06),transparent 70%)}
+/* scrollbars: thin thread lines */
+*{scrollbar-width:thin;scrollbar-color:rgba(239,230,214,.18) transparent}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(239,230,214,.14);border-radius:10px;border:3px solid transparent;background-clip:padding-box}::-webkit-scrollbar-thumb:hover{background-color:rgba(239,230,214,.28)}::-webkit-scrollbar-track{background:transparent}
+.view{scrollbar-width:thin}.view::-webkit-scrollbar{display:block}
+
+/* ---- the side rail (the phone's dock) ---- */
+#dock{left:0;top:0;bottom:0;right:auto;width:var(--rail);height:auto;border-radius:0;flex-direction:column;justify-content:flex-start;gap:4px;padding:0 16px 18px;
+ background:linear-gradient(180deg,rgba(24,21,18,.92),rgba(14,12,11,.92));border:0;border-right:1px solid var(--line);box-shadow:none;backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2)}
+#dock>button{flex:none;height:48px;flex-direction:row;justify-content:flex-start;gap:15px;padding:0 16px;border-radius:14px;font-size:10.5px;letter-spacing:.24em;color:#8f887e;transition:color .25s,background .25s}
+#dock>button svg{width:20px;height:20px;flex:none}
+#dock>button:hover{color:var(--ink2);background:rgba(255,255,255,.035)}
+#dock>button.on{color:#f6f2ea;background:linear-gradient(90deg,rgba(201,163,95,.14),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(201,163,95,.22)}
+#dock>button.on::after{bottom:auto;top:50%;left:-16px;width:3px;height:22px;border-radius:0 3px 3px 0;transform:translateY(-50%)}
+#dock>button .dot{top:50%;right:16px;transform:translateY(-50%)}
+#dock>button kbd{margin-left:auto;font-family:var(--f-m);font-size:9.5px;letter-spacing:0;color:var(--mute2);border:1px solid var(--line);border-radius:6px;padding:2px 6px;opacity:0;transition:opacity .2s}
+#dock>button:hover kbd{opacity:1}
+#dbrand{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:26px 12px 22px;margin:0 -16px 12px;padding-left:28px;border-bottom:1px solid var(--line);cursor:pointer;text-align:left}
+#dbrand .m{width:54px;height:54px;border-radius:12px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+#dbrand .m svg{width:100%;height:100%}
+#dbrand b{font-family:var(--f-d);font-style:italic;font-weight:400;font-size:26px;line-height:1;letter-spacing:-.01em;color:var(--ink);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dbrand span{font-family:var(--f-m);font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
+#dfoot{margin-top:auto;padding:16px 12px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+#dfoot .kick{font-size:9px}
+#dfoot .keys{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:11.5px;color:var(--mute);align-items:center}
+#dfoot kbd{font-family:var(--f-m);font-size:10px;color:var(--ink2);border:1px solid var(--line2);border-radius:6px;padding:2px 6px;text-align:center;min-width:26px}
+#dfoot a{font-family:var(--f-m);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);text-decoration:none}#dfoot a:hover{color:var(--gold)}
+
+/* ---- the top bar ---- */
+#top{left:var(--rail);padding:18px var(--padx) 14px;gap:9px;background:linear-gradient(rgba(14,12,11,.96) 50%,rgba(14,12,11,0))}
+#top .mark{display:none}
+#top .pill{height:36px;padding:0 15px;font-size:12.5px;gap:7px}
+#top .pill#pMonth{font-family:var(--f-d);font-style:italic;font-size:17px;letter-spacing:0;border-color:rgba(201,163,95,.35)}
+#snd{width:36px;height:36px}
+#next{height:42px;padding:0 20px;font-size:11.5px;letter-spacing:.16em;gap:9px}
+#next:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 4px rgba(246,240,228,.08)}
+#next kbd{font-family:var(--f-m);font-size:9.5px;letter-spacing:0;opacity:.55;border:1px solid rgba(20,17,14,.25);border-radius:5px;padding:1px 5px;margin-left:2px}
+#toasts{left:var(--rail);top:78px}
+
+/* ---- pages ---- */
+#views{left:var(--rail)}
+.view{padding:96px var(--padx) 70px}
+.view>.stag,.view>div:first-child{max-width:var(--maxw);margin-left:auto;margin-right:auto}
+.h1{font-size:clamp(56px,5.4vw,84px)}
+.h2{font-size:32px}
+.kick{font-size:10.5px}
+.num{font-size:34px}
+.serif{font-size:21px}
+body{font-size:15.5px}
+.tabs{margin:0 0 26px;padding:0;gap:6px;flex-wrap:wrap;overflow:visible}
+.tabs button{height:38px;padding:0 18px;font-size:13.5px;transition:color .2s,background .2s,border-color .2s}
+.tabs button:hover{color:var(--ink2);background:rgba(255,255,255,.03)}
+.sec{margin:34px 0 14px}
+/* columns: lists, tiles and pairs open up across the width */
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+.grid2{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.grid3{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.grid4{gap:10px}
+.hscroll{flex-wrap:wrap;overflow:visible;margin:0;padding:2px 0 8px;scroll-snap-type:none}
+.pats{flex-wrap:wrap;overflow:visible}
+.card{padding:20px 22px}
+.card+.card{margin-top:14px}
+.empty{padding:34px 24px}
+/* sections side by side: the desktop script groups each heading with what follows it */
+.dcols{columns:2 480px;column-gap:28px;margin-top:4px}
+.dcols>.dblk{break-inside:avoid;-webkit-column-break-inside:avoid;padding-bottom:8px;display:block}
+.dcols>.dblk>.sec:first-child{margin-top:18px}
+.dlead{margin-bottom:10px}
+@media (min-width:1700px){.dcols.d3{columns:3 400px}}
+/* pointer life: everything you can press answers the mouse */
+button:not(:disabled){cursor:pointer}
+.item,.tile,.opt,.matl button{transition:border-color .2s,background .2s,transform .25s var(--ease),box-shadow .25s}
+.item:hover,.opt:hover,.matl button:hover{border-color:var(--line2);background:rgba(255,255,255,.045)}
+.tile:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.chip:hover:not(.on){background:rgba(255,255,255,.07)}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost:hover{background:rgba(255,255,255,.05)}
+.swatches button{width:34px;height:34px;transition:transform .2s var(--ease)}.swatches button:hover{transform:scale(1.12)}
+.pats button{width:60px}.pats button svg{width:54px;height:54px}
+.thumb{width:64px;height:64px}
+input,textarea{-webkit-user-select:text;user-select:text}
+.field{font-size:15px}
+
+/* ---- sheets become a drawer on the right ---- */
+#scrim{z-index:40}
+#sheet{left:auto;right:0;top:0;bottom:0;width:min(600px,46vw);max-height:none;border-radius:28px 0 0 28px;border-top:0;border-left:1px solid var(--line2);transform:translateX(104%);box-shadow:-30px 0 80px rgba(0,0,0,.5)}
+#sheet.on{transform:none}
+#sheet .grab{display:none}
+#sheet .hd{padding:26px 28px 6px}
+#sheet .bd{padding:10px 28px 40px;flex:1}
+#sheet .grid3{grid-template-columns:repeat(3,1fr)}
+#modal>div{max-width:480px;padding:28px}
+
+/* ---- the studio: stage on the left, tools on the right ---- */
+.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,34vw);grid-template-rows:auto minmax(0,1fr);background:radial-gradient(70% 80% at 36% 40%,#30281f,#0e0c0b 72%)}
+.studio .shd{grid-column:1/-1;padding:20px var(--padx) 12px;gap:12px;border-bottom:1px solid var(--line)}
+.studio .shd .x{width:42px;height:42px}
+.studio .shd #stname{font-size:30px!important}
+.studio .stage{grid-column:1;grid-row:2;padding:30px 40px}
+.studio .stage .meter{left:28px;top:22px;transform:scale(1.15);transform-origin:left top}
+.studio .stage .flip{right:28px;bottom:24px}
+.studio .tools{grid-column:2;grid-row:2;height:auto;border-top:0;border-left:1px solid var(--line);padding:18px 26px 40px;background:rgba(14,12,11,.72)}
+.studio .modes{flex-wrap:wrap;overflow:visible;border-radius:18px;padding:5px}
+.studio .modes button{height:34px;font-size:13px}
+.studio .modes button:hover:not(.on){color:var(--ink2)}
+#lsstage>div:first-child{max-width:340px!important}
+
+/* ---- the creator: a centred atelier desk ---- */
+#creator .bd{padding:64px max(var(--padx),calc(50vw - 430px)) 30px}
+#creator .ft{padding:16px max(var(--padx),calc(50vw - 430px)) 22px}
+#creator .h1{font-size:72px}
+
+/* ---- magazines: cover beside the story ---- */
+.mag .pg{display:grid;grid-template-columns:minmax(0,480px) minmax(0,600px);justify-content:center;align-content:start;column-gap:48px;padding:90px var(--padx) 60px}
+.mag .pg>*{grid-column:2}
+.mag .pg>.cover{grid-column:1;grid-row:1/span 30;max-width:480px;position:sticky;top:0;margin:0}
+.mag .art{max-width:none;margin:0 0 16px}
+.runway .ttl{top:40px}.runway .cap{bottom:34px;font-size:12px}
+.phone{width:300px;height:580px}
+
+/* ---- boot ---- */
+#boot svg{width:140px;height:140px}#boot .w{font-size:58px}
+
+/* smaller laptops */
+@media (max-width:1180px){:root{--rail:212px}.dcols{columns:1}#dbrand b{font-size:22px}}
+@media (max-width:900px){:root{--rail:76px}#dock>button{justify-content:center;padding:0;font-size:0;letter-spacing:0}#dock>button kbd{display:none}#dbrand{padding-left:12px;align-items:center}#dbrand b,#dbrand span,#dfoot{display:none}#dbrand .m{width:44px;height:44px}.studio{grid-template-columns:minmax(0,1fr) 380px}}
+/* rows of cards stand in line */
+.grid2>.card+.card,.grid3>.card+.card,.grid4>.card+.card,.dcards>.card+.card{margin-top:0}
+.dcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px;align-items:start;margin-bottom:14px}
+.dcards.n4{grid-template-columns:repeat(auto-fit,minmax(440px,1fr))}
+.view .card>svg{max-height:520px;margin-left:auto;margin-right:auto}
+/* creator: the logo stays in view on the left while you choose on the right */
+#creator .bd{max-width:none}
+#creator .bd:has(>.card){display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:44px;align-content:start}
+#creator .bd:has(>.card)>*{grid-column:2}
+#creator .bd:has(>.card)>.card{grid-column:1;grid-row:1/span 30;position:sticky;top:0;align-self:start;margin:0}
+#creator .grid4{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
+#creator .col{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+#creator .bd>div:first-child:not(.kick):not(.card){max-width:120px}
+/* product and piece tiles keep a steady size, however few there are */
+.grid2:has(>.tile),.grid3:has(>.tile),.grid2:has(>button.tile),.grid3:has(>button.tile){grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+#sheet .grid3:has(>.tile){grid-template-columns:repeat(3,1fr)}

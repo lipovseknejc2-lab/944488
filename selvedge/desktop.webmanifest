@@ -1,0 +1,17 @@
+{
+  "id": "./desktop.html",
+  "name": "Selvedge · Desktop",
+  "short_name": "Selvedge",
+  "description": "Found a fashion house on a big screen: design clothes, shoes, eyewear, jewellery and bags, build your brand, walk runways around the world. Works offline.",
+  "start_url": "./desktop.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e0c0b",
+  "theme_color": "#0e0c0b",
+  "categories": ["games", "simulation"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
