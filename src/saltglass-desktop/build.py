@@ -15,7 +15,7 @@ here = pathlib.Path(__file__).parent
 root = here.parent.parent
 src = (root / 'saltglass' / 'index.html').read_text(encoding='utf-8')
 css = (here / 'desk.css').read_text(encoding='utf-8')
-js = '\n'.join((here / f).read_text(encoding='utf-8') for f in ['design.js', 'wine.js', 'world.js', 'desk.js'])
+js = '\n'.join((here / f).read_text(encoding='utf-8') for f in ['design.js', 'wine.js', 'world.js', 'deep.js', 'desk.js'])
 
 def once(s, a, b):
     assert s.count(a) >= 1, a[:70]
