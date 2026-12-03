@@ -5,7 +5,7 @@ feature of the phone game and adds a full winery, a deeper design studio, gift b
 press, a deeper bar and an archive.
 
 `python3 src/saltglass-desktop/build.py` reads the phone game, adds `desk.css` after its styles and
-`design.js`, `wine.js`, `world.js`, `deep.js`, `vintners.js`, `harvest.js` and `desk.js` after its code (same script, shared scope), and writes
+`design.js`, `wine.js`, `world.js`, `deep.js`, `vintners.js`, `harvest.js`, `marks.js` and `desk.js` after its code (same script, shared scope), and writes
 `saltglass/saltglass.html` (the game takes the app's name; `desktop.html` is a tiny page that forwards to it,
 and the offline worker serves the game for both addresses). The phone game itself is never changed. Names added here must not clash with
 the game's globals (`BR` exists, so the wine code uses `BRX`).
@@ -49,6 +49,11 @@ migrations, so old saves keep working.
   opens and the cuvée blends itself when the last part is in. Plans that follow the harvest queue a full
   harvest each year. Ageing earns points at the peak (`J.ageB`, `J.pot`); bottles can be held back to
   age (`P.hold`); the studio lists what each change would do (`suggestHTML`).
+- `marks.js`: menus keep their place (wrappers on `render` for the same page, `refresh`, `openSheet` for the
+  same sheet, the creator and the studios). 22 more kinds of mark (`markKind`, `MARK_KINDS`) with 20 new
+  shapes; per element: bold, mirror (`fl`), effects (`fx`: shadow, glow, pressed), an edge (`sw`, `sc`,
+  drawn as a dilated copy behind), alignment to the canvas, keyboard nudging, Delete, Ctrl/Cmd + D and Z;
+  whole-design recolouring; and the mark previewed where it lives (cork, label, website, glass, tiny, wax).
 - `desk.js`/`desk.css`: side rail, columns, wide studio, sheets from the right, keyboard (1 to 7, arrows,
   N, Esc, Ctrl or Cmd + S).
 

@@ -334,3 +334,15 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .phold .row{align-items:center}
 .sgcard{margin-top:14px}.sgrow{display:grid;grid-template-columns:1fr auto 44px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13px}.sgt{display:flex;gap:5px;align-items:center}.sgt .aro{font-size:11px!important}.sgt em{font-size:10.5px;color:var(--mute)}
 .sgrow b{font-family:'DM Mono';text-align:right}.sgrow b.up{color:#93bfae}.sgrow b.down{color:#ff6b5e}
+/* ---------- marks ---------- */
+.mkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-bottom:12px}
+.mkk{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;border-radius:14px;border:1px solid var(--line2);background:none;color:inherit;font:inherit;cursor:pointer;transition:border-color .2s,transform .2s var(--ease)}.mkk:hover{border-color:var(--brass);transform:translateY(-2px)}
+.mkk svg{width:100%;height:auto;border-radius:10px;display:block}.mkk span{font-size:10.5px;color:var(--mute);text-align:center;line-height:1.2}
+.edadv{margin:4px 0 12px}
+.mkuse{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mku{display:flex;flex-direction:column;gap:5px;align-items:center}.mku span{font-size:10.5px;color:var(--mute)}
+.mkuv{width:100%;aspect-ratio:1.2;border-radius:12px;display:grid;place-items:center;overflow:hidden;position:relative}
+.mkcork>svg{width:66px;height:66px;border-radius:50%;box-shadow:0 0 0 5px #c9a35f55,0 4px 12px rgba(0,0,0,.5)}
+.mklab>svg{width:62px;height:62px}.mkemb>svg{width:70px;height:70px;opacity:.55;filter:drop-shadow(0 1px 0 rgba(255,255,255,.35)) drop-shadow(0 -1px 0 rgba(0,0,0,.4))}
+.mkweb{position:absolute;inset:0;display:flex;align-items:flex-start;gap:6px;padding:8px}.mkweb>div svg{width:30px;height:30px;border-radius:6px}.mkweb i{height:5px;width:18px;margin-top:13px;border-radius:3px;background:rgba(255,255,255,.3)}
+.mktiny>svg{width:18px;height:18px;border-radius:4px}
+.mkwax>svg{width:64px;height:64px;border-radius:50%;filter:drop-shadow(0 1px 0 rgba(255,255,255,.25))}.mkwax{display:grid;place-items:center;width:78px;height:78px;border-radius:46% 54% 50% 50%;background:radial-gradient(circle at 35% 30%,#a83242,#5a1620 70%)}
