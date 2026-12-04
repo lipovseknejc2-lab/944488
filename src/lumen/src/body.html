@@ -1,0 +1,143 @@
+<body>
+<div class="stage">
+  <aside class="panel" id="workbench" aria-label="Workbench: testing controls">
+    <h1>Workbench <span style="font-size:14px;color:var(--ink3);font-weight:600">Lumen v0.8</span></h1>
+    <p>Testing controls for the phone on the right. Use the mouse like a finger. On an iPhone this same file opens full-screen with real safe areas, and the Workbench is hidden.</p>
+    <div class="lbl">Device</div>
+    <div class="seg wbdev" id="devSeg"></div>
+    <div class="lbl">Appearance</div>
+    <div class="seg seg3" id="appSeg"><button data-a="light">Light</button><button data-a="dark">Dark</button><button data-a="calm">Calm motion</button></div>
+    <div class="lbl">Time</div>
+    <div class="wbtime" id="wbDate"></div>
+    <div class="prow"><button id="skipDay">Skip a day →</button><button id="todayBtn">Back to today</button></div>
+    <div class="lbl">Daily learning budget</div>
+    <div class="wbtime" id="wbBudget"></div>
+    <div class="prow"><button id="fillBudget">Fill today’s budget</button><button id="clearBudget">Reset today</button></div>
+    <div class="lbl">Streak flame</div>
+    <div class="prow"><button data-sk="0">0</button><button data-sk="49">49</button><button data-sk="50">50</button><button data-sk="365">365</button><button data-sk="4000">4000</button></div>
+    <div class="lbl">Testing</div>
+    <div class="prow"><button id="demoBtn">Load demo progress</button><button id="resetBtn">Reset everything</button></div>
+    <div class="lbl">What’s new in v0.8</div>
+    <ul class="specs">
+      <li>Every fact has its own memory (FSRS): stability, difficulty and the chance you recall it now. Fading facts come back first</li>
+      <li>How sure you were sets the memory grade (guess = Hard, certain = Easy)</li>
+      <li>Topic cards show strong / holding / fading facts; the home card shows what is fading today and tomorrow</li>
+      <li>Streak shields: 7 days in a row earns one (up to 2); a missed day uses it</li>
+      <li>Faster question picking; the planner is now a clean pipeline; engine map in the code</li>
+    </ul>
+    <div class="lbl">v0.7</div>
+    <ul class="specs">
+      <li>Typing engine: “Did you mean…?” after each finished word. It catches slips, swapped letters and sound-alike spellings with the same rhythm (“pizza so” → Picasso), and small spelling slips still count as right</li>
+      <li>“Here is the answer, find the question” rebuilt: big answer card, type the question in your own words, key-idea dots, “Choose instead”, instant verdict with your key ideas marked</li>
+      <li>Fixed mismatched feedback (“Which country…?” now answers Australia, not Great Barrier Reef)</li>
+      <li>Quick read after each answer; theme flows: new topics open in depth and leave threads for later sessions</li>
+      <li>Streak flame: hotter colour every 50 days, laps with halo rings past 400 days</li>
+      <li>Tree: round leaves only, slower to grow, slower to fall, and it fades if you stay away</li>
+      <li>Tree tab: topic dots sit on the tree, each subject on its own branch; small trees zoom in; the sapling starts with three round leaves</li>
+      <li>Compass: cleaner dial: no tick marks, grid or trail lines; a breathing blue “lake”, and session dots that grow the further a session pulled</li>
+    </ul>
+    <div class="lbl">v0.6</div>
+    <ul class="specs">
+      <li>9 new topics, from general knowledge to hardest: natural wonders, New 7 Wonders, ancient Egypt, classical music, famous paintings, computing, the Middle Ages, world novels, the people behind the equations</li>
+      <li>Every fact has its own picture: 40 new hand-drawn scenes, and the engine composes one for any fact without a scene</li>
+      <li>Pictures fill their frame with rounded corners; geometry is drawn exact, with only a light ink texture</li>
+      <li>Speaker buttons on 90 hard-to-say names, with respelling, IPA, notes and native voices</li>
+      <li>Daily learning budget: about 20 new facts a day, then short, harder consolidation rounds, and a learning-day counter</li>
+      <li>Tree redrawn in a cleaner ink-and-wash style; more compass detail</li>
+    </ul>
+  </aside>
+
+  <div class="device-wrap" id="wrap">
+    <div class="device" id="device">
+      <div class="screen" id="screen">
+        <div class="island"></div>
+        <div class="sbar"><span id="clock">9:41</span>
+          <span class="icons">
+            <svg width="18" height="12" viewBox="0 0 18 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></g></svg>
+            <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.5 6.9a6.4 6.4 0 0 1 9 0l-1.4 1.4a4.4 4.4 0 0 0-6.2 0zM1.3 4.7a9.5 9.5 0 0 1 13.4 0l-1.4 1.4a7.5 7.5 0 0 0-10.6 0z" fill="currentColor"/></svg>
+            <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4a2 2 0 0 0 0-4z" fill="currentColor" opacity=".4"/></svg>
+          </span>
+        </div>
+
+        <section class="view active" id="v-home" aria-label="Today">
+          <div class="navbar">Today</div>
+          <div class="scroll">
+            <div class="sub" id="greet" style="margin:6px 0 0;font-weight:600">Good day</div>
+            <div class="ltitle">Today</div>
+            <div class="pills" style="margin:12px 0 16px">
+              <button class="pill spill" id="streakPill" aria-label="Streak"><span id="hFlame" class="hflame"></span><span id="hStreak">0</span>&nbsp;<span id="hStreakL">day streak</span></button>
+              <span class="pill"><svg viewBox="0 0 24 24" fill="var(--good)"><path d="M5 19C5 10 11 5 20 4c-1 9-6 15-15 15z"/></svg><span id="hLeaves">0</span>&nbsp;leaves</span>
+            </div>
+            <div id="checkin"></div>
+            <div class="hero" id="hero"></div>
+            <div id="dayCard"></div>
+            <div class="sect">Your tree</div>
+            <button class="minirow" id="miniTree" style="width:100%"></button>
+            <div class="sect">Why it works</div>
+            <div class="list">
+              <button class="row" data-go="method"><span class="ri" style="background:var(--accent-soft);color:var(--accent)">1</span><span class="rt"><b>Recall beats rereading</b><span>Pulling an answer from memory makes it stick.</span></span><span class="chev">›</span></button>
+              <button class="row" data-go="method"><span class="ri" style="background:var(--amber-soft);color:var(--amber)">2</span><span class="rt"><b>Hard, but not too hard</b><span>Sessions aim for about 85% right, the sweet spot for learning.</span></span><span class="chev">›</span></button>
+              <button class="row" data-go="method"><span class="ri" style="background:var(--good-soft);color:var(--good)">3</span><span class="rt"><b>Come back at the right time</b><span>Themes return just as you start to forget them.</span></span><span class="chev">›</span></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="v-tree" aria-label="Knowledge tree">
+          <div class="navbar">Knowledge Tree</div>
+          <div class="scroll">
+            <div class="ltitle" style="margin-top:34px">Knowledge Tree</div>
+            <p class="sub">It grows when you learn, not when you rank.</p>
+            <div id="treeBody" style="margin-top:14px"></div>
+          </div>
+        </section>
+
+        <section class="view" id="v-compass" aria-label="Knowledge compass">
+          <div class="navbar">Compass</div>
+          <div class="scroll">
+            <div class="ltitle" style="margin-top:34px">Compass</div>
+            <p class="sub">How you learn, and how Lumen adapts to you.</p>
+            <div id="compBody" style="margin-top:14px"></div>
+          </div>
+        </section>
+
+        <section class="view" id="v-method" aria-label="Method">
+          <div class="navbar">Method</div>
+          <div class="scroll">
+            <div class="ltitle" style="margin-top:34px">Method</div>
+            <p class="sub">How Lumen teaches, and the research behind it.</p>
+            <div id="methodBody"></div>
+          </div>
+        </section>
+
+        <nav class="tabbar" id="tabbar">
+          <button class="tab on" data-tab="home" aria-label="Today"><svg viewBox="0 0 24 24"><path d="M4 11 12 4.5 20 11v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Today</button>
+          <button class="tab" data-tab="tree" aria-label="Tree"><svg viewBox="0 0 24 24"><path d="M12 21v-7M12 14l-3.5-3M12 16l3.5-3.5"/><path d="M12 3a5 5 0 0 0-4.8 6.3A4 4 0 0 0 8 17h8a4 4 0 0 0 .8-7.7A5 5 0 0 0 12 3z"/></svg>Tree</button>
+          <button class="tab" data-tab="compass" aria-label="Compass"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13.4 13.4 8.5 15.5l2.1-4.9z"/></svg>Compass</button>
+          <button class="tab" data-tab="method" aria-label="Method"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Method</button>
+        </nav>
+
+        <section class="quiz" id="quiz" aria-label="Quiz">
+          <div class="qtop">
+            <button class="iconbtn" id="closeQ" aria-label="Close quiz"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+            <div class="pbar"><i id="pfill"></i></div>
+            <div class="qcount" id="qcount">1/10</div>
+          </div>
+          <div class="qscroll" id="qscroll"></div>
+          <div class="qaction" id="qaction"></div>
+          <div class="sheet" id="sheet" role="dialog" aria-live="polite"><button class="grab" id="grab" aria-label="Collapse or expand explanation"><i></i><span id="grabT">Hide explanation</span></button><div class="sh-mini" id="shMini"></div><div class="sbody" id="sbody" style="max-height:400px"></div><button class="btn" id="contBtn">Continue</button></div>
+        </section>
+
+        <div class="grow" id="grow"><div class="gcard" id="gcard"></div></div>
+        <div class="onb" id="onb"><div class="onbtop"><button class="backbtn" id="onbBack"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Back</button><div class="dots" id="onbDots"></div><button class="linkbtn" id="onbSkip">Skip</button></div><div class="onbscroll" id="onbScroll"></div><div class="onbbar"><button class="btn" id="onbNext">Continue</button></div></div>
+
+        <div class="dlg-scrim" id="dlg"><div class="dlg" role="alertdialog">
+          <h3>Leave this session?</h3><p>Answers from this session won’t be saved.</p>
+          <button class="btn" id="dlgStay">Keep going</button><button class="btn danger" id="dlgLeave">Leave</button>
+        </div></div>
+        <div class="dlg-scrim" id="tdlg"><div class="dlg" role="dialog" id="tdlgBody"></div></div>
+        <div class="toast" id="toast"></div>
+        <div class="homebar"></div>
+      </div>
+    </div>
+  </div>
+</div>

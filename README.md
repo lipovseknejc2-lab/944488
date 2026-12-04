@@ -13,6 +13,7 @@ Ocene, testi, gradiva in matura na enem mestu, v temnem slogu Parlourja. Deluje 
 
 ## Other apps on this site
 
+- **Lumen** (learning: adaptive daily sessions, a knowledge tree, the compass): https://lipovseknejc2-lab.github.io/944488/lumen/
 - **Tamis** (cooking: step by step recipes, ferment and sourdough trackers, techniques, a kitchen table): https://lipovseknejc2-lab.github.io/944488/tamis/
 - **Atelier** (work together: notes, projects, groups, chat, focus): https://lipovseknejc2-lab.github.io/944488/atelier/
 - **SkyHub Tycoon** (airport game): https://lipovseknejc2-lab.github.io/944488/skyhub/
