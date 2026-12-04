@@ -114,7 +114,7 @@ function magHead(M,it){const r=srng(hashS(M.id+it.name+S.month));const pk=a=>a[M
   if(wineFocus(M.focus)){const pool=RW.filter(w=>focusFit(M.focus,w)&&w.pts>=NEED[T]-(T===1?8:2)&&w.pts<=(T<=2?95:100));const r=srng(hashS(M.id)+S.month);const n=T>=4?3:4;const pickd=[];
    for(let k=0;k<pool.length&&pickd.length<n;k++){const w=pool[k];if(r()<(T>=4?.55:.3)+(k<3?.2:0))pickd.push(w)}
    pickd.forEach(w=>items.push({src:'rival',id:w.id,name:w.name,house:w.house,sc:w.pts,reg:w.reg,grape:VAR[w.c.blend[0].v].n}))}
-  {const W0=S.woty&&S.woty[yearOf(S.month)-1];if(W0&&((S.month-1)%12)<=3&&wineFocus(M.focus)&&T>=2&&!Pr.issues.some(i=>i.mag===M.id&&(i.items||[]).some(t=>t.woty&&t.id===W0.id))){if(!items.some(i=>i.id===W0.id))items.push(Object.assign({woty:1},W0,{sc:100}))}}
+  {const W0=S.woty&&S.woty[yearOf(S.month)-1];if(W0&&((S.month-1)%12)<=4&&(W0.src==='you'||wineFocus(M.focus))&&!Pr.issues.some(i=>i.mag===M.id&&(i.items||[]).some(t=>t.woty&&t.id===W0.id))){if(!items.some(i=>i.id===W0.id))items.push(Object.assign({woty:1},W0,{sc:100}))}}
   items.sort((a,b)=>(b.woty?1:0)-(a.woty?1:0)||b.sc-a.sc);items.forEach((it,i)=>{it.k=i===0&&(it.sc>=NEED[T]+3||it.woty)?'cover':i<=2?'feature':'review';it.head=magHead(M,it)});
   const men=items.filter(i=>i.src==='you').map(i=>({k:i.k==='review'?'mention':i.k,id:i.id,name:i.name}));const iss={mag:M.id,no,m:S.month,head:items[0]?items[0].head:pick(MAGHEAD[M.focus]||MAGHEAD.wine),items,men,rival:(items.find(i=>i.src==='rival')||{}).house||vHouses()[0].name};
   Pr.issues.push(iss);if(Pr.issues.length>160)Pr.issues.shift();
@@ -122,7 +122,7 @@ function magHead(M,it){const r=srng(hashS(M.id+it.name+S.month));const pk=a=>a[M
    const P=S.products.find(x=>x.id===it.id);if(P){P.buzz=Math.min(2.6,Math.max(P.buzz||0,.05*m));(P.press=P.press||[]).push({mag:M.id,no,k:it.k,m:S.month})}
    Pr.book.push({mag:M.id,m:S.month,k:it.k==='review'?'mention':it.k,name:it.name,head:it.head});L.lines.push(it.k==='cover'?`${it.name} is on the cover of ${M.n}. ${T>=4?'Orders are pouring in.':''}`:it.k==='feature'?`${M.n} ran a feature on ${it.name}.`:`${M.n} reviewed ${it.name}: ${it.sc} points.`);if(it.k==='cover')chron(`Cover of ${M.n}: ${it.name}`,'pcover'+M.id)}}
  Pr.stand=+(Pr.stand*.985).toFixed(2);if(Pr.book.length>300)Pr.book.splice(0,Pr.book.length-300)}}
-{const _su=segUtil;segUtil=function(P,seg){let u=_su(P,seg);if(P.buzz)u*=1+P.buzz*(seg==='bargain'?.3:1);if(P.woty)u*=seg==='bargain'?1.1:1.75;if(P.trophies&&P.trophies.length)u*=1+Math.min(3,P.trophies.length)*.14;return u}}
+{const _su=segUtil;segUtil=function(P,seg){let u=_su(P,seg);if(P.buzz)u*=1+P.buzz*(seg==='bargain'?.3:1);if(P.woty)u*=seg==='bargain'?1.2:2.2;if(P.trophies&&P.trophies.length)u*=1+Math.min(3,P.trophies.length)*.14;return u}}
 {const _rp=refPrice;refPrice=function(P){let r=_rp(P);if(P.woty)r*=1.6;if(P.trophies&&P.trophies.length)r*=1+Math.min(3,P.trophies.length)*.08;return Math.round(r)}}
 {const _nm=nextMonth;nextMonth=function(){const L=_nm();try{for(const P of S.products)if(P.buzz){P.buzz=+(P.buzz*.86).toFixed(3);if(P.buzz<.03)delete P.buzz}}catch(e){}return L}}
 
@@ -139,7 +139,7 @@ awardsYear=function(L,y){S.badges=S.badges||[];S.awardsY=S.awardsY||{};S.trophie
  const best=(pool,s)=>pool.map(x=>[x,s(x)]).sort((a,b)=>b[1]-a[1])[0];
  /* Wine of the Year: every wine in the world */
  {const rb=best(RW,w=>w.pts+noise());const yb=best(mw,P=>P.pts+(P.wine.coh-60)/30+noise());const win=yb&&(!rb||yb[1]>rb[1]+.4);
-  if(win){const P=yb[0];P.woty=y;S.woty[y]={src:'you',id:P.id,name:P.name,house:S.house,reg:P.wine.regs&&P.wine.regs[0]};giveBadge('woty',y,P,L);S.trophies.push({k:'woty',y,pid:P.id,name:P.name});(P.trophies=P.trophies||[]).push('woty');S.prestige+=600;S.followers+=40000;addHeat(60);P.buzz=2.4;L.lines.push(`${P.name} is the Wine of the Year, Year ${y}. Nothing will be the same.`);chron(`WINE OF THE YEAR, Year ${y}: ${P.name}`,'woty'+y);S.wotyPending=y}
+  if(win){const P=yb[0];P.woty=y;S.woty[y]={src:'you',id:P.id,name:P.name,house:S.house,reg:P.wine.regs&&P.wine.regs[0]};giveBadge('woty',y,P,L);S.prestige+=600;S.followers+=40000;addHeat(60);P.buzz=2.6;L.lines.push(`${P.name} is the Wine of the Year, Year ${y}. Nothing will be the same.`);chron(`WINE OF THE YEAR, Year ${y}: ${P.name}`,'woty'+y);S.wotyPending=y}
   else if(rb){const w=rb[0];S.woty[y]={src:'rival',id:w.id,name:w.full,house:w.house,reg:w.reg,pts:w.pts};L.lines.push(`Wine of the Year, Year ${y}: ${w.full} (${w.pts} points).${yb?` Your best, ${yb[0].name}, scored ${yb[0].pts}.`:''}`)}
   res.push({k:'woty',win:win?1:0,who:win?yb[0].name:rb?rb[0].full:'—',sc:yb?Math.round(yb[1]):null,thr:rb?Math.round(rb[1]):null})}
  /* categories */

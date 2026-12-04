@@ -114,6 +114,8 @@ function deepen(p,c,srcs,A){A=A||0;const aw=Math.max(8,p.aw||30);const st=c.styl
  if(st==='sparkling'&&c.sp&&c.sp.method==='ancestral'&&low)add('cider apple',.4);
  /* the barnyard edge: a touch is complexity, a lot is a fault */
  const by=tw.barnyard||0;if(by>.9){tw.vinegar=(tw.vinegar||0)+(by-.9)*.6}
+ /* real wines are not predictions: each lot has its own small surprises */
+ if(c._seed){const r=srng(c._seed);const top=Object.entries(tw).filter(([n])=>aroOf(n).k!=='f').sort((a,b)=>b[1]-a[1])[0];const fam=top?aroOf(top[0]).f:'stone';const pool=SURP[fam]||SURP.stone;if(r()<.45){const n=pool[Math.floor(r()*pool.length)];tw[n]=(tw[n]||0)+.45+r()*.5;p.surprise=n}if(r()<.18){const n2=SURPW[Math.floor(r()*SURPW.length)];tw[n2]=(tw[n2]||0)+.35+r()*.4;p.surprise2=n2}p.luck=+(r()*2-1).toFixed(2)}
  /* time works on every note */
  const life={};const lay={1:[],2:[],3:[]};let fault=0;
  for(const [n,w0] of Object.entries(tw)){const a=aroOf(n);const v=w0*aroLife(n,A,aw);if(v<.1)continue;life[n]=+v.toFixed(3);if(a.k==='f'){fault+=v;lay[2].push([n,v])}else lay[a.L].push([n,v])}
