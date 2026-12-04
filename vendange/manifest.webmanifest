@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Vendange",
+  "short_name": "Vendange",
+  "description": "Run a wine domaine in France: vines, barrels, flavour compounds, vintages, critics and the hardest market in wine. Works offline.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#140a0c",
+  "theme_color": "#140a0c",
+  "categories": ["games", "simulation"],
+  "icons": [
+    {"src": "icon-180.png", "sizes": "180x180", "type": "image/png"},
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

@@ -5,7 +5,7 @@
    =================================================================== */
 (function(){
 const SECTIONS=['island','floor','lab','winery','atelier','market','aura'];
-const NAMES={island:'Island',floor:'Floor',lab:'Lab',winery:'Winery',atelier:'Atelier',market:'Market',aura:'Aura'};
+const NAMES={island:'Island',floor:'Floor',lab:'Lab',winery:'Winery',atelier:'Atelier',market:'Market',aura:'Aura'};window.DESKUI={SECTIONS,NAMES};
 function rail(){const dock=$('#dock');if(!dock||dock.hidden||!S)return;
  if(!$('#dbrand')){const b=document.createElement('div');b.id='dbrand';b.setAttribute('role','button');b.tabIndex=0;b.title='The island';b.onclick=()=>go('island');dock.prepend(b)}
  const b=$('#dbrand'),key=S.house+'|'+JSON.stringify(S.brand.logo||'').length;

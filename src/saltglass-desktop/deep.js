@@ -104,6 +104,7 @@ function deepen(p,c,srcs,A){A=A||0;const aw=Math.max(8,p.aw||30);const st=c.styl
  if(wsum){p.acid=+clamp(p.acid-heat*.7,1,12).toFixed(2);p.abv=+clamp(p.abv+heat*.5,5,16.8).toFixed(1);if(heat>.45){add('sun-baked fruit',heat);add(p.red>.5?'jammy fruit':'ripe tropical fruit',heat*.6)}if(heat<-.35){add(p.red>.5?'redcurrant':'bright citrus pith',-heat);if(p.red>.5)add('green bell pepper',-heat*.4)}
   if(rain>.72){const sv=sortOf(c);const rot=(rain-.72)*3*(1-sv*.3);if(H==='noble'||H==='late'){add('saffron',rot*.6);add('honey',rot*.5)}else{p.harsh=clamp((p.harsh||0)+rot*1.2,0,10);if(rot>.35)add('wet cardboard',rot*.6)}}}
  p.wx={heat:+heat.toFixed(2),rain:+rain.toFixed(2)};
+ if(typeof deepHook==='function')deepHook(p,c,srcs,A,add,tw);
  /* faults: the price of pushing too far */
  const T=c.temp,M=c.months||0,low=c.so2==='low',wild=c.yeast==='wild';
  if(T>=29&&(low||wild))add('nail polish',(T-28)*.35+(low?.3:0));

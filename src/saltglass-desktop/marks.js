@@ -39,7 +39,7 @@
 /* ---------- more kinds of mark ---------- */
 const MARK_KINDS=['Wax seal','Art deco','Hex badge','Wreath crest','Mountain estate','Swallow','Rope ring','Compass star','Cooperage','Grape arch','Ribbon crest','Wordmark','Stacked monogram','Maltese','Square frame','Modern triangle','Sun deco','Signature','Oval cartouche','Droplet','The bottle','Stamp & date'];
 const T2=(txt,x,y,o={})=>Object.assign(T(txt,x,y,o),o.b?{b:1}:{},o.arc?{arc:o.arc}:{});
-function markKind(i,name,pal){pal=pal||S.brand.pal;const n=name||S.house;const w=n.trim().split(/\s+/);const I=(w[0]||'S').charAt(0).toUpperCase(),I2=(w[1]||w[0]||'S').charAt(0).toUpperCase();const a=pal[2],b=pal[1],c0=pal[0];const yr='Est. Y'+Math.max(1,yearOf(S.month));
+function markKind(i,name,pal){pal=pal||(S?S.brand.pal:['#1a0c10','#f3ead9','#c7a15a','#7a2433']);const n=name||(S?S.house:'Domaine');const w=n.trim().split(/\s+/);const I=(w[0]||'S').charAt(0).toUpperCase(),I2=(w[1]||w[0]||'S').charAt(0).toUpperCase();const a=pal[2],b=pal[1],c0=pal[0];const yr='Est. Y'+(S?Math.max(1,yearOf(S.month)):1);
  const P=[()=>[SH('stamp',100,92,1.25,a),T2(I+I2,100,92,{z:44,c:c0,f:'italiana'}),T2(n,100,170,{z:12,c:b,f:'mono',up:1,ls:4})],
   ()=>[SH('deco',100,86,1.15,a),T2(n,100,150,{z:26,c:b,f:'bebas',up:1,ls:5}),T2('Spirits & wine',100,172,{z:9,c:a,f:'mono',up:1,ls:5})],
   ()=>[SH('hexo',100,88,1.2,a),T2(I,100,88,{z:52,c:b,f:'bodoni'}),T2(n,100,170,{z:12,c:a,f:'mono',up:1,ls:4})],
