@@ -158,9 +158,9 @@ const CORD=['cave','vault','galleries','grand'];
 const heldBottles=()=>S.products.filter(P=>P.hold).reduce((a,P)=>a+P.stock,0);
 {const _wj=wineJudge;wineJudge=function(c,p,cap){const J=_wj(c,p,cap);const ph=p.phase&&p.phase.k;if(S&&S.vd&&(ph==='peak'||ph==='mature')&&(p._A||0)>(c.months||0)+6){const b=CELLARS[S.vd.cellar||'cave'].bonus;if(b){J.total=clamp(J.total+b*2,0,100);J.pts=Math.round(50+J.total/2);J.word=ptsWord(J.pts)}}return J}}
 ACT.vcellar=d=>{const C=CELLARS[d.v];if(S.money<C.cost){toast('Not enough money','bad');return}S.money-=C.cost;S.vd.cellar=d.v;blip('big');chron(`${C.n} built`,'vc'+d.v);toast(`${C.n}: room for ${fmtN(C.cap)} bottles.`,'gold');refresh()};
-{const _ph=ACT.phold;ACT.phold=d=>{const P=S.products.find(x=>x.id===d.v);if(P&&!P.hold){const cap=CELLARS[S.vd.cellar||'cave'].cap;if(heldBottles()+P.stock>cap){toast(`The cellar holds ${fmtN(cap)} bottles. Build a bigger cellar in the Winery.`,'bad');return}}_ph(d)}}
+{const _ph=ACT.phold;ACT.phold=d=>{const P=S.products.find(x=>x.id===d.v);if(P&&!P.hold){const cap=CELLARS[S.vd.cellar||'cave'].cap+(S.vd.bins||0);if(heldBottles()+P.stock>cap){toast(`The cellar holds ${fmtN(cap)} bottles. Build a bigger cellar in the Winery.`,'bad');return}}_ph(d)}}
 /* the tasting room is the domaine's cellar door */
-ACT.vtasting=()=>{if(S.money<45000){toast('Not enough money','bad');return}S.money-=45000;S.vd.tasting=1;S.floor.items.push({m:'cellardoor',x:0,y:0,id:uid('M')});blip('big');chron('The tasting room opens','vtast');toast('The tasting room is open: visitors buy at the door, and pairing dinners can begin.','gold');refresh()};
+ACT.vtasting=()=>{if(S.money<45000){toast('Not enough money','bad');return}S.money-=45000;S.vd.tasting=1;(()=>{const sp=findSpot('cellardoor')||{x:0,y:0,rot:0};S.floor.items.push({m:'cellardoor',x:sp.x,y:sp.y,rot:sp.rot,lv:0,wear:0,id:uid('M')})})();blip('big');chron('The tasting room opens','vtast');toast('The tasting room is open: visitors buy at the door, and pairing dinners can begin.','gold');refresh()};
 
 /* ===================== en primeur: selling wine still in the barrel ===================== */
 function primeurOffer(l){const pts=l.J.pts;const bottles=Math.floor(l.L/.75);const H=houseRep().v;const n=Math.floor(bottles*clamp(.15+(pts-86)*.03+H/400,.05,.6));const price=Math.round(10*Math.exp((pts-80)/5.6)*(.7+H/250));return{n,price,ok:pts>=86&&n>=24}}
@@ -171,7 +171,7 @@ ACT.vprim=d=>{const l=S.wine.lots.find(x=>x.id===d.v);if(!l||l.primeur)return;co
 
 /* ===================== the month ===================== */
 {const _wm=wineMonth;wineMonth=function(L){const up=_wm(L);try{crewMonth(L);cellarMonth(L)}catch(e){console.warn(e)}return up}}
-{const _sa=startApp;startApp=function(){try{if(S){S.vd=S.vd||{home:'burgundy',tasting:0,cellar:'cave',crew:0,hand:0,care:{},primeur:[],v:1};vdApplyHome();if(S.vd.tasting&&!S.floor.items.some(i=>i.m==='cellardoor'))S.floor.items.push({m:'cellardoor',x:0,y:0,id:uid('M')})}}catch(e){console.warn(e)}_sa()}}
+{const _sa=startApp;startApp=function(){try{if(S){S.vd=S.vd||{home:'burgundy',tasting:0,cellar:'cave',crew:0,hand:0,care:{},primeur:[],v:1};vdApplyHome();if(S.vd.tasting&&!S.floor.items.some(i=>i.m==='cellardoor'))(()=>{const sp=findSpot('cellardoor')||{x:0,y:0,rot:0};S.floor.items.push({m:'cellardoor',x:sp.x,y:sp.y,rot:sp.rot,lv:0,wear:0,id:uid('M')})})()}}catch(e){console.warn(e)}_sa()}}
 
 /* ===================== the domaine page ===================== */
 function domaineHTML(){wInit();const y=yearOf(S.month),mo=(S.month-1)%12+1;const T=vdTasksNow();const care=vdCare(y);const H=HOME[vdHome()];const B=barrelLots();const C=CELLARS[S.vd.cellar||'cave'];const held=heldBottles();

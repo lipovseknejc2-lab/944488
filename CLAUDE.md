@@ -13,7 +13,7 @@ The repository also contains other apps (the site root and the other folders). *
 
 **Mintora** (`src/mintora/`, published at `mintora/`) is a second app Nejc asked for: a desktop web app for digital products, with Mintora Blueprint for plugins and designs. Read `src/mintora/NOTES.md` before working on it, test it with `bash src/mintora/tests/run.sh`, and keep it separate from Atelier.
 
-**Vendange** (`src/vendange/`, published at `vendange/`) is a wine game Nejc asked for, set in France and built on the Saltglass engine (`src/saltglass-desktop/`): build it with `python3 src/vendange/build.py`, which rebuilds Saltglass first. Read `src/vendange/NOTES.md` and keep it separate from Atelier.
+**Vendange** (`src/vendange/`, published at `vendange/`) is a wine-only game Nejc asked for, set in France and built on the Saltglass engine (`src/saltglass-desktop/`) with every spirits feature replaced: build it with `python3 src/vendange/build.py`, which rebuilds Saltglass first. Read `src/vendange/NOTES.md` and keep it separate from Atelier.
 
 **Tamis** (`src/tamis/`, published at `tamis/`) is a cooking app Nejc asked for: phone first, Atelier's design language in its own colours, an embroidered brand. Read `src/tamis/NOTES.md` before working on it, test it with `bash src/tamis/tests/run.sh`, and keep it separate from Atelier.
 

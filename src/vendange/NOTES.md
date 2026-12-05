@@ -46,3 +46,14 @@ Test with the scripts in the session (creator, playthrough, three-year stress, o
 - **Maison** (`vd5.js`): identity (`S.vd.id`, `roomSVG` used in magazines and ceremonies), glass designer (`GSHAPE`, `glassHarmony`), cases and capsules (`CASES`, `CAPS`), library and fresh releases (market Library tab), Le chai (`chaiSVG`) and Champagne (dosage table, prestige cuvée). The Vignoble tab replaces the old Vineyards tab.
 - Back labels (Saltglass deep.js): up to 14 badges that shrink and overlap to fit.
 - The grid of squares over the app is gone.
+
+## Vendange III (vd6.js to vd10.js, vd9.css)
+Build order: vd.js, vd2-vd5, vd6, vd7, vd8, vd10, vd9 (vd9 last: it wraps every page).
+- **Wine only** (`vd6.js`): cities, venues, hotels, patrons, sponsorships, seals (`sealOK` wrapper: AOC, Vieilles Vignes, vault aged, organic, biodynamic), specialists (`WROLES`), names, post kinds, events (`WEVENTS`: hail, frost, heat, glass strike, cork taint, négociant, critic, Saint-Vincent...), bottle shapes and glass. The spirits magazine (`magMonth`) and spirits prizes (`awardsMonth`) are switched off. build.py swaps the remaining spirit strings and the closure list.
+- **Le chai** (`vd7.js`): the floor is back with wine pieces only (`WMACH`, drawn by `wArt`). `chaiSync()` derives `S.wine.eq`, `S.wine.ves`, `S.wine.cave` and `S.vd` flags (vault, chill, dosage, charmat, labX, bins, topper) from the floor; press and bottling capacity are sums of the pieces (getters on `WEQ.*.lv[].cap`). `chaiMigrate()` runs once per save (`S.floor.v3`), removes spirit machines with a refund and places what the winery had. New vessels: concrete vat, open oak vat, qvevri, demijohns, stoneware, puncheon, demi-muid, Stockinger, Hungarian, chestnut, cherry.
+- **Lab** (`vd8.js`): samples live in `S.wine.trials` with `src` (grapes, lot, bottle, press, blend, exp) and `L`. Sources: `labfromlot`, `labfrombottle`, `S.vd.labDiv` litres from every pressing, sample grapes. Experiments (`LX`, `lxChild`): élevage, lees and fining, blend, dosage. Recipes in `S.vd.recipes` (save, publish as cuvée, make it).
+- **Grape market**: buy grapes from regions picking now (`S.vd.bought`), pressings use them first without paying again; they spoil after the next month.
+- **Automation** desk (`autoHTML`): plots, crew, topping, lab samples, per-wine stock, price and peak release, ambassadors.
+- **Farming and Le Classement** (`vd10.js`): conventional, organic (3 years to the seal), biodynamic; per-plot green harvest, leaf thinning, cover crop (`p.prac`), a quality snapshot `c._pq` at pressing. `classement(y)` ranks the 100 houses and you every January. The Domaine page shows Coming up and the trade.
+- **The house plan** (`vd9.js`, `vd9.css`): seven rooms across the top (`DESKUI.SECTIONS`), chapters down the side (`PLAN`), the new Vignoble page (`SCREENS.vigne`, `tabBody`).
+Tests: suite3.js (28 checks), lab1.js, ft.js, audit3.js (no spirit words), old2.js (Vendange II save).

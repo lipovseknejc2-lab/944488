@@ -734,6 +734,92 @@ html,body{background:var(--night)}
 .vsug .vsugr .row{gap:12px}.vsug .vsugr .row .mono{text-align:right}
 .vchaiw svg.vchai{height:auto!important;max-height:none!important}
 
+/* ================= Vendange III: the house plan =================
+   A cellar book: rooms across the top like a château floor plan, chapters down the side,
+   cream type on deep wine, gold rules, square label-like cards. */
+:root{--rail:0px;--navh:66px;--vgold:#c7a15a;--vcream:#efe4d0;--vwine:#120709}
+#app{background:radial-gradient(70% 55% at 50% -10%,rgba(122,36,51,.42),transparent 70%),radial-gradient(40% 50% at 100% 100%,rgba(58,29,35,.5),transparent 70%),var(--vwine)!important}
+/* the rooms across the top */
+#dock{position:absolute!important;top:0!important;left:0!important;right:0!important;bottom:auto!important;width:auto!important;height:var(--navh)!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:2px!important;padding:0 24px 0 280px!important;border:0!important;border-bottom:1px solid rgba(199,161,90,.22)!important;border-radius:0!important;background:linear-gradient(180deg,#1b0b0f,#13080a)!important;box-shadow:0 10px 30px -18px #000!important;z-index:40!important;overflow:visible!important}
+#dock::after{content:'';position:absolute;left:0;right:0;bottom:-4px;height:1px;background:linear-gradient(90deg,transparent,rgba(199,161,90,.25),transparent)}
+#dbrand{position:absolute!important;left:22px!important;top:0!important;height:var(--navh)!important;flex-direction:row!important;align-items:center!important;gap:12px!important;padding:0!important;margin:0!important;border:0!important}
+#dbrand .m{width:40px!important;height:40px!important;border-radius:50%!important}
+#dbrand b{display:block!important;font-family:'Cormorant Garamond',serif!important;font-style:italic;font-size:22px!important;max-width:190px}
+#dbrand span{display:none!important}
+#dfoot{display:none!important}
+#dock>button{height:40px!important;padding:0 14px!important;gap:9px!important;border-radius:2px!important;font-size:10.5px!important;letter-spacing:.22em!important;justify-content:center!important;color:#a8948c!important;background:none!important;box-shadow:none!important;position:relative}
+#dock>button svg{width:17px!important;height:17px!important;opacity:.8}
+#dock>button span{display:inline!important}
+#dock>button kbd{display:none!important}
+#dock>button:hover{color:var(--vcream)!important}
+#dock>button.on{color:var(--vcream)!important}
+#dock>button.on::after{content:''!important;position:absolute!important;left:14px!important;right:14px!important;top:auto!important;bottom:-13px!important;width:auto!important;height:2px!important;border-radius:0!important;background:var(--vgold)!important;transform:none!important}
+#dock [data-go="floor"]{display:flex!important}
+#dock [data-go="lab"]{display:none!important}
+#top{top:var(--navh)!important;left:0!important;right:0!important;padding:12px var(--padx) 10px!important;background:linear-gradient(rgba(18,7,9,.94) 60%,rgba(18,7,9,0))!important}
+#top .mark{display:none!important}
+#top .vsect{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--vgold);margin-right:6px}
+#views{left:0!important;top:0!important}
+.view{padding:148px var(--padx) 80px!important}
+/* chapters down the side */
+.view:has(>.tabs){display:grid!important;grid-template-columns:200px minmax(0,1fr);column-gap:44px;align-content:start}
+.view:has(>.tabs)>*{grid-column:2}
+.view>.tabs{grid-column:1!important;grid-row:1 / span 40;align-self:start;position:sticky;top:0;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:1px!important;padding:6px 0 0!important;margin:0!important;border:0!important;border-right:1px solid rgba(199,161,90,.16)!important;overflow:visible!important}
+.view>.tabs button{justify-content:flex-start!important;text-align:left!important;border-radius:0!important;border:0!important;background:none!important;padding:8px 14px 8px 16px!important;font-size:13.5px!important;color:#a8948c!important;position:relative;white-space:nowrap}
+.view>.tabs button:hover{color:var(--vcream)!important;background:rgba(239,228,208,.03)!important}
+.view>.tabs button.on{color:var(--vcream)!important;background:linear-gradient(90deg,rgba(199,161,90,.14),transparent)!important}
+.view>.tabs button.on::before{content:'';position:absolute;left:0;top:6px;bottom:6px;width:2px;background:var(--vgold)}
+.view>.tabs .tgrp{display:block;font-family:'DM Mono',monospace;font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--vgold);padding:16px 16px 6px;opacity:.85}
+.view>.tabs .tgrp:first-child{padding-top:4px}
+/* headings */
+.view>.kick{font-family:'DM Mono',monospace;letter-spacing:.32em;color:var(--vgold)}
+.view>.h1{font-family:'Cormorant Garamond',serif!important;font-weight:500!important;font-style:italic;font-size:clamp(44px,5vw,72px)!important;line-height:1!important;letter-spacing:-.01em!important;margin:6px 0 22px!important;color:var(--vcream)}
+.sec .h2,.h2{font-family:'Cormorant Garamond',serif!important;font-weight:600!important;letter-spacing:0!important}
+/* square, label-like cards */
+.card{border-radius:4px!important;background:linear-gradient(180deg,rgba(43,21,26,.78),rgba(29,14,18,.78))!important;border:1px solid rgba(199,161,90,.16)!important}
+.card.flat::after{inset:4px!important;border-radius:2px!important;border-color:rgba(199,161,90,.06)!important}
+.btn{border-radius:3px!important}.chip{border-radius:3px!important}.tag{border-radius:2px!important}
+.item{border-radius:4px!important}
+#sheet{border-radius:0!important;border-left:1px solid rgba(199,161,90,.3)!important;background:linear-gradient(180deg,#1f0d12,#14080b)!important}
+#modal>div{border-radius:6px!important}
+/* the chai summary */
+.vcsum{padding:16px 18px!important}
+.vcstats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
+.vcstats>div{display:flex;flex-direction:column;gap:2px;padding:2px 14px;border-left:1px solid rgba(199,161,90,.22)}
+.vcstats span{font-family:'DM Mono';font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--vgold)}
+.vcstats b{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--vcream)}
+.vcstats i{font-style:normal;font-size:11px;color:#a8948c}
+.vcves{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px 18px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(199,161,90,.14)}
+.vcves>div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:12px}.vcves b{font-weight:500}.vcves span{font-family:'DM Mono';font-size:11px;color:#a8948c}.vcves i{grid-column:1/-1;height:3px;background:rgba(239,228,208,.08);border-radius:2px;overflow:hidden}.vcves u{display:block;height:100%;background:linear-gradient(90deg,#7a2433,#c7a15a)}
+.floorwrap svg{max-height:none}
+.vcat{flex-wrap:wrap!important}
+/* the lab */
+.vlabhead{padding:18px!important}.vlabtop{display:flex;gap:20px;align-items:flex-start}
+.vlabsrc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.vls{padding:12px;border:1px solid rgba(199,161,90,.14);background:rgba(0,0,0,.16)}
+.vlsr{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid rgba(239,228,208,.05)}.vlsr:last-child{border-bottom:0}.vlsr .sp{font-size:12.5px}.vlsr i{font-style:normal;font-size:11px;margin-left:4px}
+.vsamp{cursor:pointer}.vsamp:hover{border-color:rgba(199,161,90,.45)!important}
+.vlx{display:flex;gap:18px;align-items:flex-start}.vlxg{display:flex;flex-direction:column;align-items:center;gap:6px;width:130px;flex:none;text-align:center}.vlxp b{display:block;font-family:'Cormorant Garamond',serif;font-size:44px;line-height:1}.vlxp span{font-size:11px;color:#a8948c}
+.vlxpre{display:grid;grid-template-columns:1fr 1fr auto;gap:16px;align-items:end;margin-top:14px;padding:12px;border:1px solid rgba(199,161,90,.2);background:rgba(0,0,0,.18)}.vlxpre span{display:block;font-family:'DM Mono';font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--vgold)}.vlxpre b{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:500}.vlxpre i{display:block;font-style:normal;font-size:11px;color:#a8948c}.vlxpre input{width:100%;accent-color:#c7a15a}
+.vrecs{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}.vrec2{padding:14px!important}.vrecn{background:none;border:0;border-bottom:1px solid rgba(239,228,208,.15);color:var(--vcream);font-family:'Cormorant Garamond',serif;font-size:22px;padding:2px 0;width:100%;outline:none}
+/* the automation desk */
+.vautog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.vauto{padding:16px!important}.vautow{grid-column:1/-1}
+.vah{display:flex;gap:12px;align-items:center;margin-bottom:10px}.vanum{width:30px;height:30px;border:1px solid var(--vgold);color:var(--vgold);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:18px}
+.vasel{background:#1d0f12;color:var(--vcream);border:1px solid rgba(199,161,90,.3);padding:5px 8px;font:inherit;font-size:12px;max-width:200px}
+.vatable{display:grid;gap:0}.vath,.vatr{display:grid;grid-template-columns:1.4fr .5fr 1.3fr 1.6fr 1fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(239,228,208,.06)}.vath{font-family:'DM Mono';font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--vgold)}.vatr span:first-child{display:flex;flex-direction:column}.vatr i{font-style:normal}
+@media (max-width:1180px){#dock{padding-left:76px!important}#dbrand b{display:none!important}#dock>button{padding:0 9px!important;font-size:0!important}#dock>button span{display:none!important}.view:has(>.tabs){grid-template-columns:170px minmax(0,1fr);column-gap:26px}.vcstats{grid-template-columns:repeat(3,1fr);row-gap:12px}.vlabsrc{grid-template-columns:1fr}.vautog{grid-template-columns:1fr}}
+@media (max-width:860px){.view:has(>.tabs){display:block!important}.view>.tabs{position:static;flex-direction:row!important;flex-wrap:wrap!important;border-right:0!important;border-bottom:1px solid rgba(199,161,90,.16)!important;margin-bottom:14px!important}.view>.tabs .tgrp{display:none}}
+.view:has(>.tabs)>*{margin-left:0!important;margin-right:0!important;max-width:none!important;justify-self:stretch}
+.view:has(>.tabs)>.stag{max-width:1400px!important}
+.view>.kick{text-align:left}
+.vgbuy{padding:16px!important}.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:12px}.vgr{padding:10px 12px;border:1px solid rgba(199,161,90,.14);background:rgba(0,0,0,.16)}.vgv{display:flex;align-items:center;gap:4px;padding:4px 0;border-top:1px solid rgba(239,228,208,.05);font-size:12.5px}.vgv i{font-style:normal;font-size:11px}
+
+.vfarmc{padding:14px 16px!important;margin-bottom:12px}
+.vnow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}.vnowc{padding:14px 16px!important}.vnr{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid rgba(239,228,208,.06);font-size:13px}.vnr:last-of-type{border-bottom:0}.vni{color:var(--vgold);width:14px;flex:none;text-align:center}
+.vclh{display:flex;gap:22px;align-items:center;padding:18px!important}.vclme{display:flex;flex-direction:column;align-items:center;min-width:110px;padding-right:20px;border-right:1px solid rgba(199,161,90,.25)}.vclme b{font-family:'Cormorant Garamond',serif;font-size:64px;font-weight:500;line-height:1;color:var(--vcream)}.vclme span{font-size:11px;color:#a8948c}
+.vcls{padding:8px 16px!important;margin-top:12px}.vclr{display:grid;grid-template-columns:40px 1fr 160px 60px 60px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(239,228,208,.05);font-size:13.5px}.vclr.you{background:linear-gradient(90deg,rgba(199,161,90,.18),transparent);margin:0 -16px;padding:7px 16px}.vclrk{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--vgold)}.vclmv{text-align:right;font-family:'DM Mono';font-size:11px}.vclcat{font-family:'DM Mono';font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--vgold);padding:14px 0 4px}.vclgap{text-align:center;color:#7f6b65;padding:4px 0;letter-spacing:.4em}
+#toasts{top:auto!important;bottom:22px!important;left:auto!important;right:24px!important;align-items:flex-end!important}
+
 </style>
 </head>
 <body>
@@ -1493,7 +1579,7 @@ function awardsMonth(L){const name=S.month%12===6?'Caribbean Spirits Prize':'Wor
   const des=S.products.filter(p=>S.entries.includes(p.id)).map(p=>[p,shelfOf(p)]).sort((a,b)=>b[1]-a[1])[0];if(des&&des[1]>=82){S.prestige+=18;res.push([des[0].name,'Design of the Year'])}
   if(S.entries.length){L.awards={name,res};L.lines.push(res.length?`${name}: ${res.map(r=>r[0]+' won '+r[1]).join(', ')}.`:`${name}: no medals this time.`);S.awards.push({m:S.month,name,res})}S.entries=[]}
 const CRITICS=['The Proof','Spirited Magazine','Cask & Coast','Le Verre','Highball Quarterly'];
-function criticMonth(L){const ps=S.products.filter(p=>p.sold>30&&p.pts);if(!ps.length||Math.random()>.14)return;const P=pick(ps);const sc=Math.round(P.pts+rnd(-2,2));const pub=pick(CRITICS);const q=sc>=92?pick(COMMENTS.crit):sc>=85?'A confident, well-made spirit.':'Promising, but not there yet.';S.prestige+=Math.max(-5,(sc-84)*2);addHeat(sc>=88?10:2);
+function criticMonth(L){const ps=S.products.filter(p=>p.sold>30&&p.pts);if(!ps.length||Math.random()>.14)return;const P=pick(ps);const sc=Math.round(P.pts+rnd(-2,2));const pub=pick(CRITICS);const q=sc>=92?pick(COMMENTS.crit):sc>=85?'A confident, well-made wine.':'Promising, but not there yet.';S.prestige+=Math.max(-5,(sc-84)*2);addHeat(sc>=88?10:2);
   P.review={pub,sc,q,m:S.month};L.critic={pub,sc,q,name:P.name};L.lines.push(`${pub} reviewed ${P.name}: ${sc} points. "${q}"`)}
 /* ---------- events ---------- */
 const EVENTS=[
@@ -1766,7 +1852,7 @@ function edTools(){const C=ED.C,e=C.els[ED.sel];const bot=ED.kind==='bottle';let
   if(ED.mode==='shape'){h+=`<div class="kick" style="margin-bottom:8px">Start from a silhouette</div><div class="chips" style="margin-bottom:10px">${Object.entries(SHAPES).map(([k,s])=>`<button class="chip" data-act="edshape" data-v="${k}">${s.n}</button>`).join('')}</div><p class="mut small">Drag the brass handles on the right edge of the bottle to sculpt it. Up and down moves the curve, out and in makes it wider or narrower.</p>`}
   else if(ED.mode==='glass'){h+=`<div class="kick" style="margin-bottom:8px">Glass</div><div class="chips" style="margin-bottom:12px">${Object.entries(GLASS).map(([k,g])=>`<button class="chip ${C.glass===k?'on':''}" data-act="edglass" data-v="${k}"><i style="width:12px;height:12px;border-radius:50%;background:${g.c};display:inline-block;border:1px solid rgba(255,255,255,.3)"></i>${g.n}</button>`).join('')}</div><div class="kick" style="margin-bottom:8px">Surface</div><div class="chips" style="margin-bottom:12px">${Object.entries(TEX).map(([k,n])=>`<button class="chip ${(C.tex||'smooth')===k?'on':''}" data-act="edtex" data-v="${k}">${n}</button>`).join('')}</div><div class="kick" style="margin-bottom:8px">Fade into</div><div class="chips" style="margin-bottom:12px"><button class="chip ${!C.grad?'on':''}" data-act="edgrad" data-v="">No fade</button>${Object.entries(GLASS).filter(([k])=>k!==C.glass).map(([k,g])=>`<button class="chip ${C.grad===k?'on':''}" data-act="edgrad" data-v="${k}"><i style="width:12px;height:12px;border-radius:50%;background:${g.c};display:inline-block"></i>${g.n}</button>`).join('')}</div><div class="slab"><span>Frosting</span><b id="frV">${Math.round((C.frost||0)*100)}%</b></div><input type="range" id="edFrost" min="0" max="100" value="${Math.round((C.frost||0)*100)}">
     <div class="kick" style="margin:10px 0 8px">Preview with</div><div class="chips">${[['#f2efe6','Clear'],['#e6c27a','Gold'],['#b8752e','Amber'],['#6a3210','Dark'],['#b8325a','Ruby'],['#7fb88a','Green']].map(([c,n])=>`<button class="chip" data-act="edliq" data-v="${c}"><i style="width:12px;height:12px;border-radius:50%;background:${c};display:inline-block"></i>${n}</button>`).join('')}</div>`}
-  else if(ED.mode==='closure'){h+=`<div class="kick" style="margin-bottom:8px">Closure</div><div class="chips" style="margin-bottom:12px">${[['cork','Wood-top cork'],['wax','Dipped wax'],['cap','Metal cap'],['stopper','Glass stopper'],['crown','Crown seal'],['crystal','Crystal stopper'],['sphere','Wooden sphere'],['gold','Gold-leaf cap'],['tassel','Cork & tassel'],['twine','Cork & twine']].map(([k,n])=>`<button class="chip ${C.closure.k===k?'on':''}" data-act="edclos" data-v="${k}">${n}</button>`).join('')}</div><div class="kick" style="margin-bottom:8px">Colour</div>${swatches(C.closure.c,'edcloc')}`}
+  else if(ED.mode==='closure'){h+=`<div class="kick" style="margin-bottom:8px">Closure</div><div class="chips" style="margin-bottom:12px">${[['capsule','Cork & tin capsule'],['wax','Dipped wax'],['champ','Champagne cork & muselet'],['cap','Screw cap'],['stopper','Glass stopper'],['crown','Crown cap (pét-nat)'],['twine','Cork & string'],['gold','Gold foil capsule'],['cork','Bare cork']].map(([k,n])=>`<button class="chip ${C.closure.k===k?'on':''}" data-act="edclos" data-v="${k}">${n}</button>`).join('')}</div><div class="kick" style="margin-bottom:8px">Colour</div>${swatches(C.closure.c,'edcloc')}`}
   else if(ED.mode==='bg'){h+=`<div class="kick" style="margin-bottom:8px">Background</div>${swatches(C.bg,'edbg')}<button class="chip" style="margin-top:10px" data-act="edbg" data-v="">Transparent</button>`}
   if(ED.mode==='decorate'||ED.mode==='bg'&&false)h+=`<div class="kick" style="margin-bottom:8px">Add</div><div class="chips" style="margin-bottom:12px"><button class="chip" data-act="edadd" data-v="text">＋ Type</button><button class="chip" data-act="edadd" data-v="shape">＋ Shape</button><button class="chip" data-act="edadd" data-v="logo">＋ House mark</button>${ED.kind!=='logo'?`<button class="chip ${ED.seals?'on':''}" data-act="edseals">＋ Seal</button>`:''}${ED.kind==='post'||ED.kind==='hero'||ED.kind==='ad'?`<button class="chip" data-act="edadd" data-v="bottle">＋ Bottle</button><button class="chip" data-act="edadd" data-v="glass">＋ Cocktail</button>`:''}</div>`;
   if(ED.mode==='decorate'&&ED.seals)h+=`<div class="card flat" style="margin-bottom:12px;padding:10px"><div class="kick" style="margin-bottom:8px">Seals &amp; stickers</div><div class="chips">${Object.entries(SEALS).map(([k,D])=>{const ok=sealAvail(k);return`<button class="chip" data-act="edseal" data-v="${k}" ${ok?'':'disabled'} title="${esc(D.d)}" style="${ok?'':'opacity:.4'}">${ok?'':'🔒 '}${D.n}</button>`}).join('')}</div><p class="mut small" style="margin:8px 0 0">Earn seals by how you make your spirit. A seal a bottle hasn't earned is a lie, and people find out.</p></div>`;
@@ -2196,7 +2282,7 @@ SCREENS.market=()=>{const t=tabs.market;let h=`<div class="kick">Market</div><di
   if(t==='products'){h+=S.products.length?`<div class="list">${S.products.map(P=>`<button class="item" data-act="product" data-v="${P.id}"><div class="thumb" style="width:52px;height:76px;background:transparent;border:0">${bottleThumb(designById(P.design),P.liq)}</div><div class="m"><b>${esc(P.name)}</b><span>${SPIRITS[P.spirit].n} · ${ageWord(P.spirit,P.age)} · ${{stock:'In stock',order:'Made to order',limited:`Limited ${P.made}/${P.limit}`}[P.mode]}</span><span>${fmtN(P.stock)} on the shelf · ${fmt$(P.price)} · sold ${fmtN(P.sold)}${P.medals.length?' · '+P.medals.length+' medal'+(P.medals.length>1?'s':''):''}</span></div>${P.pts?ptsBadge(P.pts):''}</button>`).join('')}</div>`:`<div class="empty"><div class="disp">Nothing on the shelf.</div>When a batch is ready, bottle it. You'll create the product then: name, bottle, price and how it sells.</div>`}
   if(t==='channels')h+=channelsHTML();if(t==='clubs')h+=clubsHTML();if(t==='shops')h+=shopsHTML();if(t==='awards')h+=awardsHTML();if(t==='books')h+=booksHTML();if(t==='auctions')h+=auctionsHTML();return h+'</div>'};
 function channelsHTML(){const L=S.lastL;const door=hasM('cellardoor');const ch=(n,on,d,inc,sold)=>`<div class="card" style="margin-bottom:10px"><div class="row"><span class="h3 sp">${n}</span><span class="tag ${on?'g':''}">${on?'open':'closed'}</span></div><p class="mut small" style="margin:6px 0 0">${d}</p>${L&&on?`<div class="kv" style="margin-top:6px"><span>Last month</span><b>${fmtN(sold||0)} bottles · ${fmt$(inc||0)}</b></div>`:''}</div>`;
-  return ch('Cellar door',door,door?`Island visitors buy straight from the distillery. ${L?fmtN(L.visitors)+' came last month.':''} Décor on your floor brings more.`:'Build a cellar door shop on your floor to sell to island visitors.',L&&L.income.door,L&&L.sold.door)+ch('Online shop',S.site.pub,S.site.pub?`Site score ${siteScore()}. Followers become customers.`:'Publish your website in the Atelier.',L&&L.income.online,L&&L.sold.online)+ch('Boutiques',S.shops.length>0,S.shops.length?S.shops.map(s=>CITIES[s.city].n).join(', '):'Open your own shop in another city.',L&&L.income.shops,L&&L.sold.shops)+ch('Clubs & bars',S.deals.length>0,S.deals.length?`${S.deals.length} venues pour you.`:'Pitch your bottles to bars and clubs.',L&&L.income.clubs,null)}
+  return ch('Cellar door',door,door?`Island visitors buy straight from the distillery. ${L?fmtN(L.visitors)+' came last month.':''} Décor on your floor brings more.`:'Put a cellar door on the chai floor to sell to visitors.',L&&L.income.door,L&&L.sold.door)+ch('Online shop',S.site.pub,S.site.pub?`Site score ${siteScore()}. Followers become customers.`:'Publish your website in the Atelier.',L&&L.income.online,L&&L.sold.online)+ch('Boutiques',S.shops.length>0,S.shops.length?S.shops.map(s=>CITIES[s.city].n).join(', '):'Open your own shop in another city.',L&&L.income.shops,L&&L.sold.shops)+ch('Clubs & bars',S.deals.length>0,S.deals.length?`${S.deals.length} venues pour you.`:'Pitch your bottles to bars and clubs.',L&&L.income.clubs,null)}
 ACT.product=d=>{const P=S.products.find(x=>x.id===d.v);if(!P){closeSheet();return}const ref=refPrice(P);const D=designById(P.design);
   openSheet(`<div class="kick">${SPIRITS[P.spirit].n} · ${ageWord(P.spirit,P.age)}${P.age?' · '+P.age+' months':''}</div><div class="h2">${esc(P.name)}</div>`,`<div class="row" style="gap:12px;align-items:center"><div style="width:110px;height:230px;flex:none">${bottleThumb(D,P.liq)}</div><div class="sp">${P.pts?`<div class="pts">${P.pts}<small>PTS</small></div><div class="mut small">${ptsWord(P.pts)}</div>`:''}${P.notes?`<p class="notebox" style="font-size:15px;margin-top:8px">${esc(P.notes.nose)}</p><p class="small mut">${esc(P.notes.finish)}</p>`:''}${P.medals.map(m=>`<span class="tag b" style="margin:2px">${m.m}</span>`).join('')}${P.review?`<p class="small" style="margin-top:6px">${esc(P.review.pub)}: <b>${P.review.sc}</b> “${esc(P.review.q)}”</p>`:''}</div></div>
    <div class="card flat" style="margin-top:12px"><div class="kv"><span>On the shelf</span><b>${fmtN(P.stock)}</b></div><div class="kv"><span>Sold</span><b>${fmtN(P.sold)}</b></div>${P.backlog?`<div class="kv"><span>Waiting orders</span><b class="dn">${P.backlog}</b></div>`:''}<div class="kv"><span>Bottle cost</span><b>${fmt$(D?bottleCostOf(D):0)}</b></div><div class="kv"><span>Shelf appeal</span><b>${shelfOf(P)}</b></div></div>
@@ -2620,7 +2706,7 @@ function opportunities(){const o=[];const t=tierOf(S.prestige);
   const R=RESORTS.find(R=>t>=R.tier&&!S.rdeals.some(d=>d.rid===R.id)&&S.per.lux<R.lux-8&&S.per.lux>=R.lux-20);if(R)o.push(`${R.n} would talk to you at luxury ${R.lux-8}. You're at ${Math.round(S.per.lux)}: a patron, a Lustre feature or a beautiful bottle would do it.`);
   const over=S.products.find(p=>p.pts&&posOf(p).k==='over');if(over)o.push(`Connoisseurs think ${over.name} is overpriced. Raise the quality, lower the price, or lean into luxury.`);
   if(S.library.length){const v=S.library.reduce((a,l)=>a+lotEst(l)*l.n,0);o.push(`Your library is worth about ${fmt$(v)} at auction.`)}
-  if(!S.cocktails.length&&S.products.length)o.push('No signature cocktail yet. Bars pour more of a bottle that has one (Lab → Cocktails).');
+  
   return o.slice(0,3)}
 {const _i=SCREENS.island;SCREENS.island=()=>{depthInit();let h=_i();const op=opportunities();const C=S.chron.slice(-5).reverse();
   const add=`${op.length?`<div class="sec"><span class="h2">Opportunities</span></div><div class="card flat">${op.map(x=>`<div class="small" style="padding:6px 0;border-bottom:1px solid var(--line)">✦ ${esc(x)}</div>`).join('')}</div>`:''}
@@ -3120,7 +3206,7 @@ function wVineHTML(){const W=S.wine;let h=`<div class="card flat nogroup row" st
  h+=`<div class="sec"><h2 class="h2">Parcels abroad</h2><span class="kick">your own grapes, famous soil</span></div>`;
  h+=W.parcels.length?`<div class="list">${W.parcels.map(p=>`<div class="item"><div class="m"><b>${VAR[p.v].n}, ${REG[p.reg].n}</b><span>${REG[p.reg].c} · harvest in ${MONTHS[(nextHarvest(p.reg)-1)%12]} · vintage ${vintWord(vintQ(p.reg,yearOf(S.month)))}</span></div><span class="tag g">Estate</span></div>`).join('')}</div>`:'';
  h+=`<div class="card flat"><p class="small mut" style="margin:0 0 10px">Buy a parcel in a great region and every harvest is yours: estate quality, the region's name, no market prices. Opens at ${TIERS[2][1]}.</p><button class="btn sm ghost" data-act="wparcel">Look at parcels for sale</button></div>`;return h}
-function wMarketHTML(){const m=S.month;const open=RKEYS.filter(r=>harvestOpen(r,m));let h=`<div class="card brassy nogroup"><div class="kick brass">${monthLabel(m)} · the grape market</div><p class="small mut" style="margin:6px 0 0">Grapes are bought at harvest and pressed the same month. The north harvests August to October, the south February to April. Your village harvests all year. Set a cuvée's source to any open region, or leave it on auto for the best one.</p></div>`;
+function wMarketHTML(){const m=S.month;const open=RKEYS.filter(r=>harvestOpen(r,m));let h=`<div class="card brassy nogroup"><div class="kick brass">${monthLabel(m)} · the grape market</div><p class="small mut" style="margin:6px 0 0">Grapes are bought at harvest and pressed the same month. The north harvests August to October, the south February to April. Set a cuvée's source to any open region, or leave it on auto for the best one.</p></div>`;
  const row=rk=>{const R=REG[rk],q=vintQ(rk,yearOf(m)),op=harvestOpen(rk,m);return`<div class="item wreg ${op?'':'closed'}"><div class="m"><b>${R.n} <span class="mut small">${R.c}</span></b><span>${R.vars.map(v=>VAR[v].n).join(', ')}</span><span>${esc(R.d)}</span></div><div style="text-align:right;flex:none"><span class="tag ${q>=1?'b':q<.92?'c':''}">${vintWord(q)}</span><div class="mono small mut" style="margin-top:4px">${op?'harvest now':'from '+MONTHS[(nextHarvest(rk)-1)%12]} · ×${R.pm}</div></div></div>`};
  h+=`<div class="sec"><h2 class="h2">Harvesting now</h2><span class="kick">${open.length}</span></div><div class="list">${open.map(row).join('')}</div><div class="sec"><h2 class="h2">The rest of the world</h2><span class="kick">vintage ${yearOf(m)}</span></div><div class="list">${RKEYS.filter(r=>!open.includes(r)).map(row).join('')}</div>`;return h}
 function wWorksHTML(){const W=S.wine;let h=`<div class="sec"><h2 class="h2">The winery</h2><span class="kick">equipment</span></div><div class="list">${Object.entries(WEQ).map(([k,E])=>{const cur=E.lv[W.eq[k]],nx=E.lv[W.eq[k]+1];return`<div class="item"><div class="m"><b>${E.n}: ${cur.n}</b><span>${esc(cur.d)}</span>${nx?`<span>Next: ${nx.n}. ${esc(nx.d)}</span>`:''}</div>${nx?`<button class="btn xs ghost" data-act="weq" data-v="${k}">${fmt$(nx.cost)}</button>`:'<span class="tag b">Best</span>'}</div>`}).join('')}</div>`;
@@ -3545,7 +3631,7 @@ function deepen(p,c,srcs,A){A=A||0;const aw=Math.max(8,p.aw||30);const st=c.styl
  if((H==='ice'||H==='noble')&&lead&&!['riesling','furmint','semillon','welsch','chenin','gewurz','muscat'].includes(lead.v))bump(10,'sweet from an unusual grape');
  if((c.cluster||0)>=60)bump(4,'whole bunches');if(T<=11||T>=30)bump(6,'extreme ferment');
  if(lead&&leadR&&!CLASSIC.some(([v,r])=>v===lead.v&&r===leadR)&&leadR!=='island')bump(4,VAR[lead.v].n+' from '+REG[leadR].n);
- if(srcs.some(s=>s.reg==='island'))bump(5,'island grapes');
+ if(srcs.some(s=>s.reg==='island'))bump(5,'grapes from your own vines');
  p.exp=Math.round(clamp(ex,0,100));p.expWhy=why;
  /* coherence: do the notes belong together? */
  const fams=top.map(x=>[aroOf(x[0]).f,x[1],x[0]]);let Sx=0,Wx=0,clash=null,clashV=0;for(let i=0;i<fams.length;i++)for(let j=i+1;j<fams.length;j++){const [fa,wa,na]=fams[i],[fb,wb,nb]=fams[j];if(fa===fb||fa==='flaw'||fb==='flaw')continue;const a=affOf(fa,fb),w=Math.min(wa,wb);Sx+=a*w;Wx+=w;if(a<0&&a*w<clashV){clashV=a*w;clash=[na,nb]}}
@@ -3794,7 +3880,7 @@ AFTER.push(()=>{try{const v=$('#views .view:last-child');if(!v||!S)return;if(vie
 addTabs('aura',Object.assign([['honours',()=>'Honours'+(S.awardsUnread?' ●':''),()=>honoursHTML()]],{base:'perception'}));
 
 /* ===================== bottle designs: made for a drink, and a neck collar ===================== */
-const FORK=()=>[...SPKEYS.filter(k=>!['wine','sparkling'].includes(k)),'wine','sparkling'];
+const FORK=()=>['wine','sparkling'];
 function dSorted(sp){return S.designs.slice().sort((a,b)=>((b.for||[]).includes(sp)?1:0)-((a.for||[]).includes(sp)?1:0))}
 const forTag=(D,sp)=>(D.for||[]).includes(sp)?' ✓':'';
 {const _et=edTools;edTools=function(){let h=_et();if(!ED||ED.kind!=='bottle'||ED.mode!=='shape')return h;const C=ED.C;C.for=C.for||[];const K=C.collar||{};
@@ -3963,7 +4049,7 @@ const wineFocus=f=>['wine','sparkling','wild','any','lux','coll'].includes(f);
 function focusFit(f,w){if(f==='wine')return w.style!=='sparkling';if(f==='sparkling')return w.style==='sparkling';if(f==='wild')return w.exp>=45;if(f==='lux')return w.tier>=4||w.price>=120;if(f==='coll')return w.tier>=4;return true}
 function myWines(f){return S.products.filter(P=>P.wine&&P.made>0&&P.pts).map(P=>({P,w:{style:P.wine.style==='sparkling'||P.spirit==='sparkling'?'sparkling':P.wine.style,exp:P.wine.exp||0,tier:P.woty?5:3,price:P.price}})).filter(o=>focusFit(f,o.w)).map(o=>[o.P,o.P.pts+(f==='wild'?(o.P.wine.coh-55)/5:0)+(P0=>P0.woty?3:0)(o.P)])}
 function magHead(M,it){const r=srng(hashS(M.id+it.name+S.month));const pk=a=>a[Math.floor(r()*a.length)];const H=it.house,R=it.reg?REG[it.reg].n:S.island,g=it.grape||'the grape';
- const B={grand:[`${H}: the quiet perfection`,`The ${R} that silenced the room`,`Twenty points of nerve`],classic:[`${R}'s new benchmark`,`Inside ${H}`,`How ${H} made ${it.name}`],science:[`${it.name}, measured`,`Why ${g} behaves this way at ${H}`,`The numbers behind ${H}`],lifestyle:[`A weekend at ${H}`,`Lunch, light and ${g}`,`The house on the hill`],zine:[`${H} broke the rules`,`Skin, dirt and nerve`,`Nobody asked for this. Everybody loved it.`],bubbles:[`${H}: patience in the dark`,`Five years on the lees`,`The art of the dosage`],collector:[`${it.name}: buy two`,`The bottle to cellar this year`,`Auction watch: ${H}`],gazette:[`Island maker turns heads`,`${H} wins the market`,`Spotted at the harbour`],weekly:[`Open this tonight: ${it.name}`,`Great value from ${R}`,`Our pick of the week`]};return pk(B[M.sty]||B.classic)}
+ const B={grand:[`${H}: the quiet perfection`,`The ${R} that silenced the room`,`Twenty points of nerve`],classic:[`${R}'s new benchmark`,`Inside ${H}`,`How ${H} made ${it.name}`],science:[`${it.name}, measured`,`Why ${g} behaves this way at ${H}`,`The numbers behind ${H}`],lifestyle:[`A weekend at ${H}`,`Lunch, light and ${g}`,`The house on the hill`],zine:[`${H} broke the rules`,`Skin, dirt and nerve`,`Nobody asked for this. Everybody loved it.`],bubbles:[`${H}: patience in the dark`,`Five years on the lees`,`The art of the dosage`],collector:[`${it.name}: buy two`,`The bottle to cellar this year`,`Auction watch: ${H}`],gazette:[`A new name turns heads`,`${H} wins the market`,`Spotted at the market`],weekly:[`Open this tonight: ${it.name}`,`Great value from ${R}`,`Our pick of the week`]};return pk(B[M.sty]||B.classic)}
 {const _pm=pressMonth;pressMonth=function(L){worldInit();const Pr=S.press;Pr.stand=Pr.stand||0;const y=vYear();const RW=vWines(y);
  for(const M of MAGS){if(!M.tier){continue}if((S.month%M.f)!==0)continue;const T=M.tier,no=Pr.issues.filter(i=>i.mag===M.id).length+1;const items=[];
   const mine=(wineFocus(M.focus)?myWines(M.focus):magPick(M)).sort((a,b)=>b[1]-a[1]);
@@ -4363,7 +4449,7 @@ honoursHTML=function(){trMigrate();S.awardsUnread=0;const T=(S.trophies||[]).sli
  let h=`<div class="card flat nogroup wotyhall"><div class="row" style="align-items:flex-start;gap:24px"><div>${wotySticker(yearOf(S.month),96)}</div><div class="sp"><div class="kick">Wine of the Year</div><div class="h2" style="margin:4px 0 6px">One wine in the world, each year.</div><p class="small mut" style="margin:0 0 10px">Every January the judges compare the best wine made anywhere that year. Beat the icons, and your bottle wears the gold sticker for ever: every magazine wants it, buyers queue, prices rise.</p>${ys.length?ys.map(y=>{const W=S.woty[y];return`<div class="kv"><span>Year ${y}</span><span>${W.src==='you'?'<span class="tag b">Yours</span> ':''}<b>${esc(W.name)}</b> <span class="mut small">${esc(W.house||'')}${W.pts?' · '+W.pts:''}</span></span></div>`}).join(''):'<div class="small mut">The first is named in January of Year 2.</div>'}
  ${stick.length?`<div class="troom" style="margin-top:12px">${stick.map(P=>`<div class="tcard"><div class="stkb">${withSticker(bottleThumb(designById(P.design)||P.dsnap,P.liq),P)}</div><div class="tcn"><b>${esc(P.name)}</b><span>Year ${P.woty}</span></div></div>`).join('')}</div>`:''}</div></div></div>`;
  h+=houseRepHTML();
- h+=`<div class="card flat nogroup"><div class="kick">The trophy room</div><div class="h3" style="margin:4px 0">${T.length} ${T.length===1?'trophy':'trophies'}</div><p class="small mut" style="margin:0 0 10px">Each category of the year gives a trophy: red, white, sparkling, rosé and orange, sweet, the most daring wine, aged releases, value, design, gift boxes, cocktails, winemaker and house of the year, and the five great trophies (${TROPHY.map(t=>esc(t.n)).join(', ')}). Each one has to beat the best of its kind in the world.</p>${T.length?`<div class="troom">${T.map(trophyCard).join('')}</div>`:'<div class="empty">No trophies yet.</div>'}</div>`;
+ h+=`<div class="card flat nogroup"><div class="kick">The trophy room</div><div class="h3" style="margin:4px 0">${T.length} ${T.length===1?'trophy':'trophies'}</div><p class="small mut" style="margin:0 0 10px">Each category of the year gives a trophy: red, white, sparkling, rosé and orange, sweet, the most daring wine, aged releases, value, design, gift boxes, winemaker and house of the year, and the five great trophies (${TROPHY.map(t=>esc(t.n)).join(', ')}). Each one has to beat the best of its kind in the world.</p>${T.length?`<div class="troom">${T.map(trophyCard).join('')}</div>`:'<div class="empty">No trophies yet.</div>'}</div>`;
  h+=`<div class="sec"><h2 class="h2">The ceremonies</h2><span class="kick">next: January of Year ${yearOf(S.month)+1}</span></div>`;
  h+=yrs.length?yrs.map(y=>`<div class="card flat"><div class="kick" style="margin-bottom:8px">Year ${y}</div>${S.awardsY[y].map(x=>`<div class="kv"><span>${esc(x.k==='woty'?'Wine of the Year (sticker)':trophyName(x.k))}</span><span>${x.win?`<span class="tag b">Won</span> ${esc(x.who)}`:`<span class="mut">${esc(x.who)}</span>${x.sc?` <span class="small mut">· yours ${x.sc}, needed ${x.thr}</span>`:''}`}</span></div>`).join('')}</div>`).join(''):`<div class="empty">The first ceremony is in January of Year 2.</div>`;
  h+=`<div class="sec"><h2 class="h2">Aroma atlas</h2></div>`+atlasHTML();return h};
@@ -4716,9 +4802,9 @@ const CORD=['cave','vault','galleries','grand'];
 const heldBottles=()=>S.products.filter(P=>P.hold).reduce((a,P)=>a+P.stock,0);
 {const _wj=wineJudge;wineJudge=function(c,p,cap){const J=_wj(c,p,cap);const ph=p.phase&&p.phase.k;if(S&&S.vd&&(ph==='peak'||ph==='mature')&&(p._A||0)>(c.months||0)+6){const b=CELLARS[S.vd.cellar||'cave'].bonus;if(b){J.total=clamp(J.total+b*2,0,100);J.pts=Math.round(50+J.total/2);J.word=ptsWord(J.pts)}}return J}}
 ACT.vcellar=d=>{const C=CELLARS[d.v];if(S.money<C.cost){toast('Not enough money','bad');return}S.money-=C.cost;S.vd.cellar=d.v;blip('big');chron(`${C.n} built`,'vc'+d.v);toast(`${C.n}: room for ${fmtN(C.cap)} bottles.`,'gold');refresh()};
-{const _ph=ACT.phold;ACT.phold=d=>{const P=S.products.find(x=>x.id===d.v);if(P&&!P.hold){const cap=CELLARS[S.vd.cellar||'cave'].cap;if(heldBottles()+P.stock>cap){toast(`The cellar holds ${fmtN(cap)} bottles. Build a bigger cellar in the Winery.`,'bad');return}}_ph(d)}}
+{const _ph=ACT.phold;ACT.phold=d=>{const P=S.products.find(x=>x.id===d.v);if(P&&!P.hold){const cap=CELLARS[S.vd.cellar||'cave'].cap+(S.vd.bins||0);if(heldBottles()+P.stock>cap){toast(`The cellar holds ${fmtN(cap)} bottles. Build a bigger cellar in the Winery.`,'bad');return}}_ph(d)}}
 /* the tasting room is the domaine's cellar door */
-ACT.vtasting=()=>{if(S.money<45000){toast('Not enough money','bad');return}S.money-=45000;S.vd.tasting=1;S.floor.items.push({m:'cellardoor',x:0,y:0,id:uid('M')});blip('big');chron('The tasting room opens','vtast');toast('The tasting room is open: visitors buy at the door, and pairing dinners can begin.','gold');refresh()};
+ACT.vtasting=()=>{if(S.money<45000){toast('Not enough money','bad');return}S.money-=45000;S.vd.tasting=1;(()=>{const sp=findSpot('cellardoor')||{x:0,y:0,rot:0};S.floor.items.push({m:'cellardoor',x:sp.x,y:sp.y,rot:sp.rot,lv:0,wear:0,id:uid('M')})})();blip('big');chron('The tasting room opens','vtast');toast('The tasting room is open: visitors buy at the door, and pairing dinners can begin.','gold');refresh()};
 
 /* ===================== en primeur: selling wine still in the barrel ===================== */
 function primeurOffer(l){const pts=l.J.pts;const bottles=Math.floor(l.L/.75);const H=houseRep().v;const n=Math.floor(bottles*clamp(.15+(pts-86)*.03+H/400,.05,.6));const price=Math.round(10*Math.exp((pts-80)/5.6)*(.7+H/250));return{n,price,ok:pts>=86&&n>=24}}
@@ -4729,7 +4815,7 @@ ACT.vprim=d=>{const l=S.wine.lots.find(x=>x.id===d.v);if(!l||l.primeur)return;co
 
 /* ===================== the month ===================== */
 {const _wm=wineMonth;wineMonth=function(L){const up=_wm(L);try{crewMonth(L);cellarMonth(L)}catch(e){console.warn(e)}return up}}
-{const _sa=startApp;startApp=function(){try{if(S){S.vd=S.vd||{home:'burgundy',tasting:0,cellar:'cave',crew:0,hand:0,care:{},primeur:[],v:1};vdApplyHome();if(S.vd.tasting&&!S.floor.items.some(i=>i.m==='cellardoor'))S.floor.items.push({m:'cellardoor',x:0,y:0,id:uid('M')})}}catch(e){console.warn(e)}_sa()}}
+{const _sa=startApp;startApp=function(){try{if(S){S.vd=S.vd||{home:'burgundy',tasting:0,cellar:'cave',crew:0,hand:0,care:{},primeur:[],v:1};vdApplyHome();if(S.vd.tasting&&!S.floor.items.some(i=>i.m==='cellardoor'))(()=>{const sp=findSpot('cellardoor')||{x:0,y:0,rot:0};S.floor.items.push({m:'cellardoor',x:sp.x,y:sp.y,rot:sp.rot,lv:0,wear:0,id:uid('M')})})()}}catch(e){console.warn(e)}_sa()}}
 
 /* ===================== the domaine page ===================== */
 function domaineHTML(){wInit();const y=yearOf(S.month),mo=(S.month-1)%12+1;const T=vdTasksNow();const care=vdCare(y);const H=HOME[vdHome()];const B=barrelLots();const C=CELLARS[S.vd.cellar||'cave'];const held=heldBottles();
@@ -5240,6 +5326,570 @@ function chaiHTML(){wInit();const W=S.wine;const spark=W.lots.filter(l=>l.cuv.st
 addTabs('winery',Object.assign([['chai','Le chai',()=>chaiHTML()]],{base:'cellar'}));
 /* the new Vignoble takes the place of the old Vineyards tab */
 {const _w=SCREENS.winery;SCREENS.winery=()=>{if(tabs.winery==='vineyards')tabs.winery='vignoble';let h=_w();return h.replace(/<button class="[^"]*" data-act="tab" data-k="winery" data-v="vineyards">[^<]*<\/button>/,'')}}
+
+/* ===================================================================
+   VENDANGE III · wine only
+   Every trace of the spirits game this engine came from is replaced by wine:
+   cities, venues, hotels, patrons, events, seals, specialists, names, post kinds,
+   bottle shapes, glass and closures. Nothing here distils, nothing is an island.
+   =================================================================== */
+const WROLES=['oeno','cave','cellar','blender','ambassador'];
+/* ---------- the specialists ---------- */
+Object.assign(ROLES.cellar,{n:'Maître de chai',d:'Runs the barrels and the cellar. Finer, faster élevage, fewer losses to the angels.',ic:'▥'});
+Object.assign(ROLES.blender,{n:'Maître d\'assemblage',d:'Builds the blends. Grapes and lots that clash, clash less.',ic:'◐'});
+Object.assign(ROLES.ambassador,{n:'Brand ambassador',d:'Opens doors in restaurants and clubs. Posts reach further.',ic:'✦'});
+delete ROLES.distiller;delete ROLES.botanist;
+{const _gc=genCand;genCand=function(){let c;for(let i=0;i<30;i++){c=_gc();if(WROLES.includes(c.role))break}if(!WROLES.includes(c.role))c.role=pick(WROLES);return c}}
+Object.assign(SIG_ADJ,{sweet:['Honeyed','Candied','Late-picked'],floral:['Blossom','Petal','Vine-flower'],citrus:['Zested','Bright','Chalk-cut'],herbal:['Green','Garrigue','Field'],spice:['Spiced','Peppered','Clove'],smoke:['Smoked','Flinty','Toasted'],oak:['Barrel','Cedar','Old-wood'],earth:['Clay','Limestone','Schist'],salt:['Salted','Saline','Oyster-shell']});
+Object.assign(SIG_NOUN,{sweet:['Honey','Brioche','Toffee'],fruit:['Cherry','Apricot','Plum','Quince'],floral:['Violet','Acacia','Jasmine'],citrus:['Lemon','Grapefruit','Bergamot'],herbal:['Thyme','Fennel','Mint']});
+/* ---------- the world you sell into ---------- */
+Object.assign(CITIES.home,{n:'The village',taste:{fruit:1,earth:1,oak:1}});
+const CITYW={miami:['Lyon',{fruit:1.3,earth:1.2,spice:1}],nyc:['New York',{oak:1.3,fruit:1.2,spice:1.1}],london:['London',{citrus:1.2,earth:1.2,oak:1.1}],cdmx:['Brussels',{oak:1.2,earth:1.2,sweet:1}],paris:['Paris',{floral:1.3,earth:1.2,citrus:1.1}],tokyo:['Tokyo',{citrus:1.4,floral:1.3,salt:1.2}],ibiza:['Saint-Tropez',{fruit:1.3,citrus:1.3,floral:1}],singapore:['Hong Kong',{oak:1.4,fruit:1.2,sweet:1.1}],sydney:['Copenhagen',{citrus:1.3,salt:1.3,herbal:1.1}],dubai:['Dubai',{oak:1.3,sweet:1.3,spice:1.1}]};
+for(const [k,[n,t]] of Object.entries(CITYW))if(CITIES[k])Object.assign(CITIES[k],{n,taste:t});
+const VENW={shack:['Le Bistrot du Coin','Village bistro'],harbour:['Hôtel de la Poste','Country hotel'],moon:['La Table du Vigneron','Starred restaurant'],
+ coral:['Le Comptoir','Wine bar'],mango:['Les Halles Paul Bocuse','Market counter'],pelican:['La Mère Brazier','Michelin restaurant'],bowery:['The Ten Bells','Natural wine bar'],halcyon:['The Palace Grill','Grand hotel'],
+ juniper:['The Sampler','Wine shop & bar'],velvet:['Clos Mayfair','Members club'],cantina:['Le Chant des Vignes','Wine bar'],pulque:['Comme Chez Soi','Michelin restaurant'],
+ rivegauche:['Le Bar du Lutetia','Hotel bar'],coupole:['La Tour Rouge','Michelin restaurant'],ginza:['Ginza Cave','Wine bar'],tide:['Sora Grill','Hotel sky restaurant'],
+ sunset:['Le Club 55','Beach club'],villa:['Les Caves du Roy','Champagne club'],raffles:['The Cellar Club','Wine club'],marina:['Sky Terrace 88','Sky bar'],bondi:['Ved Stranden','Wine bar'],opera:['Noma Lab','Restaurant'],burj:['Atrium 101','Luxury lounge'],palm:['Le Yacht Privé','Private club']};
+for(const V of VENUES){const w=VENW[V.id];if(w){V.n=w[0];V.kind=w[1]}}
+const RESW={tulum:['Domaine des Étangs','Charente'],lagoon:['Les Sources de Caudalie','Bordeaux'],mykonos:['Hôtel Belles Rives','Juan-les-Pins'],bali:['Château de la Messardière','Saint-Tropez'],amalfi:['Le Grand-Hôtel du Cap','Saint-Jean-Cap-Ferrat'],seychelles:['La Bastide de Gordes','Luberon'],bora:['Royal Champagne','Champillon'],cap:['Hôtel du Cap Ondine','Antibes'],kyoto:['Hanare Ryokan','Kyoto'],stbarths:['Le Bristol','Paris'],courchevel:['Lodge 1850','Courchevel'],dubai:['Al Majlis Palace','Dubai']};
+for(const R of RESORTS){const w=RESW[R.id];if(w){R.n=w[0];R.place=w[1]}}
+Object.assign(RDEALS.pour,{n:'On the list',d:'Your wine on every wine list in the hotel, by the glass and the bottle.'});Object.assign(RDEALS.minibar,{n:'Welcome bottle',d:'A bottle waiting in every suite. Fewer, at a higher price.'});Object.assign(RDEALS.private,{n:'Private cuvée',d:'A cuvée blended only for them. Their name next to yours on the label.'});
+Object.assign(SHOPSTYLES.rattan,{n:'Oak & zinc',d:'A Paris wine bar: zinc counter, chalkboard list, oak floor.'});Object.assign(SHOPSTYLES.seaglass,{n:'Limestone & linen',d:'Pale stone, linen, daylight, bottles laid flat.'});Object.assign(SHOPSTYLES.night,{n:'Cave voûtée',d:'A vaulted cellar under the street. Candles and a long table.'});
+Object.assign(SEGS.tourist,{n:'Wine tourists',d:'Something real to take home from the cellar door.'});Object.assign(SEGS.party,{n:'Party crowd',d:'Bubbles, rosé, a great-looking bottle.'});
+Object.assign(TRIBES.botan||{},{n:'Herb & garrigue'});Object.assign(TRIBES.sea||{},{n:'Salt & mineral'});Object.assign(TRIBES.smoke||{},{n:'Flint & smoke'});Object.assign(TRIBES.fresh||{},{n:'Crisp & fresh'});
+Object.assign(POSTK.process,{n:'In the cellar',d:'Barrels, candles and hands.'});Object.assign(POSTK.cocktail,{n:'At the table',d:'Your wine with a dish.'});Object.assign(POSTK.island,{n:'In the vines',d:'Rows, mist, the light at harvest.'});
+COMMENTS.pos.splice(0,COMMENTS.pos.length,'that bottle 😍','need this in my cellar','where can I buy?','the label is art','dream job','saving for my birthday','those vineyards!','the colour!!','tasted it in Lyon, unreal','obsessed with this domaine','this is design','santé from Lisbon 🥂','the cork pop is so satisfying');
+COMMENTS.crit.splice(0,COMMENTS.crit.length,'A quiet revolution in a bottle.','Proof that patience still pays.','One to watch.','Pure place in a glass.');
+CRITICS.splice(0,CRITICS.length,'La Revue du Vin','Le Verre','Décanté','Terroirs','Vinum');
+NAMES_A.splice(0,NAMES_A.length,'Clos','Côte','Vieilles','Pierre','Terre','Lune','Rive','Champ','Coteau','Combe','Mont','Haut','Petit','Grand','Vieux','Noble','Belle','Saint','Roche','Sable','Galet','Silex','Craie','Brume');
+NAMES_B.splice(0,NAMES_B.length,'Blanche','Rouge','des Fées','du Moulin','de Lune','Dorée','Sauvage','d\'Or','des Anges','du Puits','Rose','Secrète','Ancienne','du Matin','Fraîche','Profonde');
+MAG_TITLES.splice(0,MAG_TITLES.length,'The Harvest Issue','The Gold Issue','The Terroir Issue','The Design Issue','The Cellar Issue','The Collectors\' Issue','The Summer Issue','The Barrel Issue','The Glass Issue','The Heritage Issue','The Bubbles Issue','The Bloom Issue');
+/* patrons and events you can sponsor: the wine world */
+const PATW={hopper:['@vignesetroutes','Travel creator','Thirty countries of vineyards. Takes a good photo.'],kovac:['Ines Kovač','Racing cyclist','Won a mountain stage of the Tour through your valley.'],mahoe:['Kai Mahoe','Alpine skier','Downhill gold, then lunch in Courchevel.'],sable:['DJ Sable','Club DJ','Closes every summer in Saint-Tropez. Your bottle in the booth.'],
+ okoye:['Dr Ama Okoye','Soil scientist','Counts the life in your soils and writes about it.'],ortiz:['Rafa Ortiz','World\'s best sommelier','His wine lists decide what the world drinks next year.'],marchetti:['Odile Marchetti','Painter','Her canvases hang in three national galleries. One label could be hers.'],vidal:['Margaux Vidal','Offshore sailor','Solo around the world. Twice. A bottle on board.'],
+ tan:['Chef Aiko Tan','Three-star chef','Pairs your wine with her tasting menu.'],reyes:['Tomás Reyes','Polo captain','Old money, new trophies.'],lua:['LÚA','Pop star','Four billion streams. A toast in every video.'],laurent:['Bea Laurent','Supermodel','The face of every fashion week.']};
+for(const P of PATRONS){const w=PATW[P.id];if(w){P.n=w[0];P.r=w[1];P.d=w[2]}}
+const EVSPW={reefev:['Hedges and bees','Biodiversity','Plant two kilometres of hedges and a hundred hives between your vines.'],regatta:['Les Voiles de Saint-Tropez','Sailing regatta','Fifty classic yachts, one finish line, your bottle on the podium.'],film:['Festival du Film','Film festival','Red carpet on the Croisette. Your wine at the after-party.'],polo:['Polo de Chantilly','Polo tournament','The season\'s most exclusive afternoon.'],biennale:['Art Biennale','Art fair','A pavilion designed around your bottle.']};
+for(const E of EVENTS_SP){const w=EVSPW[E.id];if(w){E.n=w[0];E.r=w[1];E.d=w[2]}}
+/* ---------- seals: what a wine label can truthfully say ---------- */
+const SEALW={origin:['Appellation Contrôlée','AOC','crest','Grown, made and bottled in your appellation. Apply after two years, once your house is known.'],estate:['Mis en bouteille au domaine','Estate bottled','leaf','Every grape grown on your own vines, every bottle filled at the domaine.'],small:['Petite production','Small lot','drop','The wine came from a lot of 1,500 litres or less.'],
+ cask:['Vieilles Vignes','Old vines','leaf','From vines at least 35 years old.'],reef:['Élevé en cave voûtée','Vault aged','crest','Aged in your brick vault or chalk crayère.'],hand:['Mise à la main','Hand bottled','seal','Filled and corked by hand.'],organic:['Agriculture Biologique','Organic','leaf','Three years without synthetic sprays, then an annual audit.'],
+ carbon:['Biodynamie','Biodynamic','star','Farmed by the lunar calendar with preparations and composts. Needs organic first.'],master:['Signé du chef de cave','Signed','star','A chef de cave or oenologist of skill 80 or more signed off this wine.'],limited:['Cuvée numérotée','No.','diamond','A limited edition, every bottle numbered.'],gold:['Médaille d\'Or','Awarded','seal','This wine won gold or better.'],served:['Servi au Palace','Palace','crown','Poured as a private cuvée at a grand hotel.']};
+for(const [k,[n,sub,ic,d]] of Object.entries(SEALW))if(SEALS[k])Object.assign(SEALS[k],{n,sub,ic,d});
+{const _so=sealOK;sealOK=function(P,k){if(!S||!S.vd)return _so(P,k);const f=P.f||{};switch(k){case'origin':return !!S.seals.origin&&!!f.estate;case'cask':return !!f.old;case'reef':return !!f.vault;case'carbon':return !!S.seals.carbon&&!!S.seals.organic&&!!f.estate;case'organic':return !!S.seals.organic&&!!f.estate;case'master':return S.team.some(t=>['oeno','cave'].includes(t.role)&&t.skill>=80);default:return _so(P,k)}}}
+{const _sa=sealAvail;sealAvail=function(k){if(k==='carbon')return !!S.seals.carbon;return _sa(k)}}
+ACT.applybio=()=>{if(!S.seals.organic){toast('Organic comes first','bad');return}if(S.money<18000){toast('The certification costs $18K','bad');return}S.money-=18000;S.seals.carbon=1;chron('Certified biodynamic','bio');blip('big');toast('Certified biodynamic','gold');refresh()};
+/* ---------- events: weather, people and the trade ---------- */
+const plotsHit=(x,msg)=>{const P=S.wine.plots;if(!P.length)return msg;for(const p of P)p.health=clamp((p.health||1)-x*(.5+Math.random()*.5),.25,1);return msg};
+const WEVENTS=[
+ {id:'storm',w:m=>[6,7,8].includes((m-1)%12+1)?2.4:0,t:'Hail clouds over the hills',d:'The radar is black over the next valley. Hail can strip a vineyard in ten minutes.',o:[['Pull the hail nets ($9,000)',()=>{if(S.money<9000)return plotsHit(.3,'Not enough money for the nets. The hail came: the vines are bruised.');S.money-=9000;return'The hail hammered the nets and the grapes underneath came through untouched.'}],['Take the risk',()=>Math.random()<.5?'The storm turned north. Not a stone fell on your vines.':plotsHit(.32,'Hail for eight minutes. Leaves shredded, bunches split. This vintage will be smaller.')]]},
+ {id:'frost',w:m=>[4,5].includes((m-1)%12+1)?2.6:0,t:'Frost tonight',d:'Minus four at dawn, just as the buds open. Every grower in the valley is out with candles.',o:[['Light the candles ($6,000)',()=>{if(S.money<6000)return plotsHit(.35,'Not enough candles. The frost burned the young shoots.');S.money-=6000;S.followers+=600;return'Ten thousand candles in the rows. The photos went round the world and the buds survived.'}],['Hire a helicopter ($14,000)',()=>{if(S.money<14000)return plotsHit(.35,'No money for the helicopter. The frost burned the young shoots.');S.money-=14000;return'It stirred the warm air down onto the vines all night. Not a bud lost.'}],['Hope for wind',()=>Math.random()<.35?'The wind came at four in the morning. You were lucky.':plotsHit(.4,'Black buds at sunrise. Half the crop is gone.')]]},
+ {id:'cruise',w:()=>hasM('cellardoor')||hasM('tastingbar')?1.4:.3,t:'A coach of wine lovers',d:'A wine club from Brussels, forty people, one afternoon. Their guide wants to bring them to your cellar.',o:[['Open the doors',()=>{S.mods.visitors=3;S.followers+=300;return'The cellar door is packed all month.'}],['Stay quiet',()=>'You keep the cellar to yourselves.']]},
+ {id:'harvest',w:m=>[9,10].includes((m-1)%12+1)?1.2:.2,t:'A television crew',d:'A food programme wants to film the vendange at your domaine for the evening news.',o:[['Let them film',()=>{const g=Math.round(800+S.followers*.08);S.followers+=g;if(S.vd)visAdd(2.5,'On television');return`+${fmtN(g)} followers. People recognise your label now.`}],['Not this year',()=>'The pickers are relieved.']]},
+ {id:'celeb',w:()=>S.products.length?1:0,t:'Spotted',d:'A film star was photographed at a Paris dinner with one of your bottles. The picture is everywhere.',o:[['Repost it',()=>{const g=Math.round(400+S.followers*.15);S.followers+=g;addHeat(25);return`+${fmtN(g)} followers overnight.`}],['Say nothing, stay mysterious',()=>{S.prestige+=12;return'The mystery only makes people want it more.'}]]},
+ {id:'fake',w:()=>S.products.some(p=>p.pts>=92)?.8:0,t:'Counterfeits',d:'Fake bottles of your best wine are turning up at an auction in Hong Kong. The labels are almost right.',o:[['Add a seal and a code to every bottle ($8,000)',()=>{if(S.money<8000)return'Not enough money. The fakes keep coming.';S.money-=8000;S.prestige+=20;return'Collectors trust your bottles again, and fakes are now worth stealing: a strange compliment.'}],['Ignore it',()=>{S.prestige=Math.max(0,S.prestige-25);return'A collector posts a fake with your name on it. It hurts.'}]]},
+ {id:'collector',w:()=>S.wine.lots.some(l=>l.stage==='elevage'&&l.L>=450)?1:0,t:'A négociant knocks',d:'A négociant from Beaune tastes from your barrels and offers to buy two of them as they are.',o:[['Sell two barrels',()=>{const l=S.wine.lots.filter(l=>l.stage==='elevage'&&l.L>=450).sort((a,b)=>b.J.pts-a.J.pts)[0];if(!l)return'He leaves with nothing.';l.L-=450;const p=Math.round(450*clamp(4+(l.J.pts-80)*1.4,3,60));S.money+=p;return`${fmtN(450)} L of ${l.name} sold in barrel for ${fmt$(p)}.`}],['Keep every drop',()=>'He leaves his card on the barrel.']]},
+ {id:'festival',w:m=>[1,9].includes((m-1)%12+1)?1.6:.4,t:'The Saint-Vincent',d:'The village celebrates the patron saint of winemakers: a procession, a brass band, every cellar open.',o:[['Open your cellar ($3,000)',()=>{if(S.money<3000)return'Not enough money for a stand.';S.money-=3000;const P=S.products.filter(p=>p.stock>0).sort((a,b)=>b.pts-a.pts)[0];let msg='';if(P){const n=Math.min(P.stock,120);P.stock-=n;P.sold=(P.sold||0)+n;const inc=Math.round(n*P.price*.9);S.money+=inc;msg=` ${n} bottles of ${P.name} sold, ${fmt$(inc)}.`}S.followers+=500;if(S.vd)visAdd(1.5,'The Saint-Vincent');return'A queue down the street all day.'+msg}],['Stay home',()=>'You hear the band from the cellar.']]},
+ {id:'customs',w:()=>S.shops&&S.shops.length?1:0,t:'Held at customs',d:'A pallet for your boutiques is stuck at the border over paperwork.',o:[['Pay a broker ($2,500)',()=>{if(S.money<2500)return'Not enough money. The pallet waits.';S.money-=2500;return'The broker sorts it in a day.'}],['Wait it out',()=>{S.mods.shopsSlow=1;return'Your boutiques run thin this month.'}]]},
+ {id:'cork',w:()=>S.products.length?.7:0,t:'A cork that smells of cellar',d:'Three customers this week sent back bottles that smell of wet cardboard: cork taint.',o:[['Recall the batch and change supplier ($5,000)',()=>{if(S.money<5000)return'Not enough money. The complaints keep coming.';S.money-=5000;S.prestige+=8;return'Honest and fast. The trade notices.'}],['Hope it was a few bottles',()=>{const P=S.products.filter(p=>p.pts).sort(()=>Math.random()-.5)[0];if(P){P.pts=Math.max(60,P.pts-1);return`A critic opens a corked bottle of ${P.name}. One point lost in the guide.`}return'Nothing more came of it.'}]]},
+ {id:'glass',w:()=>S.wine.lots.some(l=>l.stage==='ready'||l.stage==='elevage')?.6:0,t:'No bottles in France',d:'The glassworks are on strike. Every winery is fighting over the last pallets of bottles.',o:[['Pay double for a pallet ($6,000)',()=>{if(S.money<6000){S.vd.noBottle=S.month;return'Not enough money. No bottling this month.'}S.money-=6000;return'You have your bottles.'}],['Wait',()=>{S.vd.noBottle=S.month;return'No bottling this month.'}]]},
+ {id:'heat',w:m=>[7,8].includes((m-1)%12+1)?1.8:0,t:'A heatwave',d:'Forty degrees for a week. Sugar is racing, acid is falling.',o:[['Shade cloth and leaf cover ($5,000)',()=>{if(S.money<5000)return'Not enough money. The grapes ripen fast.';S.money-=5000;return'The bunches stayed in the shade. Freshness kept.'}],['Pick earlier this year',()=>{for(const p of S.wine.plots)if(p.hd)p.hd=Math.max(215,p.hd-6);return'Every plot\'s picking day moved a week earlier.'}],['Let them ripen',()=>{S.vd.hot=yearOf(S.month);return'Riper, richer, higher alcohol this year.'}]]},
+ {id:'pricewar',w:()=>S.products.length>1?.6:0,t:'A big house cuts its prices',d:'A famous house drops its entry wine by a third. Shops call you about yours.',o:[['Match them on your cheapest wine',()=>{const P=S.products.filter(p=>p.stock>0).sort((a,b)=>a.price-b.price)[0];if(!P)return'Nothing to match.';P.price=Math.max(4,Math.round(P.price*.85));return`${P.name} now sells at ${fmt$(P.price)}.`}],['Hold your price',()=>{S.prestige+=6;return'Your buyers stay. Some respect you more for it.'}]]},
+ {id:'critic',w:()=>S.wine.lots.length?.7:0,t:'A famous critic asks to visit',d:'She is touring the region and has heard about your cellar. One hour, barrel samples, no promises.',o:[['Open the barrels for her ($1,500)',()=>{S.money-=1500;const l=S.wine.lots.slice().sort((a,b)=>b.J.pts-a.J.pts)[0];if(l&&l.J.pts>=88){if(S.vd)visAdd(4,'A critic\'s visit');S.prestige+=30;return`She loved ${l.name} from the barrel and wrote about it the next day.`}if(S.vd)visAdd(1,'A critic\'s visit');return'Polite, careful notes. Nothing written yet.'}],['Not ready yet',()=>'You will invite her when the wine is ready.']]},
+ {id:'neighbour',w:()=>S.money>150000?.5:0,t:'Your neighbour retires',d:'Old Monsieur Perrin is hanging up his secateurs. He would rather sell his best plot to you than to a big house.',o:[['Hear his offer',()=>{const y=yearOf(S.month);const o=landOffers();const H=HOME[vdHome()];const terr=H.terr[0];o.push({id:uid('L'),name:'Clos Perrin',terr,ha:.8,prem:true,price:Math.round(.8*(LANDBASE[vdHome()]||80000)*1.2/500)*500,old:540});return'Clos Perrin is on your Vignoble page: old vines, a fair price.'}],['Wish him well',()=>'He goes to live with his daughter in Dijon.']]}];
+for(const E of WEVENTS){const i=EVENTS.findIndex(x=>x.id===E.id);if(i>=0)EVENTS[i]=E;else EVENTS.push(E)}
+{const _bw=bottleWine;bottleWine=function(id,o){if(S.vd&&S.vd.noBottle===S.month)return{ok:false,why:'No bottles to be had this month: the glassworks are on strike'};return _bw(id,o)}}
+/* ---------- bottles: only wine shapes ---------- */
+Object.assign(SHAPES,{
+ classic:{n:'Bourgogne',pts:[[22,13],[34,13],[92,14],[160,42],[220,58],[400,58],[410,54]]},
+ rhone:{n:'Rhône écusson',pts:[[22,14],[34,14],[96,14],[166,46],[214,60],[400,60],[410,56]]},
+ provence:{n:'Provence quille',pts:[[22,12],[34,12],[88,13],[150,34],[230,42],[330,64],[410,52]]},
+ jura:{n:'Jura clavelin',pts:[[22,13],[34,13],[118,13],[186,58],[232,72],[400,72],[410,66]]},
+ bocks:{n:'Bocksbeutel',pts:[[22,12],[34,12],[112,13],[172,56],[282,92],[372,80],[408,44]]},
+ tokaji:{n:'Tokaji',pts:[[22,10],[34,10],[150,10],[200,32],[232,40],[400,40],[410,37]]},
+ chianti:{n:'Chianti fiasco',pts:[[22,12],[34,12],[170,13],[232,58],[318,88],[382,80],[408,40]]},
+ magnum:{n:'Magnum',pts:[[22,15],[34,15],[104,15],[138,50],[164,72],[400,72],[410,68]]},
+ prestige:{n:'Prestige cuvée',pts:[[22,14],[34,14],[86,15],[176,46],[270,68],[400,68],[410,62]]},
+ icewine:{n:'Ice wine slim',pts:[[22,9],[34,9],[130,9],[196,26],[240,32],[400,32],[410,30]]},
+ half:{n:'Demi-bouteille',pts:[[22,12],[34,12],[150,12],[178,34],[198,46],[400,46],[410,43]]},
+ onion:{n:'Antique onion',pts:[[22,13],[34,13],[108,15],[182,40],[300,86],[380,92],[408,70]]},
+ hock:{n:'Mosel hock',pts:[[22,11],[34,11],[120,11],[220,30],[260,40],[400,40],[410,38]]},
+ clos:{n:'Heavy Bordeaux',pts:[[22,14],[34,14],[118,14],[146,44],[164,62],[400,62],[410,58]]}});
+for(const k of ['apothecary','flask','gourd','tall','squat','column','teardrop','bell','pebble','obelisk','hourglass','perfume','sake'])delete SHAPES[k];
+if(SHAPES.decanter)SHAPES.decanter.n='Carafe à décanter';if(SHAPES.amphora)SHAPES.amphora.n='Amphore';if(SHAPES.carafe)SHAPES.carafe.n='Pichet';if(SHAPES.flute)SHAPES.flute.n='Flûte';
+for(const k of ['sea','cobalt','milk','jade','ink','aqua','quartz'])delete GLASS[k];
+const GLN={clear:'Flint (clear)',amber:'Rhine amber',smoke:'Dark smoke',rose:'Rosé pink',black:'Black',emerald:'Emerald',crystal:'Crystal',ruby:'Ruby',gold:'Gold tint',leaf:'Feuille morte',antique:'Antique green',champ:'Champagne green',blush:'Provence blush',honey:'Sauternes gold',frostw:'Frosted'};
+for(const [k,n] of Object.entries(GLN))if(GLASS[k])GLASS[k].n=n;
+
+SEALS.limited&&(SEALS.limited.d='A limited edition, every bottle numbered. Only special editions may wear it.');
+{const _vh=visitorsHTML;visitorsHTML=function(){return _vh().replace('Island visitors walk up the hill to see the stills.','Wine lovers drive up from the village to see the cellar.').replace('Décor on your floor brings more people.','Visitor pieces on the chai floor bring more people.').replace('Build a cellar door, a tasting bar or a lounge on your floor to run tours.','Put a cellar door, a tasting bar or armchairs on the chai floor to run tours.')}}
+
+/* the spirits magazine and the spirits prizes are gone: Vendange has its own press and award houses */
+magMonth=function(){};awardsMonth=function(){};
+MAG_LINES.splice(0,MAG_LINES.length,'The new French elegance','Why sommeliers are drinking salt','{h}: the house everyone is whispering about','Inside the world\'s most expensive bottle','Twelve bottles worth the trip','Is your Champagne worth it?','The return of old vines','Orange wine, after dark','The art of the label','Burgundy\'s green revolution','Old vintages, explained','Where the sommeliers drink','The quiet power of design','Amphora wines: gimmick or genius?');
+newTrend=function(L){const n=NOTES.slice().sort(()=>Math.random()-.5).slice(0,2);const sp=S.wine&&S.wine.lic.sparkling&&Math.random()<.35?'sparkling':'wine';S.trend={notes:n,spirit:sp,until:S.month+4};if(L)L.lines.push(`New at the wine bars: ${NOTE_META[n[0]].n.toLowerCase()} and ${NOTE_META[n[1]].n.toLowerCase()} wines${sp==='sparkling'?', and bubbles are having a moment':''}.`)};
+for(const k of ['spirit','bar']){const i=AWD.findIndex(a=>a.k===k);if(i>=0)AWD.splice(i,1)}
+
+/* ===================================================================
+   VENDANGE III · Le chai: the cellar floor
+   Buy every piece of the winery and place it on the floor: presses, tanks,
+   eggs, amphorae, every kind of barrel, riddling racks, disgorging, bottling,
+   brick vaults and chalk crayères. What stands on the floor is what the winery has.
+   =================================================================== */
+const WTYPE_N={reception:'Reception',press:'Presses',cuve:'Vats & tanks',wood:'Barrels',sparkle:'Bubbles',bottle:'Bottling',cellar:'Cellars',lab:'Lab & care',decor:'Visitors'};
+const WTYPES=Object.keys(WTYPE_N);
+/* new vessels: each one changes the wine its own way */
+Object.assign(VESSEL,{
+ cuvebeton:{n:'Concrete vat',L:4000,cost:14000,d:'A square concrete vat. Cool, neutral, a little grip.',v:{earth:.2},ox:.15,tex:.9},
+ tronc:{n:'Open oak vat',L:3500,cost:16000,d:'A truncated-cone oak vat for whole bunches and gentle extraction.',v:{oak:.3,spice:.1},ox:.35,tex:.7,tan:.2},
+ qvevri:{n:'Buried qvevri',L:1200,cost:9000,d:'A Georgian clay jar sunk in the floor. Skin contact for months, earth and tannin.',v:{earth:1.4},ox:.25,tex:.9,tan:.8},
+ demijohn:{n:'Glass demijohns',L:54,cost:75,d:'Clear glass. Nothing in, nothing out: pure and reductive.',v:{},ox:.05,tex:.2},
+ gres:{n:'Stoneware jar',L:600,cost:7000,d:'Grès from Burgundy. No taste, a faint salinity, very little air.',v:{salt:.3},ox:.1,tex:.6},
+ puncheon:{n:'Puncheon 500 L',L:500,cost:2100,d:'A big barrel: slower oak, more air than steel, less than a barrique.',v:{oak:.6,spice:.2},ox:.45,tex:.6,tan:.3},
+ demimuid:{n:'Demi-muid 600 L',L:600,cost:2600,d:'The Rhône\'s favourite: gentle wood, round texture.',v:{oak:.4},ox:.4,tex:.7},
+ stock:{n:'Stockinger cask',L:2400,cost:19000,d:'Austrian oak, very tight grain. Barely any taste of wood, great precision.',v:{oak:.3},ox:.3,tex:.8},
+ hungarian:{n:'Hungarian oak',L:225,cost:950,d:'Zemplén oak: spice, roasted nuts, firm structure.',v:{oak:1.4,spice:1.2},ox:.6,tex:.5,tan:.5},
+ chestnut:{n:'Chestnut barrel',L:225,cost:750,d:'Old Italian wood: porous, tannic, a touch of earth and sweetness.',v:{oak:.8,earth:.4,sweet:.3},ox:.7,tex:.5,tan:.7},
+ cherry:{n:'Cherry wood',L:225,cost:900,d:'Rare and fruity: cherry, almond, a soft spice.',v:{fruit:.8,spice:.4,oak:.5},ox:.6,tex:.5}});
+for(const k of ['hungarian','chestnut','cherry','puncheon','demimuid','stock','tronc'])if(!OAKV.includes(k))OAKV.push(k);
+VESSEL.foudre.d='A great oval foudre. Slow, gentle oxygen, no wood flavour.';
+/* the machines (top-down plans). wn = what each one gives the winery */
+const WMACH=[
+ {id:'w_sorttable',n:'Hand sorting table',t:'reception',w:2,h:1,cost:9000,up:40,lk:'w:sort',wn:{eq:['sort',1]},d:'Six people, one table, every bunch checked. Fewer green berries and leaves in the wine.'},
+ {id:'w_vibe',n:'Vibrating table & destemmer',t:'reception',w:2,h:1,cost:22000,up:70,lk:'w:vibe',wn:{eq:['sort',1],destem:1},d:'Shakes out the debris, then gently strips the berries from the stems. Cleaner fruit, softer tannin.'},
+ {id:'w_optical',n:'Optical sorter',t:'reception',w:3,h:1,cost:48000,up:140,lk:'w:optical',wn:{eq:['sort',2]},d:'A camera fires air at every imperfect berry. Only perfect fruit reaches the press.'},
+ {id:'w_cold',n:'Cold room',t:'reception',w:2,h:2,cost:22000,up:120,lk:'w:coldroom',wn:{eq:['cold',1]},d:'Cold soaks, cool ferments, and frozen grapes for ice-style wine.'},
+ {id:'w_chiller',n:'Glycol chiller',t:'reception',w:1,h:1,cost:9000,up:60,lk:'w:chiller',wn:{chill:1},d:'Pipes cold glycol around the tanks. Aromatic whites and rosés stay fresh and precise.'},
+ {id:'w_basket',n:'Basket press',t:'press',w:1,h:1,cost:3000,up:10,lk:'w:basket',wn:{eq:['press',0],cap:3000},d:'Wooden slats and a screw. Slow, gentle, honest. About 3 tonnes a month.'},
+ {id:'w_hydro',n:'Hydraulic basket press',t:'press',w:1,h:1,cost:9000,up:30,lk:'w:hydro',wn:{eq:['press',0],cap:5500},d:'The old basket, pushed by a piston. Same gentleness, twice the grapes.'},
+ {id:'w_beam',n:'Antique beam press',t:'press',w:3,h:1,cost:15000,up:20,lk:'w:beam',appeal:7,wn:{eq:['press',0],cap:2500},d:'A long oak beam and a stone weight, three hundred years old. Slow, beautiful, visitors adore it.'},
+ {id:'w_pneu',n:'Pneumatic membrane press',t:'press',w:2,h:1,cost:28000,up:90,lk:'w:pneu',wn:{eq:['press',1],cap:12000},d:'A balloon presses the grapes against a drum. Clean juice, no bitterness, 12 tonnes a month.'},
+ {id:'w_coquard',n:'Champagne press',t:'press',w:2,h:2,cost:65000,up:160,lk:'w:coquard',wn:{eq:['press',2],cap:16000},d:'A wide, shallow traditional press. The finest first juice, the cuvée, for sparkling.'},
+ {id:'w_steel',n:'Steel tank 2,500 L',t:'cuve',w:1,h:1,cost:6000,up:20,lk:'w:steel',wn:{ves:['steel',1]},d:'Clean, cool, precise. Every wine ferments in steel first.'},
+ {id:'w_steelbig',n:'Steel tank 10,000 L',t:'cuve',w:2,h:2,cost:20000,up:60,lk:'w:steelbig',wn:{ves:['steel',4]},d:'A tall tank for big lots. Four small tanks\' worth in one.'},
+ {id:'w_egg',n:'Concrete egg',t:'cuve',w:1,h:1,cost:9000,up:25,lk:'w:egg',wn:{ves:['concrete',1]},d:'The egg keeps the lees moving by itself. Texture and quiet minerality.'},
+ {id:'w_cvat',n:'Concrete vat',t:'cuve',w:2,h:1,cost:14000,up:30,lk:'w:cvat',wn:{ves:['cuvebeton',1]},d:'A square concrete vat, 4,000 L. Cool, neutral, a little grip.'},
+ {id:'w_tronc',n:'Open oak vat',t:'cuve',w:2,h:2,cost:16000,up:35,lk:'w:tronc',appeal:2,wn:{ves:['tronc',1]},d:'A truncated-cone oak vat, 3,500 L, for whole bunches and long, gentle extraction.'},
+ {id:'w_amph',n:'Clay amphorae (pair)',t:'cuve',w:1,h:1,cost:12000,up:20,lk:'w:amph',appeal:2,wn:{ves:['amphora',2]},d:'Two terracotta amphorae, 800 L each. Earthy, tannic, ancient.'},
+ {id:'w_qvevri',n:'Buried qvevri',t:'cuve',w:1,h:1,cost:9000,up:15,lk:'w:qvevri',appeal:3,wn:{ves:['qvevri',1]},d:'A Georgian clay jar sunk in the floor, 1,200 L. Skin contact for months.'},
+ {id:'w_gres',n:'Stoneware jar',t:'cuve',w:1,h:1,cost:7000,up:15,lk:'w:gres',wn:{ves:['gres',1]},d:'Burgundian grès, 600 L. No taste, a faint salinity, very little air.'},
+ {id:'w_demi',n:'Demijohn rack',t:'cuve',w:1,h:1,cost:1500,up:5,lk:'w:demi',wn:{ves:['demijohn',20]},d:'Twenty glass demijohns, 54 L each: small, pure experiments.'},
+ {id:'w_rack_used',n:'Used French barriques (4)',t:'wood',w:1,h:2,cost:3600,up:12,lk:'w:barrels:#7a4a24',wn:{ves:['barrique',4]},d:'Older barrels: oxygen and texture without the taste of wood.'},
+ {id:'w_rack_new',n:'New French barriques (4)',t:'wood',w:1,h:2,cost:5200,up:14,lk:'w:barrels:#a8703c',wn:{ves:['newoak',4]},d:'Toast, vanilla, clove and structure. Use with care.'},
+ {id:'w_rack_am',n:'American oak barrels (4)',t:'wood',w:1,h:2,cost:2800,up:12,lk:'w:barrels:#b88a50',wn:{ves:['american',4]},d:'Coconut, vanilla and dill. Rioja\'s old friend.'},
+ {id:'w_rack_hu',n:'Hungarian oak barrels (4)',t:'wood',w:1,h:2,cost:3800,up:12,lk:'w:barrels:#8a5a30',wn:{ves:['hungarian',4]},d:'Zemplén oak: spice, roasted nuts, a firm frame.'},
+ {id:'w_rack_ac',n:'Acacia barrels (4)',t:'wood',w:1,h:2,cost:4800,up:12,lk:'w:barrels:#c9b06a',wn:{ves:['acacia',4]},d:'Pale wood. Honey and white flowers for aromatic whites.'},
+ {id:'w_rack_ch',n:'Chestnut barrels (4)',t:'wood',w:1,h:2,cost:3000,up:12,lk:'w:barrels:#6a3a20',wn:{ves:['chestnut',4]},d:'Porous old Italian wood: more air, more tannin, a hint of earth.'},
+ {id:'w_rack_ce',n:'Cherry wood barrels (4)',t:'wood',w:1,h:2,cost:3600,up:12,lk:'w:barrels:#9a3a2a',wn:{ves:['cherry',4]},d:'Rare and fruity: cherry, almond, soft spice.'},
+ {id:'w_punch',n:'Puncheons (2)',t:'wood',w:2,h:1,cost:4200,up:12,lk:'w:punch',wn:{ves:['puncheon',2]},d:'Two 500 L barrels. Slower oak, a gentler frame.'},
+ {id:'w_muid',n:'Demi-muids (2)',t:'wood',w:2,h:1,cost:5200,up:14,lk:'w:muid',wn:{ves:['demimuid',2]},d:'Two 600 L casks: round texture, little wood taste.'},
+ {id:'w_stock',n:'Stockinger cask',t:'wood',w:2,h:2,cost:19000,up:30,lk:'w:stock',appeal:3,wn:{ves:['stock',1]},d:'2,400 L of tight Austrian oak. Precision, almost no wood taste.'},
+ {id:'w_foudre',n:'Large foudre',t:'wood',w:2,h:2,cost:28000,up:40,lk:'w:foudre',appeal:5,wn:{ves:['foudre',1]},d:'A great oval foudre, 5,000 L. Slow, gentle oxygen, no wood flavour.'},
+ {id:'w_pupitre',n:'Pupitres',t:'sparkle',w:1,h:1,cost:2000,up:5,lk:'w:pupitre',appeal:2,wn:{eq:['riddle',0],cave:1500},d:'Wooden A-frames. A remueur turns each bottle by hand, a little every day.'},
+ {id:'w_gyro',n:'Gyropalette',t:'sparkle',w:1,h:1,cost:30000,up:60,lk:'w:gyro',wn:{eq:['riddle',1]},d:'Riddles 504 bottles at once, in a week instead of six.'},
+ {id:'w_volee',n:'Disgorging bench',t:'sparkle',w:1,h:1,cost:1500,up:5,lk:'w:volee',wn:{eq:['disgorge',0]},d:'À la volée: by hand, by ear, by feel. A little wine is lost.'},
+ {id:'w_neck',n:'Frozen-neck disgorging line',t:'sparkle',w:2,h:1,cost:42000,up:90,lk:'w:neck',wn:{eq:['disgorge',1]},d:'The neck is frozen, the plug of yeast pops out clean.'},
+ {id:'w_dosage',n:'Dosage station',t:'sparkle',w:1,h:1,cost:5000,up:10,lk:'w:dosage',wn:{dosage:1},d:'Weighs the liqueur d\'expédition to the gram. Sparkling wines finish more precisely.'},
+ {id:'w_pressure',n:'Pressure tank',t:'sparkle',w:1,h:1,cost:18000,up:40,lk:'w:pressure',wn:{charmat:1},d:'A sealed autoclave for the tank method. Tank-method wines come out fresher and finer.'},
+ {id:'w_lattes',n:'Bottles sur lattes',t:'sparkle',w:2,h:1,cost:6000,up:10,lk:'w:lattes',wn:{cave:6000},d:'Bottles stacked on thin wooden slats to rest on their lees. Room for 6,000 bottles.'},
+ {id:'w_crayere',n:'Chalk crayère',t:'sparkle',w:3,h:2,cost:90000,up:60,lk:'w:crayere',appeal:8,wn:{cave:30000,vault:1},d:'A gallery cut in the chalk, 10°C all year: 30,000 bottles on their lees and the finest ageing.'},
+ {id:'w_handfill',n:'Hand filler & corker',t:'bottle',w:1,h:1,cost:1500,up:5,lk:'w:handfill',wn:{eq:['bottling',0],bcap:2000},d:'A spout, a cork press and patience. 2,000 bottles a month.'},
+ {id:'w_semi',n:'Semi-automatic filler',t:'bottle',w:1,h:1,cost:12000,up:30,lk:'w:semi',wn:{eq:['bottling',0],bcap:5000},d:'Six spouts and a foot pedal. 5,000 bottles a month.'},
+ {id:'w_line',n:'Bottling line',t:'bottle',w:3,h:1,cost:36000,up:90,lk:'w:line',wn:{eq:['bottling',1],bcap:12000},d:'Fills, corks and capsules 2,000 bottles an hour.'},
+ {id:'w_label',n:'Labelling machine',t:'bottle',w:1,h:1,cost:7000,up:15,lk:'w:label',wn:{labeller:1},d:'Labels go on straight, every time. Shops pay a little more for a perfect bottle.'},
+ {id:'w_wax',n:'Wax-dipping station',t:'bottle',w:1,h:1,cost:3000,up:5,lk:'w:wax',wn:{wax:1},d:'A pot of coloured wax. Needed for wax seals on your bottles.'},
+ {id:'w_bins',n:'Brick bottle bins',t:'cellar',w:1,h:1,cost:2500,up:5,lk:'w:bins',wn:{bins:1500},d:'Old brick casiers: room for 1,500 bottles held back.'},
+ {id:'w_racks',n:'Steel cellar racking',t:'cellar',w:2,h:1,cost:4000,up:5,lk:'w:racks',wn:{bins:3000},d:'Racks to the ceiling: 3,000 bottles.'},
+ {id:'w_climate',n:'Climate cabinet',t:'cellar',w:1,h:1,cost:6000,up:20,lk:'w:climate',wn:{bins:600,steady:1},d:'600 bottles at a perfect 12°C. Heatwaves never reach them.'},
+ {id:'w_vault',n:'Brick barrel vault',t:'cellar',w:3,h:3,cost:70000,up:40,lk:'w:vault',appeal:9,wn:{bins:6000,vault:1},d:'A vaulted brick cellar for barrels: steady cold and damp, finer élevage, room for 6,000 bottles.'},
+ {id:'w_oeno',n:'Oenothèque',t:'cellar',w:2,h:2,cost:30000,up:20,lk:'w:oeno',appeal:4,wn:{bins:4000,library:1},d:'The library cellar: every vintage kept. Library releases sell for 10% more.'},
+ {id:'w_labbench',n:'Wine laboratory',t:'lab',w:2,h:1,cost:12000,up:40,lk:'w:lab',wn:{lab:2},d:'Microscope, analysis, sample bottles. Two more places on the lab bench and cleaner ferments.'},
+ {id:'w_topper',n:'Topping-up station',t:'lab',w:1,h:1,cost:4000,up:15,lk:'w:topper',wn:{topper:1},d:'Tops up every barrel by itself: no air gets in, no cellar hand needed.'},
+ {id:'w_glasswall',n:'Glass wall on the cuverie',t:'decor',w:2,h:1,cost:16000,up:10,lk:'w:glasswall',appeal:8,wn:{},d:'Visitors watch the tanks and barrels through a long glass wall.'},
+ {id:'w_table',n:'Long oak tasting table',t:'decor',w:3,h:1,cost:9000,up:10,lk:'w:table',appeal:6,wn:{},d:'Twenty seats, candles, the vintages in a row.'}];
+/* the visitor pieces stay, in French dress */
+const DECW={cellardoor:['Cellar door shop','Sell bottles straight to visitors at the domaine.'],tastingbar:['Tasting bar','Polished oak and a view of the vines. Visitors stay and buy.'],palms:['Olive trees in pots','Green, shade, good photos.'],lounge:['Leather armchairs by the fire','Deep chairs, old rugs, slow afternoons.'],gallery:['Archive wall','Old labels, photos and tools of the trade.'],sculpture:['Vine-root sculpture','A two-hundred-year-old vine root, polished into art.']};
+for(const [k,[n,d]] of Object.entries(DECW))if(MBY[k])Object.assign(MBY[k],{n,d,t:'decor',sp:'all'});
+const KEEP=new Set(Object.keys(DECW));
+for(let i=MACH.length-1;i>=0;i--)if(!KEEP.has(MACH[i].id))MACH.splice(i,1);
+for(const M of WMACH){Object.assign(M,{sp:'all',cap:M.wn.cap||(M.wn.ves?VESSEL[M.wn.ves[0]].L*M.wn.ves[1]:M.wn.bcap||0),q:0,v:{}});MACH.push(M);MBY[M.id]=M}
+Object.assign(TYPE_N,WTYPE_N);
+FLOORS.splice(0,FLOORS.length,{w:8,h:9,n:'Old stone barn',cost:0},{w:10,h:11,n:'Village cuverie',cost:40000},{w:12,h:13,n:'Vaulted chai',cost:120000},{w:14,h:15,n:'Château cuverie',cost:340000},{w:16,h:16,n:'Grand chai',cost:620000},{w:18,h:18,n:'Cathedral cellar',cost:1100000});
+/* ---------- drawings: every piece seen from above ---------- */
+{const _ma=machArt;machArt=function(lk,W,H){if(!String(lk).startsWith('w:'))return _ma(lk,W,H);return wArt(lk.slice(2),W,H)}}
+function wArt(lk,W,H){const cx=W/2,cy=H/2,m=Math.min(W,H);const [k,col]=lk.split(':');const S1='#d9c9a6',ST='#a9b2b4',DK='#140a0c',WD=col||'#7a4a24';
+ const L=(d,c=S1,w=1.1)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;const C=(x,y,r,f,s=S1,w=1.1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f||'none'}" stroke="${s}" stroke-width="${w}"/>`;const R=(x,y,w,h,f,s=S1,rx=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f||'none'}" stroke="${s}" stroke-width="1"/>`;
+ let g=`<rect x="2" y="2" width="${W-4}" height="${H-4}" rx="6" fill="#241719" stroke="rgba(199,161,90,.35)" stroke-width="1"/>`;
+ const barrel=(x,y,w,h,c)=>`<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="${h/2}" fill="${c}" stroke="#2a1608"/>${[.14,.3,.7,.86].map(t=>`<line x1="${(w*t).toFixed(1)}" x2="${(w*t).toFixed(1)}" y1="1" y2="${h-1}" stroke="#2a1608" stroke-width="1.6"/>`).join('')}<circle cx="${w/2}" cy="${h/2}" r="1.8" fill="#c7a15a"/></g>`;
+ switch(k){
+  case'sort':g+=R(6,cy-9,W-12,18,'#3a2a22')+Array.from({length:7},(_,i)=>C(14+i*((W-28)/6),cy,3.4,i%2?'#4a1c2c':'#6a8a4a','none')).join('')+L(`M6 ${cy+14}H${W-6}`,'#7f6b65',.8);break;
+  case'vibe':g+=R(6,cy-10,W*.55,20,'#3a2a22')+Array.from({length:5},(_,i)=>L(`M${10+i*8} ${cy-8}l4 16`,'#7f6b65',.8)).join('')+C(W*.78,cy,12,'#4a4a4e',ST)+L(`M${W*.78-8} ${cy}h16M${W*.78} ${cy-8}v16`,ST,.8);break;
+  case'optical':g+=R(6,cy-9,W-12,18,'#2a2a30',ST)+R(W/2-10,cy-14,20,28,'#111',ST,4)+C(W/2,cy,5,'#c7a15a','none')+Array.from({length:9},(_,i)=>C(16+i*((W-32)/8),cy,2.6,'#4a1c2c','none')).join('');break;
+  case'coldroom':g+=R(6,6,W-12,H-12,'#1c2a32','#8ab0c4',4)+Array.from({length:6},(_,i)=>L(`M${cx} ${cy}l${(Math.cos(i*Math.PI/3)*m*.25).toFixed(1)} ${(Math.sin(i*Math.PI/3)*m*.25).toFixed(1)}`,'#bfe0ee',1.4)).join('')+C(cx,cy,3,'#bfe0ee','none');break;
+  case'chiller':g+=R(8,8,W-16,H-16,'#2a3438',ST,4)+C(cx,cy,9,null,'#8ab0c4',1.2)+L(`M${cx-6} ${cy}h12M${cx} ${cy-6}v12`,'#8ab0c4');break;
+  case'basket':g+=C(cx,cy,m*.36,WD,'#2a1608',1.4)+Array.from({length:12},(_,i)=>L(`M${(cx+Math.cos(i*Math.PI/6)*m*.2).toFixed(1)} ${(cy+Math.sin(i*Math.PI/6)*m*.2).toFixed(1)}L${(cx+Math.cos(i*Math.PI/6)*m*.36).toFixed(1)} ${(cy+Math.sin(i*Math.PI/6)*m*.36).toFixed(1)}`,'#2a1608',1.2)).join('')+C(cx,cy,m*.13,'#4a4a4e',ST)+L(`M${cx-m*.16} ${cy}h${m*.32}`,ST,2);break;
+  case'hydro':g+=C(cx,cy,m*.36,WD,'#2a1608',1.4)+C(cx,cy,m*.2,'#3a3a40',ST)+C(cx,cy,m*.08,'#c7a15a','none')+L(`M${cx+m*.36} ${cy}h${m*.1}`,ST,2);break;
+  case'beam':g+=R(6,cy-5,W-12,10,'#5a3418','#2a1608',2)+C(16,cy,10,'#7a7a74','#3a3a36')+C(W-22,cy,12,WD,'#2a1608')+L(`M${W-22} ${cy-8}v16`,'#2a1608',1.6);break;
+  case'pneu':g+=R(6,cy-12,W-12,24,'#3a3c40',ST,12)+L(`M14 ${cy}H${W-14}`,ST,.6)+Array.from({length:6},(_,i)=>C(18+i*((W-36)/5),cy,2,'#c7a15a','none')).join('');break;
+  case'coquard':g+=R(10,10,W-20,H-20,WD,'#2a1608',4)+Array.from({length:7},(_,i)=>L(`M${14+i*((W-28)/6)} 12V${H-12}`,'#2a1608',1.2)).join('')+R(cx-m*.3,cy-6,m*.6,12,'#4a4a4e',ST,2)+C(cx,cy,4,'#c7a15a','none');break;
+  case'steel':g+=C(cx,cy,m*.38,'#5a6266',ST,1.4)+C(cx,cy,m*.26,null,ST,.7)+C(cx,cy,m*.12,'#8a9296',ST)+L(`M${cx+m*.38} ${cy}h5`,ST,1.4);break;
+  case'steelbig':g+=C(cx,cy,m*.42,'#5a6266',ST,1.6)+C(cx,cy,m*.32,null,ST,.6)+C(cx,cy,m*.2,null,ST,.6)+C(cx,cy,m*.1,'#8a9296',ST)+L(`M${cx-m*.42} ${cy}h${m*.84}`,ST,.4)+L(`M${cx+m*.42} ${cy}h6`,ST,1.6);break;
+  case'egg':g+=`<ellipse cx="${cx}" cy="${cy}" rx="${m*.3}" ry="${m*.38}" fill="#8e8a80" stroke="#cfc8b8"/><ellipse cx="${cx-3}" cy="${cy-5}" rx="${m*.1}" ry="${m*.14}" fill="#b4ae9e"/>`;break;
+  case'cvat':g+=R(8,8,W-16,H-16,'#8e8a80','#cfc8b8',3)+R(cx-8,cy-6,16,12,'#6e6a62','#cfc8b8',2)+L(`M8 ${cy}H${cx-8}M${cx+8} ${cy}H${W-8}`,'#cfc8b8',.5);break;
+  case'tronc':g+=C(cx,cy,m*.4,WD,'#2a1608',1.4)+C(cx,cy,m*.33,'#3a0f1a','#2a1608')+Array.from({length:3},(_,i)=>C(cx,cy,m*(.36+i*.015),null,'#c7a15a',.5)).join('')+`<circle cx="${cx-6}" cy="${cy-4}" r="5" fill="#5a1a2a"/><circle cx="${cx+7}" cy="${cy+5}" r="4" fill="#5a1a2a"/>`;break;
+  case'amph':g+=C(cx-7,cy-6,m*.2,'#b0674a','#6a3a24')+C(cx+7,cy+6,m*.2,'#b0674a','#6a3a24')+C(cx-7,cy-6,m*.07,'#3a1a10','none')+C(cx+7,cy+6,m*.07,'#3a1a10','none');break;
+  case'qvevri':g+=C(cx,cy,m*.34,'#5a4a3a','#3a2a20',1.4)+C(cx,cy,m*.22,'#b0674a','#6a3a24')+C(cx,cy,m*.1,'#3a1a10','none');break;
+  case'gres':g+=C(cx,cy,m*.32,'#a89880','#6a5a48',1.2)+C(cx,cy,m*.12,'#4a3a2e','none')+L(`M${cx-m*.32} ${cy}h${m*.64}`,'#6a5a48',.6);break;
+  case'demi':g+=Array.from({length:9},(_,i)=>C(10+(i%3)*10,10+Math.floor(i/3)*10,4,'rgba(170,210,190,.35)','#b7d0c4',.8)).join('');break;
+  case'barrels':for(let i=0;i<4;i++)g+=barrel(6,8+i*((H-16)/4),W-12,(H-16)/4-4,WD);break;
+  case'punch':for(let i=0;i<2;i++)g+=barrel(6+i*(W/2),cy-12,W/2-12,24,'#8a5a30');break;
+  case'muid':for(let i=0;i<2;i++)g+=barrel(6+i*(W/2),cy-14,W/2-12,28,'#9a6a3a');break;
+  case'stock':g+=`<ellipse cx="${cx}" cy="${cy}" rx="${m*.42}" ry="${m*.3}" fill="#a8703c" stroke="#2a1608" stroke-width="1.4"/>`+[.25,.75].map(t=>L(`M${(cx-m*.42+m*.84*t).toFixed(1)} ${cy-m*.28}v${m*.56}`,'#2a1608',2)).join('')+C(cx,cy,3,'#c7a15a','none');break;
+  case'foudre':g+=`<ellipse cx="${cx}" cy="${cy}" rx="${m*.44}" ry="${m*.36}" fill="#7a4a24" stroke="#2a1608" stroke-width="1.6"/><ellipse cx="${cx}" cy="${cy}" rx="${m*.3}" ry="${m*.24}" fill="none" stroke="#c7a15a" stroke-width=".8"/>`+R(cx-6,cy-8,12,16,'#4a2a14','#c7a15a',2);break;
+  case'pupitre':g+=R(6,8,W-12,H-16,'#6a4a2a','#2a1608',2)+Array.from({length:12},(_,i)=>C(12+(i%4)*((W-24)/3),14+Math.floor(i/4)*((H-28)/2),2.6,'#1d3a26','none')).join('');break;
+  case'gyro':g+=R(7,7,W-14,H-14,'#3a3c40',ST,3)+Array.from({length:16},(_,i)=>C(12+(i%4)*((W-24)/3),12+Math.floor(i/4)*((H-24)/3),2.4,'#1d3a26','none')).join('')+L(`M${cx-10} ${cy+14}a10 10 0 0 0 20 0`,'#c7a15a',1.2);break;
+  case'volee':g+=R(8,cy-7,W-16,14,'#5a3418','#2a1608',2)+`<path d="M${cx-4} ${cy-12}h8l2 6h-12z" fill="#1d3a26"/>`+C(cx,cy+12,3,'#e6e0cf','none');break;
+  case'neck':g+=R(6,cy-8,W-12,16,'#3a3c40',ST,3)+Array.from({length:8},(_,i)=>C(12+i*((W-24)/7),cy,2.8,'#1d3a26','#8ab0c4',.6)).join('')+R(W/3-6,cy-12,12,24,'rgba(140,190,220,.25)','#8ab0c4',2);break;
+  case'dosage':g+=R(9,9,W-18,H-18,'#3a2a22')+C(cx,cy-3,7,'rgba(230,210,140,.5)','#c7a15a')+L(`M${cx-9} ${cy+9}h18`,'#c7a15a',1.4);break;
+  case'pressure':g+=C(cx,cy,m*.36,'#6a7276',ST,1.4)+C(cx,cy,m*.08,'#c7a15a','none')+L(`M${cx} ${cy-m*.36}v-4M${cx-3} ${cy-m*.36-4}h6`,ST,1.4)+C(cx+m*.2,cy-m*.2,3,'#e2765a','none');break;
+  case'lattes':g+=Array.from({length:4},(_,j)=>Array.from({length:Math.floor((W-12)/7)},(_,i)=>C(9+i*7,10+j*((H-20)/3),2.6,'#1d3a26','none')).join('')+L(`M6 ${12.5+j*((H-20)/3)}H${W-6}`,'#7a5a3a',.8)).join('');break;
+  case'crayere':g+=`<path d="M6 ${H-6}V${H*.4}Q${cx} 4 ${W-6} ${H*.4}V${H-6}Z" fill="#e6e0cf" stroke="#b8ae96" stroke-width="1.2"/><path d="M${W*.2} ${H-6}V${H*.5}Q${cx} ${H*.18} ${W*.8} ${H*.5}V${H-6}" fill="#2a2420"/>`+Array.from({length:10},(_,i)=>C(W*.25+i*(W*.5/9),H*.72,2.4,'#1d3a26','none')).join('');break;
+  case'handfill':g+=R(10,10,W-20,H-20,'#4a3a2a')+C(cx,cy-4,4,'#1d3a26','none')+L(`M${cx} ${cy-14}v6`,ST,1.6)+C(cx,cy+8,2,'#c7a15a','none');break;
+  case'semi':g+=R(7,9,W-14,H-18,'#3a3c40',ST,3)+Array.from({length:6},(_,i)=>C(12+i*((W-24)/5),cy,2.6,'#1d3a26','none')).join('');break;
+  case'line':g+=R(6,cy-8,W-12,16,'#3a3c40',ST,3)+Array.from({length:14},(_,i)=>C(12+i*((W-24)/13),cy,2.4,'#1d3a26','none')).join('')+[.3,.55,.8].map(t=>R(W*t-6,cy-13,12,26,'none','#c7a15a',2)).join('');break;
+  case'label':g+=R(9,9,W-18,H-18,'#3a3c40',ST,3)+C(cx,cy,8,'#1d3a26','none')+R(cx-6,cy-3,12,6,'#e6e0cf','none',1);break;
+  case'wax':g+=C(cx,cy,m*.3,'#2a1a14','#7a2433',1.4)+C(cx,cy,m*.22,'#7a2433','none')+C(cx-3,cy-3,2,'#e2765a','none');break;
+  case'bins':g+=R(6,6,W-12,H-12,'#7a3a24','#4a1e12',2)+Array.from({length:4},(_,i)=>R(9+(i%2)*((W-18)/2),9+Math.floor(i/2)*((H-18)/2),(W-18)/2-2,(H-18)/2-2,'#3a1a12','#8a4a2e',1)).join('');break;
+  case'racks':g+=R(6,8,W-12,H-16,'#2a2a2e',ST,2)+Array.from({length:3},(_,j)=>Array.from({length:Math.floor((W-14)/7)},(_,i)=>C(10+i*7,14+j*((H-28)/2),2.6,'#0e1a10','#2a3a24',.6)).join('')).join('');break;
+  case'climate':g+=R(8,6,W-16,H-12,'#1c2a32','#8ab0c4',3)+Array.from({length:6},(_,i)=>C(14+(i%3)*6,14+Math.floor(i/3)*10,2.2,'#0e1a10','none')).join('')+`<text x="${W-12}" y="${H-10}" font-family="DM Mono" font-size="6" fill="#8ab0c4" text-anchor="end">12°</text>`;break;
+  case'vault':g+=R(6,6,W-12,H-12,'#5a2a1a','#8a4a2e',4)+Array.from({length:4},(_,i)=>L(`M6 ${14+i*((H-28)/3)}Q${cx} ${4+i*((H-28)/3)} ${W-6} ${14+i*((H-28)/3)}`,'#c06a44',1.2)).join('')+Array.from({length:6},(_,i)=>barrel(14+(i%3)*((W-28)/3),H*.3+Math.floor(i/3)*(H*.3),(W-28)/3-6,H*.18,'#7a4a24')).join('');break;
+  case'oeno':g+=R(6,6,W-12,H-12,'#3a1a14','#8a4a2e',3)+Array.from({length:4},(_,j)=>Array.from({length:Math.floor((W-16)/6)},(_,i)=>C(10+i*6,14+j*((H-28)/3),2.2,'#0e1a10','#3a2a20',.5)).join('')).join('');break;
+  case'lab':g+=R(6,cy-10,W-12,20,'#e6e0cf','#b8ae96',3)+C(18,cy,5,'none','#4a6a8a',1.2)+`<path d="M${cx} ${cy-7}l-5 12h10z" fill="rgba(122,36,51,.6)" stroke="#4a6a8a"/>`+R(W-26,cy-6,14,12,'#222','#4a6a8a',2);break;
+  case'topper':g+=C(cx,cy,m*.26,'#3a3c40',ST,1.2)+L(`M${cx} ${cy-m*.26}v-6h${m*.2}`,ST,1.4)+C(cx,cy,3,'#7a2433','none');break;
+  case'glasswall':g+=R(6,cy-4,W-12,8,'rgba(170,210,230,.25)','#bfe0ee',1)+Array.from({length:5},(_,i)=>L(`M${6+i*((W-12)/4)} ${cy-4}v8`,'#bfe0ee',.8)).join('');break;
+  case'table':g+=R(8,cy-8,W-16,16,'#6a4424','#2a1608',2)+Array.from({length:8},(_,i)=>C(16+i*((W-32)/7),cy-13,3,'#3a2a22','none')+C(16+i*((W-32)/7),cy+13,3,'#3a2a22','none')).join('')+C(cx,cy,2,'#ffd28a','none');break;
+  default:g+=C(cx,cy,m*.3,'#3a2a22')}
+ return g}
+/* ---------- what stands on the floor is what the winery has ---------- */
+const WMB=id=>MBY[id]&&MBY[id].wn;
+const fItems=f=>S.floor.items.filter(i=>{const w=WMB(i.m);return w&&f(w,i)});
+const iCap=(it,v)=>Math.round(v*(1+(it.lv||0)*.1)*((it.wear||0)>60?.85:1));
+function chaiSync(){if(!S||!S.wine||!S.vd||!S.vd.floor3)return;if(S.floor.vesBase)S.vd.vesBase=S.floor.vesBase;const W=S.wine;
+ for(const k of ['press','sort','cold','bottling','riddle','disgorge']){const L=fItems(w=>w.eq&&w.eq[0]===k).map(i=>WMB(i.m).eq[1]);W.eq[k]=L.length?Math.max(...L):0}
+ const base=S.vd.vesBase||{};for(const k in VESSEL){W.ves[k]=(base[k]||0)+fItems(w=>w.ves&&w.ves[0]===k).reduce((a,i)=>a+WMB(i.m).ves[1],0)}
+ W.cave=(S.vd.caveBase||0)+fItems(w=>w.cave).reduce((a,i)=>a+WMB(i.m).cave,0);
+ const any=k=>fItems(w=>w[k]).length>0;Object.assign(S.vd,{bins:fItems(w=>w.bins).reduce((a,i)=>a+WMB(i.m).bins,0),vault:any('vault'),chill:any('chill'),dosageSt:any('dosage'),charmatT:any('charmat'),labeller:any('labeller'),waxSt:any('wax'),libCellar:any('library'),labX:fItems(w=>w.lab).reduce((a,i)=>a+WMB(i.m).lab,0),steady:any('steady'),destem:any('destem')});if(any('topper'))S.vd.hand=1}
+function floorPressCap(){chaiEnsure();if(!S.vd||!S.vd.floor3)return 3000;return fItems(w=>w.eq&&w.eq[0]==='press').reduce((a,i)=>a+iCap(i,WMB(i.m).cap),0)}
+function floorBottCap(){chaiEnsure();if(!S.vd||!S.vd.floor3)return 2000;return fItems(w=>w.bcap).reduce((a,i)=>a+iCap(i,WMB(i.m).bcap),0)}
+for(const L of WEQ.press.lv)Object.defineProperty(L,'cap',{get(){return S&&S.vd?floorPressCap():3000},configurable:true});
+for(const L of WEQ.bottling.lv)Object.defineProperty(L,'cap',{get(){return S&&S.vd?floorBottCap():2000},configurable:true});
+/* moving in: old saves and new games get a real floor that matches what the winery had */
+function chaiEnsure(){if(!S||!S.vd||!S.wine||S._chaiBusy||document.getElementById('creator'))return;if(S.floor.v3){if(!S.vd.floor3){S.vd.floor3=1;S.vd.vesBase=S.floor.vesBase||{};S.vd.caveBase=S.floor.caveBase||0;chaiSync()}return}S._chaiBusy=1;try{chaiMigrate()}finally{delete S._chaiBusy}}
+function chaiMigrate(){const W=S.wine,F=S.floor;let refund=0;F.items=F.items.filter(it=>{const ok=MBY[it.m]&&(KEEP.has(it.m)||WMB(it.m));if(!ok&&MBY[it.m])refund+=Math.round((MBY[it.m].cost||0)*.4);return ok});if(refund)S.money+=refund;
+ const want=[];const add=(id,n=1)=>{for(let i=0;i<n;i++)want.push(id)};
+ add(['w_basket','w_pneu','w_coquard'][W.eq.press]||'w_basket');if(W.eq.sort)add(W.eq.sort>=2?'w_optical':'w_sorttable');if(W.eq.cold)add('w_cold');add(W.eq.bottling?'w_line':'w_handfill');
+ if(W.lic&&W.lic.sparkling){add(W.eq.riddle?'w_gyro':'w_pupitre');add(W.eq.disgorge?'w_neck':'w_volee')}
+ const v=W.ves;const big=Math.floor((v.steel||0)/4);add('w_steelbig',big);add('w_steel',Math.max(0,(v.steel||0)-big*4));add('w_egg',v.concrete||0);add('w_amph',Math.ceil((v.amphora||0)/2));
+ if(S.month<=2&&!(v.barrique>=8))v.barrique=8;const racks={barrique:'w_rack_used',newoak:'w_rack_new',american:'w_rack_am',acacia:'w_rack_ac'};for(const [k,id] of Object.entries(racks))add(id,Math.ceil((v[k]||0)/4));add('w_foudre',v.foudre||0);
+ const base={};for(const id of want){let spot=findSpot(id);while(!spot&&S.floor.lv<FLOORS.length-1){S.floor.lv++;S.floor.w=FLOORS[S.floor.lv].w;S.floor.h=FLOORS[S.floor.lv].h;spot=findSpot(id)}
+  if(spot)F.items.push({id:uid('i'),m:id,x:spot.x,y:spot.y,rot:spot.rot,lv:0,wear:0,sp:null});else{const w=WMB(id);if(w.ves)base[w.ves[0]]=(base[w.ves[0]]||0)+w.ves[1]}}
+ /* what the old vessels held beyond the racks stays as it was */
+ const placed={};for(const it of F.items){const w=WMB(it.m);if(w&&w.ves)placed[w.ves[0]]=(placed[w.ves[0]]||0)+w.ves[1]}for(const k in VESSEL){const d=(v[k]||0)-(placed[k]||0)-(base[k]||0);if(d>0)base[k]=(base[k]||0)+d}
+ S.vd.vesBase=base;S.vd.caveBase=W.cave||0;S.floor.v3=1;S.floor.vesBase=base;S.floor.caveBase=S.vd.caveBase;if(W.lic&&W.lic.sparkling&&!S.vd.caveBase&&!F.items.some(i=>i.m==='w_pupitre'))S.vd.caveBase=0;S.vd.floor3=1;chaiSync()}
+{const _tb=topbar;topbar=function(){try{chaiEnsure()}catch(e){console.warn(e)}_tb()}}
+{const _bm=buyMachine;buyMachine=function(mid){const r=_bm(mid);if(r.ok)chaiSync();return r}}
+{const _si=sellItem;sellItem=function(id){const it=S.floor.items.find(i=>i.id===id);const w=it&&WMB(it.m);if(w&&w.ves){const k=w.ves[0];const after=vesCap(k)-VESSEL[k].L*w.ves[1];const need=vesUsed(k)+S.wine.lots.filter(l=>l.stage==='ferment'&&l.cuv.vessel===k&&l.cuv.months>0).reduce((a,l)=>a+l.L,0);if(after<need)return{ok:false,why:`There is wine in it, or on its way to it: ${fmtN(need)} L for ${VESSEL[k].n.toLowerCase()}`}}if(w&&w.cave&&caveCap()-w.cave<caveUsed())return{ok:false,why:'Bottles are resting on their lees there'};
+ if(w&&w.eq&&w.eq[0]==='press'&&fItems(x=>x.eq&&x.eq[0]==='press').length<=1)return{ok:false,why:'It is your only press. Buy another first.'};const r=_si(id);if(r.ok)chaiSync();return r}}
+{const _ui=upgradeItem;upgradeItem=function(id){const r=_ui(id);if(r.ok)chaiSync();return r}}
+{const _sa=startApp;startApp=function(){_sa();try{chaiSync()}catch(e){}}}
+/* buying from the old Winery list now means placing a piece on the floor */
+ACT.weq=d=>{CAT={press:'press',sort:'reception',cold:'reception',bottling:'bottle',riddle:'sparkle',disgorge:'sparkle'}[d.v]||'press';ACT.catalog()};
+ACT.wves=d=>{CAT=['steel','concrete','amphora','cuvebeton','tronc','qvevri','gres','demijohn'].includes(d.v)?'cuve':'wood';ACT.catalog()};
+/* the catalogue */
+ACT.catalog=()=>{if(!WTYPES.includes(CAT))CAT='press';chaiEnsure();openSheet('<div class="kick">For the chai</div><div class="h2">Equipment</div>',`<div class="tabs vcat" style="margin-bottom:12px">${WTYPES.map(k=>`<button class="${CAT===k?'on':''}" data-act="cat" data-v="${k}">${WTYPE_N[k]}</button>`).join('')}</div>
+ <div class="list">${MACH.filter(M=>M.t===CAT).map(M=>{const lk=M.req&&tierOf(S.prestige)<M.req;const have=S.floor.items.filter(i=>i.m===M.id).length;return`<div class="item" style="align-items:flex-start"><div class="thumb" style="width:72px;height:72px">${memo('mt'+M.id,()=>`<svg viewBox="0 0 ${M.w*TILE} ${M.h*TILE}">${machArt(M.lk,M.w*TILE,M.h*TILE)}</svg>`)}</div><div class="m"><b>${M.n}${have?` <span class="tag">${have} on the floor</span>`:''}</b><span style="white-space:normal">${M.d}</span><span>${M.w}×${M.h} tiles${wnTxt(M)}${M.appeal?' · visitors +'+M.appeal:''}</span></div><button class="btn xs ${S.money>=M.cost&&!lk?'brass':'ghost'}" data-act="buym" data-v="${M.id}" ${lk?'disabled':''}>${lk?TIERS[M.req][1]:fmt$(M.cost)}</button></div>`}).join('')}</div>`,null,ACT.catalog)};
+function wnTxt(M){const w=M.wn||{};const o=[];if(w.cap)o.push(fmtN(w.cap)+' kg a month');if(w.ves)o.push(`${w.ves[1]>1?w.ves[1]+' × ':''}${fmtN(VESSEL[w.ves[0]].L)} L`);if(w.bcap)o.push(fmtN(w.bcap)+' bottles a month');if(w.cave)o.push(fmtN(w.cave)+' bottles on lees');if(w.bins)o.push(fmtN(w.bins)+' bottles held');if(w.eq&&!w.cap&&!w.bcap)o.push(WEQ[w.eq[0]].lv[w.eq[1]].n.toLowerCase());return o.length?' · '+o.join(' · '):''}
+/* a piece's own sheet */
+machSheet=function(id){const it=S.floor.items.find(i=>i.id===id);if(!it){closeSheet();return}const M=MBY[it.m];const f=fp(it);FSEL=id;const w=M.wn||{};
+ let rows='';if(w.cap)rows+=`<div class="kv"><span>Press capacity</span><b>${fmtN(iCap(it,w.cap))} kg a month</b></div>`;if(w.bcap)rows+=`<div class="kv"><span>Bottling</span><b>${fmtN(iCap(it,w.bcap))} bottles a month</b></div>`;
+ if(w.ves){const k=w.ves[0];rows+=`<div class="kv"><span>Holds</span><b>${w.ves[1]>1?w.ves[1]+' × ':''}${fmtN(VESSEL[k].L)} L</b></div><div class="kv"><span>All your ${VESSEL[k].n.toLowerCase()}</span><b>${fmtN(vesUsed(k))} / ${fmtN(vesCap(k))} L in use</b></div><div class="kv"><span>Character</span><span style="text-align:right">${esc(VESSEL[k].d)}</span></div>`}
+ if(w.cave)rows+=`<div class="kv"><span>Bottles on their lees</span><b>${fmtN(w.cave)}</b></div>`;if(w.bins)rows+=`<div class="kv"><span>Bottles held back</span><b>${fmtN(w.bins)}</b></div>`;if(M.appeal)rows+=`<div class="kv"><span>Visitor appeal</span><b>+${M.appeal}</b></div>`;
+ rows+=`<div class="kv"><span>Upkeep</span><b>${fmt$(M.up||0)} a month</b></div><div class="kv"><span>Wear</span><b>${Math.round(it.wear||0)}%</b></div>`;
+ openSheet(`<div class="kick">${WTYPE_N[M.t]||'Visitors'}</div><div class="h2">${M.n}</div>`,`<div style="width:${Math.min(280,f.w*96)}px;margin:4px auto 14px"><svg viewBox="0 0 ${f.w*TILE} ${f.h*TILE}">${machArt(M.lk,f.w*TILE,f.h*TILE)}</svg></div><p class="mut">${M.d}</p><div class="card flat">${rows}</div>
+ <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap">${(it.lv||0)<2&&M.t!=='decor'?`<button class="btn sm brass" data-act="mup" data-v="${id}">Tune up · ${fmt$(upgradeCost(it))}</button>`:''}${(it.wear||0)>10?`<button class="btn sm ghost" data-act="mserv" data-v="${id}">Service · ${fmt$(serviceCost(it))}</button>`:''}<button class="btn sm ghost" data-act="mrot" data-v="${id}">Turn</button><span class="sp"></span><button class="btn sm ghost" data-act="msell" data-v="${id}">Sell</button></div>`)};
+/* the floor itself: limestone flags instead of the old green */
+{const _fs=floorSVG;floorSVG=function(){let s=_fs();return s.replace('fill="#0f2220"','fill="#2a1d1a"').replace('stroke="rgba(201,163,95,.09)"','stroke="rgba(230,214,180,.07)"').replace(/fill="#93bfae" opacity="\.35"/g,'fill="#e6cd8e" opacity=".45"').replace('</svg>',chaiFlow()+'</svg>')}}
+function chaiFlow(){const order=[['press'],['cuve'],['wood'],['sparkle'],['bottle']];const grp=order.map(ts=>S.floor.items.filter(i=>MBY[i.m]&&ts.includes(MBY[i.m].t)));let g='';
+ for(let i=0;i<grp.length-1;i++){const A=grp[i];let j=i+1;while(j<grp.length&&!grp[j].length)j++;if(!A.length||j>=grp.length)continue;let best=null;for(const a of A)for(const b of grp[j]){const ca=center(a),cb=center(b);const d=Math.abs(ca[0]-cb[0])+Math.abs(ca[1]-cb[1]);if(!best||d<best.d)best={d,ca,cb}}
+  if(best)g+=`<path d="M${best.ca[0]*TILE} ${best.ca[1]*TILE}L${best.cb[0]*TILE} ${best.ca[1]*TILE}L${best.cb[0]*TILE} ${best.cb[1]*TILE}" fill="none" stroke="${best.d>6?'#e2765a':'#b3263e'}" stroke-width="2" stroke-dasharray="${best.d>6?'6 4':'1 5'}" stroke-linecap="round" opacity=".7" pointer-events="none"/>`}return g}
+function chaiStats(){const W=S.wine;const vs=Object.keys(VESSEL).filter(k=>vesCap(k)>0&&k!=='steel');
+ return`<div class="vcstats"><div><span>Press</span><b>${fmtN(pressCap())}</b><i>kg a month · ${fmtN(W.used.press||0)} used</i></div><div><span>Fermentation</span><b>${fmtN(vesFree('steel'))}</b><i>of ${fmtN(vesCap('steel'))} L steel free</i></div><div><span>Ageing</span><b>${fmtN(vs.reduce((a,k)=>a+vesFree(k),0))}</b><i>of ${fmtN(vs.reduce((a,k)=>a+vesCap(k),0))} L free</i></div><div><span>Bottling</span><b>${fmtN(bottCap())}</b><i>bottles a month</i></div><div><span>On the lees</span><b>${fmtN(caveCap())}</b><i>bottles · ${fmtN(caveUsed())} used</i></div><div><span>Held back</span><b>${fmtN(heldRoom())}</b><i>bottles of room</i></div></div>
+ ${vs.length?`<div class="vcves">${vs.map(k=>`<div><b>${VESSEL[k].n}</b><i><u style="width:${Math.round(vesUsed(k)/Math.max(1,vesCap(k))*100)}%"></u></i><span>${fmtN(vesUsed(k))} / ${fmtN(vesCap(k))} L</span></div>`).join('')}</div>`:''}`}
+function heldRoom(){const base=(typeof CELLARS!=='undefined'&&CELLARS[S.vd.cellar||'cave'])?CELLARS[S.vd.cellar||'cave'].cap:3000;return base+(S.vd.bins||0)}
+tabs.floor=['plan','chai','visitors'].includes(tabs.floor)?tabs.floor:'plan';
+SCREENS.floor=()=>{chaiEnsure();_LC={};const F=S.floor,FL=FLOORS[F.lv]||FLOORS[0],nx=FLOORS[F.lv+1];const t=['plan','chai','visitors'].includes(tabs.floor)?tabs.floor:'plan';
+ const head=`<div class="kick">Le chai</div><div class="h1">${t==='plan'?FL.n+'.':t==='chai'?'What is in the barrels.':'Visitors.'}</div><div class="tabs">${[['plan','The floor'],['chai','The cellar today'],['visitors','Visitors']].map(([k,n])=>`<button class="${t===k?'on':''}" data-act="tab" data-k="floor" data-v="${k}">${n}</button>`).join('')}</div>`;
+ if(t==='chai')return head+`<div class="stag">${chaiHTML()}</div>`;if(t==='visitors')return head+`<div class="stag">${visitorsHTML()}</div>`;
+ return head+`<div class="stag"><p class="mut small nogroup" style="margin:0 0 12px">${F.w} × ${F.h} tiles · ${F.items.length} pieces · visitor appeal ${decorAppeal()}. Everything the winery can do stands on this floor: buy a piece and place it, and the cellar can use it the same day.</p>
+ <div class="card flat nogroup vcsum">${chaiStats()}</div>
+ <div class="row nogroup" style="margin:14px 0 12px;gap:8px;flex-wrap:wrap"><button class="btn sm brass" data-act="catalog">${IC.plus} Add equipment</button><button class="btn sm ghost" data-act="autoarr">Tidy up</button><span class="sp"></span>${nx?`<button class="btn sm ghost" data-act="expand">Move to the ${nx.n.toLowerCase()} · ${fmt$(nx.cost)}</button>`:''}</div>
+ <div id="fltool" class="card nogroup" style="margin-bottom:10px;padding:10px 12px;min-height:96px;display:flex;flex-direction:column;justify-content:center;border-color:${FSEL?'var(--brass)':'var(--line)'}">${floorTool()}</div>
+ <div class="floorwrap nogroup" id="floorwrap">${floorSVG()}</div>
+ <p class="mut small nogroup" style="margin:8px 2px 0">The red line follows the wine: press, tank, barrel, bottle. <span style="color:var(--coral)">Dashed</span> means a long walk with every lot. Click a piece to pick it up, click the floor to put it down, double-click for its details.</p></div>`};
+{const _aa=autoArrange;autoArrange=function(){const ord=['reception','press','cuve','wood','sparkle','bottle','cellar','lab','decor'];S.floor.items.sort((a,b)=>ord.indexOf((MBY[a.m]||{}).t)-ord.indexOf((MBY[b.m]||{}).t));return _aa()}}
+ACT.autoarr=()=>{if(autoArrange()){FSEL=null;blip('ok');toast('Tidied: everything in the order the wine travels','good');save();refresh()}else toast('Not enough room to tidy. Move to a bigger chai or sell something.','bad')};
+/* the old Winery equipment list now shows the floor */
+wWorksHTML=function(){chaiEnsure();return`<div class="card flat nogroup vcsum">${chaiStats()}</div><div class="row nogroup" style="gap:8px;margin:12px 0"><button class="btn brass" data-act="vgofloor">Open the chai floor</button><button class="btn ghost" data-act="catalog">Buy equipment</button></div><p class="small mut nogroup">Presses, tanks, barrels, riddling racks and bottling lines are pieces you buy and place on the floor of the chai.</p>`};
+ACT.vgofloor=()=>{closeSheet();tabs.floor='plan';go('floor')};
+/* seals and effects that read the floor */
+{const _bw=bottleWine;bottleWine=function(id,o){const l=S.wine.lots.find(x=>x.id===id);const r=_bw(id,o);try{if(r.ok&&S.vd){const P=r.P||S.products.find(p=>p.id===(o&&o.pid));if(P&&P.f){P.f.vault=!!S.vd.vault||['vault','galleries','grand'].includes(S.vd.cellar);const plots=S.wine.plots.filter(p=>l&&l.cuv&&l.cuv.blend.some(b=>(p.mix||[{v:p.v}]).some(m=>m.v===b.v)));P.f.old=!!P.f.estate&&plots.length>0&&plots.every(p=>p.age>=420);P.f.hand=S.floor.items.filter(i=>MBY[i.m]&&MBY[i.m].t==='bottle'&&(WMB(i.m)||{}).bcap).every(i=>i.m==='w_handfill')}}}catch(e){}return r}}
+{const _wj=wineJudge;wineJudge=function(c,p,cap){const J=_wj(c,p,cap);if(!S||!S.vd||!c)return J;let b=0;if(S.vd.chill&&['white','rose','sparkling'].includes(c.style))b+=.6;if(S.vd.destem&&c.style==='red')b+=.4;if(S.vd.vault&&c.months>=10)b+=.6;if(c.style==='sparkling'){if(S.vd.dosageSt)b+=.5;if(S.vd.charmatT&&c.sp&&c.sp.method==='charmat')b+=1}if(S.vd.labX)b+=.3;if(b&&J.pts<99)J.pts=Math.min(99,Math.round(J.pts+b));return J}}
+
+{const _ft=floorTool;floorTool=function(){return _ft().replace('Tap a machine to pick it up.','Click a piece to pick it up.').replace('Then tap anywhere on the floor to put it there, drag it with your finger, or use the arrows. ⟳ turns it.','Then click the floor to put it down, drag it, or use the arrows. ⟳ turns it.')}}
+
+/* ===================================================================
+   VENDANGE III · Le laboratoire and the automation desk
+   The lab works on small volumes of real wine: litres drawn from a lot in the
+   cellar, bottles opened from stock, a few litres of every pressing, or sample
+   grapes. Experiment, taste, save the recipe, publish it as a cuvée, make it.
+   =================================================================== */
+const benchMax=()=>BENCH+((S.vd&&S.vd.labX)||0);
+const samples=()=>(S.wine.trials=S.wine.trials||[]);
+const onBench=()=>samples().filter(t=>t.state==='on'&&(t.L==null||t.L>0));
+function labInit(){S.vd.recipes=S.vd.recipes||[];if(S.vd.labDiv==null)S.vd.labDiv=0;for(const T of samples()){if(T.src==null){T.src='grapes';T.L=T.L==null?TRIAL_L:T.L}}}
+function srcsFor(c){return c.blend.map(()=>({reg:'island',q:1,src:'estate'}))}
+function newSample(o){labInit();const T=Object.assign({id:uid('T'),A:0,started:S.month,y:yearOf(S.month),state:'on',log:[],cost:0},o);T.c=JSON.parse(JSON.stringify(T.c));T.cid=T.cid||T.c.id;samples().push(T);trialTaste(T);return T}
+function benchFull(){return onBench().length>=benchMax()}
+const LABFEE=150;
+/* draw from a lot in the cellar */
+ACT.labfromlot=d=>{labInit();const [id,x]=d.v.split('|');const l=S.wine.lots.find(z=>z.id===id);if(!l)return;const n=+x;if(benchFull()){toast(`The bench holds ${benchMax()} samples. Discard or finish one.`,'bad');return}if(l.L<n+50){toast('Not enough wine left in that lot','bad');return}
+ l.L-=n;const T=newSample({name:`${l.name} · cellar sample`,c:l.cuv,srcs:l.srcs,A:l.A||0,src:'lot',from:l.name,L:n});blip('glass');toast(`${n} L of ${l.name} on the bench`,'gold');labOpen(T.id)};
+/* open bottles from stock */
+ACT.labfrombottle=d=>{labInit();const [id,x]=d.v.split('|');const P=S.products.find(z=>z.id===id);if(!P||!P.wine||!P.wine.c)return;const n=+x;if(benchFull()){toast(`The bench holds ${benchMax()} samples`,'bad');return}if(P.stock<n){toast('Not enough bottles','bad');return}
+ P.stock-=n;const N=wineNow(P);const lot=S.wine.lots.find(l=>l.cid===P.wine.cid);const T=newSample({name:`${P.name} · ${n} bottle${n>1?'s':''}`,c:P.wine.c,srcs:P.wine.srcs||(lot&&lot.srcs)||srcsFor(P.wine.c),A:(N&&N.A)||P.wine.A||0,src:'bottle',from:P.name,L:+(n*.75).toFixed(2)});blip('glass');toast(`${n} bottle${n>1?'s':''} of ${P.name} opened in the lab`,'gold');labOpen(T.id)};
+/* a few litres of every pressing go straight to the lab */
+ACT.labdiv=d=>{labInit();S.vd.labDiv=clamp(+d.v,0,100);blip('tap');refresh()};
+{const _sl=startLot;startLot=function(cid,L){const r=_sl(cid,L);try{if(r.ok&&S.vd&&S.vd.labDiv>0){labInit();const lot=S.wine.lots[S.wine.lots.length-1];const n=S.vd.labDiv;if(lot&&lot.L>=n*4&&!benchFull()){lot.L-=n;newSample({name:`${lot.name} · press sample`,c:lot.cuv,srcs:lot.srcs,A:0,src:'press',from:lot.name,L:n});S.vd.labLog=(S.vd.labLog||0)+1}}}catch(e){console.warn(e)}return r}}
+/* experiments: each one makes a new, smaller sample you can taste side by side */
+let LX=null;
+function labOpen(id){const T=samples().find(t=>t.id===id);if(!T)return;LX={id,kind:'elev',vessel:T.c.vessel,months:T.c.months||6,lees:T.c.lees||0,fine:T.c.fine||'fined',dosage:(T.c.sp||{}).dosage||'brut',partner:null,ratio:70,take:Math.max(1,Math.min(10,Math.round((T.L||10)/2)))};lxRender()}
+ACT.labopen=d=>labOpen(d.v);
+function lxRender(){const T=samples().find(t=>t.id===LX.id);if(!T){closeSheet();return}const p=T.p||{};const others=onBench().filter(o=>o.id!==T.id);
+ const kinds=[['elev','Élevage'],['lees','Lees & fining'],['blend','Blend']].concat(T.c.style==='sparkling'?[['dosage','Dosage']]:[]);
+ let body=`<div class="vlx"><div class="vlxg">${wineGlassSVG(p.col||'#7a1e2e',T.c.style,{w:70})}<div class="vlxp"><b>${T.pts}</b><span>points now</span></div><span class="small mut">${fmtN(T.L)} L on the bench · lab age ${ageTxt(T.A)}</span></div><div class="sp"><div class="kick">${esc(labSrcName(T))}</div><div class="small" style="margin:4px 0 8px">${esc(p.def||'')} · ${(p.tags||[]).slice(0,5).map(esc).join(', ')}</div>${layersHTML(p)}</div></div>
+ <div class="tabs" style="margin:14px 0 10px">${kinds.map(([k,n])=>`<button class="${LX.kind===k?'on':''}" data-act="lxk" data-v="${k}">${n}</button>`).join('')}</div>`;
+ if(LX.kind==='elev')body+=`<div class="kick" style="margin-bottom:6px">Age a sample in</div><div class="chips">${Object.entries(VESSEL).filter(([k])=>k!=='rumcask').map(([k,V])=>`<button class="chip ${LX.vessel===k?'on':''}" data-act="lxset" data-v="vessel|${k}" title="${esc(V.d)}">${V.n}</button>`).join('')}</div><div class="kick" style="margin:10px 0 6px">For</div><div class="chips">${[0,3,6,9,12,18,24,36].map(n=>`<button class="chip ${LX.months===n?'on':''}" data-act="lxset" data-v="months|${n}">${n?n+' months':'Steel only'}</button>`).join('')}</div>`;
+ if(LX.kind==='lees')body+=`<div class="kick" style="margin-bottom:6px">Lees stirring (bâtonnage)</div><div class="chips">${[0,2,4,6,9].map(n=>`<button class="chip ${LX.lees===n?'on':''}" data-act="lxset" data-v="lees|${n}">${n?n+' months':'None'}</button>`).join('')}</div><div class="kick" style="margin:10px 0 6px">Fining and filtering</div><div class="chips">${[['fined','Fined and filtered'],['light','Lightly fined'],['none','Unfined, unfiltered']].map(([k,n])=>`<button class="chip ${LX.fine===k?'on':''}" data-act="lxset" data-v="fine|${k}">${n}</button>`).join('')}</div>`;
+ if(LX.kind==='blend')body+=others.length?`<div class="kick" style="margin-bottom:6px">Blend with</div><div class="chips">${others.map(o=>`<button class="chip ${LX.partner===o.id?'on':''}" data-act="lxset" data-v="partner|${o.id}">${esc(o.name)} · ${o.pts}</button>`).join('')}</div><div class="kick" style="margin:10px 0 6px">${LX.ratio}% this sample, ${100-LX.ratio}% the other</div><input type="range" min="10" max="90" step="5" value="${LX.ratio}" data-lxr="1" style="width:100%">`:`<p class="small mut">Put a second sample on the bench to blend them.</p>`;
+ if(LX.kind==='dosage')body+=`<div class="kick" style="margin-bottom:6px">Dosage trial</div><div class="chips">${Object.entries(DOSAGE).map(([k,D])=>`<button class="chip ${LX.dosage===k?'on':''}" data-act="lxset" data-v="dosage|${k}">${D.n} · ${D.g} g</button>`).join('')}</div>`;
+ const pv=lxPreview(T);
+ body+=`<div class="vlxpre"><div><span>Use</span><b>${LX.take} L</b><input type="range" min="1" max="${Math.max(1,Math.floor(T.L||1))}" value="${LX.take}" data-lxt="1"></div><div><span>The lab predicts</span><b>${pv?pv.J.pts:'—'}</b><i>${pv?esc(wineDef(pv.c,pv.p).n):''}</i></div><button class="btn brass" data-act="lxgo" ${pv?'':'disabled'}>Make the experiment · ${fmt$(LABFEE)}</button></div>
+ <div class="row" style="gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn sm ghost" data-act="labsave" data-v="${T.id}">Save as a recipe</button><button class="btn sm ghost" data-act="wtrialx" data-v="${T.id}">Pour it away</button></div>`;
+ openSheet(`<div class="kick">The lab</div><div class="h2">${esc(T.name)}</div>`,body)}
+const labSrcName=T=>({grapes:'From sample grapes',lot:'Drawn from the cellar',bottle:'Opened from bottles',press:'Straight from the press',blend:'A lab blend',exp:'A lab experiment'}[T.src]||'Sample')+(T.from?' · '+T.from:'');
+function lxChild(T){const c=JSON.parse(JSON.stringify(T.c));let srcs=JSON.parse(JSON.stringify(T.srcs||srcsFor(c)));
+ if(LX.kind==='elev'){c.vessel=LX.months?LX.vessel:'steel';c.months=LX.months}
+ if(LX.kind==='lees'){c.lees=LX.lees;c.fine=LX.fine}
+ if(LX.kind==='dosage'){c.sp=Object.assign({},c.sp||{},{dosage:LX.dosage})}
+ if(LX.kind==='blend'){const O=samples().find(o=>o.id===LX.partner);if(!O)return null;const r=LX.ratio/100;const mix={};const msrc={};c.blend.forEach((b,i)=>{mix[b.v]=(mix[b.v]||0)+b.pct*r;msrc[b.v]=msrc[b.v]||srcs[i]});O.c.blend.forEach((b,i)=>{mix[b.v]=(mix[b.v]||0)+b.pct*(1-r);msrc[b.v]=msrc[b.v]||(O.srcs||[])[i]||{reg:'island',q:1,src:'estate'}});
+  const top=Object.entries(mix).sort((a,b)=>b[1]-a[1]).slice(0,4);const tot=top.reduce((a,x)=>a+x[1],0)||1;c.blend=top.map(([v,p])=>({v,pct:Math.round(p/tot*100),src:'auto'}));const d=100-c.blend.reduce((a,b)=>a+b.pct,0);c.blend[0].pct+=d;srcs=top.map(([v])=>msrc[v]);if(r<.5){for(const k of ['vessel','months','lees','fine','skin','temp','yeast','mlf','harvest'])c[k]=O.c[k]}
+  if(c.style!==O.c.style&&r<.5)c.style=O.c.style}
+ return{c,srcs}}
+function lxPreview(T){const x=lxChild(T);if(!x)return null;const P=winePredict(x.c,T.A,x.srcs);return{c:x.c,p:P.p,J:P.J}}
+ACT.lxk=d=>{LX.kind=d.v;lxRender()};
+ACT.lxset=d=>{const [k,v]=d.v.split('|');LX[k]=['months','lees'].includes(k)?+v:v;lxRender()};
+document.addEventListener('input',e=>{const t=e.target;if(!LX||!t.dataset)return;if(t.dataset.lxr){LX.ratio=+t.value;const k=t.previousElementSibling;if(k)k.textContent=`${LX.ratio}% this sample, ${100-LX.ratio}% the other`}if(t.dataset.lxt){LX.take=+t.value;const b=t.previousElementSibling;if(b)b.textContent=LX.take+' L'}});
+document.addEventListener('change',e=>{const t=e.target;if(LX&&t.dataset&&(t.dataset.lxr||t.dataset.lxt))lxRender()});
+ACT.lxgo=()=>{const T=samples().find(t=>t.id===LX.id);if(!T)return;if(benchFull()){toast(`The bench holds ${benchMax()} samples. Pour one away first.`,'bad');return}if(S.money<LABFEE){toast('Not enough money','bad');return}const take=Math.min(LX.take,T.L);if(take<=0){toast('Nothing left in this sample','bad');return}
+ const x=lxChild(T);if(!x)return;let take2=0;if(LX.kind==='blend'){const O=samples().find(o=>o.id===LX.partner);take2=Math.min(O.L,Math.max(.5,take*(1-LX.ratio/100)/(LX.ratio/100)));O.L=+(O.L-take2).toFixed(2)}
+ S.money-=LABFEE;T.L=+(T.L-take).toFixed(2);const what={elev:LX.months?`${LX.months} months in ${VESSEL[LX.vessel].n.toLowerCase()}`:'steel only',lees:`lees ${LX.lees} mo, ${LX.fine}`,blend:`blend ${LX.ratio}/${100-LX.ratio}`,dosage:DOSAGE[LX.dosage].n}[LX.kind];
+ const N=newSample({name:`${T.name.replace(/ · .*$/,'')} · ${what}`,c:x.c,srcs:x.srcs,A:T.A,src:LX.kind==='blend'?'blend':'exp',from:T.name,L:+(take+take2).toFixed(2),parent:T.id,cost:LABFEE});N.c._seed=T.c._seed||N.c._seed;trialTaste(N);
+ blip('glass');toast(`${N.name}: ${N.pts} points`,'gold');refresh();labOpen(N.id)};
+/* recipes: save what works, publish it as a cuvée, make it */
+ACT.labsave=d=>{labInit();const T=samples().find(t=>t.id===d.v);if(!T)return;const c=JSON.parse(JSON.stringify(T.c));delete c._seed;delete c._brix;const R={id:uid('R'),name:(T.name||'Lab recipe').replace(/ · (cellar sample|press sample|\d+ bottles?)$/,''),c,pts:T.pts,y:yearOf(S.month),from:labSrcName(T),def:(T.p||{}).def||'',tags:((T.p||{}).tags||[]).slice(0,5)};S.vd.recipes.unshift(R);blip('ok');toast('Saved to your recipes','gold');closeSheet();tabs.winery='lab';refresh()};
+ACT.labpub=d=>{const R=S.vd.recipes.find(r=>r.id===d.v);if(!R)return;if(R.cid&&S.wine.cuvees.some(c=>c.id===R.cid)){toast('Already published');return}const c=JSON.parse(JSON.stringify(R.c));c.id=uid('C');c.name=R.name;c.tested=R.y;c.known=[];S.wine.cuvees.push(c);R.cid=c.id;chron(`A lab recipe becomes a cuvée: ${R.name}`,'pub'+R.id);blip('big');toast(`${R.name} is a cuvée now: it is in your Cuvées, the presses and the vineyard links`,'gold');refresh()};
+ACT.labmake=d=>{const R=S.vd.recipes.find(r=>r.id===d.v);if(!R)return;if(!R.cid||!S.wine.cuvees.some(c=>c.id===R.cid))ACT.labpub(d);WP={cid:R.cid,L:1000};wpRender()};
+ACT.labren=d=>{const R=S.vd.recipes.find(r=>r.id===d.v);if(!R)return;const el=document.querySelector(`[data-labname="${d.v}"]`);if(el){R.name=el.value.slice(0,40)||R.name;const c=S.wine.cuvees.find(x=>x.id===R.cid);if(c)c.name=R.name}toast('Renamed');refresh()};
+ACT.labdelr=d=>{if(!armed('r'+d.v))return;S.vd.recipes=S.vd.recipes.filter(r=>r.id!==d.v);refresh()};
+ACT.labedit=d=>{const R=S.vd.recipes.find(r=>r.id===d.v);if(!R)return;if(!R.cid||!S.wine.cuvees.some(c=>c.id===R.cid))ACT.labpub(d);const b=document.createElement('button');b.dataset.act='wedit';b.dataset.v=R.cid;ACT.wedit&&ACT.wedit({v:R.cid})};
+labHTML=function(){wInit();labInit();const Ts=samples().slice().reverse();const on=onBench();const mx=benchMax();
+ let h=`<div class="card flat nogroup vlabhead"><div class="vlabtop"><div class="sp"><div class="kick">Le laboratoire</div><div class="h3" style="margin:4px 0">Small volumes, real wine.</div><p class="small mut" style="margin:0">Draw a few litres from a lot in the cellar, open bottles from stock, send part of every pressing here, or order sample grapes. Experiment, taste side by side, save what works as a recipe, publish it as a cuvée and make it. The lab ages its samples ${LAB_SPEED} months for every month that passes.</p></div>
+ <div class="labbench">${Array.from({length:mx},(_,i)=>`<i class="${i<on.length?'on':''}"></i>`).join('')}<span>${on.length} of ${mx} on the bench</span></div></div>
+ <div class="vlabsrc"><div class="vls"><div class="kick">From the cellar</div>${S.wine.lots.filter(l=>l.L>=100).slice(0,6).map(l=>`<div class="vlsr"><span class="sp">${esc(l.name)} <i class="mut">${l.stage} · ${fmtN(l.L)} L</i></span>${[5,10,25].map(n=>`<button class="chip" data-act="labfromlot" data-v="${l.id}|${n}">${n} L</button>`).join('')}</div>`).join('')||'<p class="small mut">No wine in the cellar yet.</p>'}</div>
+ <div class="vls"><div class="kick">From bottles</div>${S.products.filter(P=>P.wine&&P.stock>0).slice(0,6).map(P=>`<div class="vlsr"><span class="sp">${esc(P.name)} <i class="mut">${fmtN(P.stock)} bottles</i></span>${[1,3,6].map(n=>`<button class="chip" data-act="labfrombottle" data-v="${P.id}|${n}">${n}</button>`).join('')}</div>`).join('')||'<p class="small mut">No bottles in stock.</p>'}</div>
+ <div class="vls"><div class="kick">From every pressing</div><p class="small mut" style="margin:0 0 6px">Litres of each new lot that go straight to the lab bench.</p><div class="chips">${[0,5,10,20,40].map(n=>`<button class="chip ${S.vd.labDiv===n?'on':''}" data-act="labdiv" data-v="${n}">${n?n+' L':'Off'}</button>`).join('')}</div>
+ <div class="kick" style="margin:12px 0 6px">Sample grapes · ${TRIAL_L} L</div><div class="chips">${S.wine.cuvees.slice(0,8).map(c=>`<button class="chip" data-act="wtrialc" data-v="${c.id}">${esc(c.name||'Untitled')} · ${fmt$(trialCost(c))}</button>`).join('')||'<span class="small mut">Write a cuvée first.</span>'}</div></div></div></div>`;
+ h+=`<div class="sec"><h2 class="h2">On the bench</h2><span class="kick">click a sample to experiment</span></div>`;
+ h+=Ts.length?`<div class="labgrid">${Ts.map(T=>{const p=T.p||{};const best=(T.log||[]).reduce((a,b)=>!a||b.pts>a.pts?b:a,null);const kids=samples().filter(x=>x.parent===T.id).length;
+  return`<div class="card flat trial ${T.state} vsamp" data-act="labopen" data-v="${T.id}"><div class="row" style="gap:14px;align-items:flex-start"><div class="trg">${wineGlassSVG(p.col||'#7a1e2e',T.c.style,{w:52})}</div><div class="sp"><div class="kick">${esc(labSrcName(T))}</div><div class="h3" style="margin:2px 0">${esc(T.name)}</div><div class="small mut">${esc(p.def||'')} · ${fmtN(T.L==null?TRIAL_L:T.L)} L · lab age ${ageTxt(T.A)}${kids?` · ${kids} experiment${kids>1?'s':''}`:''}</div></div><div style="text-align:right"><div class="pts">${T.pts}<small>NOW</small></div>${best?`<div class="small mut">best ${best.pts}</div>`:''}</div></div>
+  <div class="small" style="margin-top:6px">${(p.tags||[]).slice(0,6).map(t=>`<span class="chip">${esc(t)}</span>`).join(' ')}</div>
+  <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn xs brass" data-act="labopen" data-v="${T.id}">Experiment</button><button class="btn xs ghost" data-act="labsave" data-v="${T.id}">Save recipe</button><button class="btn xs ghost" data-act="wtrialx" data-v="${T.id}">Pour away</button></div></div>`}).join('')}</div>`:`<div class="empty">The bench is empty. Draw a sample from the cellar, open a bottle, or set litres from every pressing.</div>`;
+ h+=`<div class="sec"><h2 class="h2">Recipes</h2><span class="kick">what the lab found</span></div>`;
+ h+=S.vd.recipes.length?`<div class="vrecs">${S.vd.recipes.map(R=>{const pub=R.cid&&S.wine.cuvees.some(c=>c.id===R.cid);return`<div class="card flat vrec2"><div class="row"><div class="sp"><div class="kick">${esc(R.from)} · Year ${R.y}</div><input class="vrecn" data-labname="${R.id}" value="${esc(R.name)}" maxlength="40"></div><div class="pts">${R.pts}<small>LAB</small></div></div>
+  <div class="small mut" style="margin:4px 0 8px">${esc(R.def)} · ${R.c.blend.map(b=>`${VAR[b.v].n} ${b.pct}%`).join(', ')} · ${R.c.months?`${R.c.months} months in ${VESSEL[R.c.vessel].n.toLowerCase()}`:'steel'}</div>
+  <div class="row" style="gap:8px;flex-wrap:wrap">${pub?'<span class="tag g">Published as a cuvée</span>':`<button class="btn xs brass" data-act="labpub" data-v="${R.id}">Publish as a cuvée</button>`}<button class="btn xs ${pub?'brass':'ghost'}" data-act="labmake" data-v="${R.id}">Make it</button><button class="btn xs ghost" data-act="labren" data-v="${R.id}">Rename</button><span class="sp"></span><button class="btn xs ghost ${_arm==='r'+R.id?'danger':''}" data-act="labdelr" data-v="${R.id}">${_arm==='r'+R.id?'Delete it?':'Delete'}</button></div></div>`}).join('')}</div>`:`<p class="small mut">Save a sample you like and it becomes a recipe here.</p>`;
+ return h};
+/* samples that are poured to nothing leave the bench */
+{const _tm=trialsMonth;trialsMonth=function(L){_tm(L);S.wine.trials=samples().filter(t=>t.L==null||t.L>0||t.state!=='on')}}
+
+/* ===================================================================
+   The automation desk: everything that runs by itself, in one place
+   =================================================================== */
+function autoHTML(){const W=S.wine;const P=S.products.filter(p=>p.wine);const on=x=>x?'<span class="tag g">On</span>':'<span class="tag">Off</span>';
+ const row=(t,d,ctl)=>`<div class="autorow"><div class="sp"><b>${t}</b><span class="small mut">${d}</span></div>${ctl}</div>`;
+ let h=`<p class="small mut nogroup">Everything that runs by itself, and what it will do next. Change a switch here or on the page it belongs to: they are the same setting.</p>`;
+ h+=`<div class="vautog"><div class="card flat vauto"><div class="vah"><span class="vanum">1</span><div><div class="kick">In the vines</div><div class="h3">Harvest and press</div></div></div>
+  ${W.plots.map(p=>row(esc(p.name),`${VAR[p.v].n} · picked on ${doyTxt(p.hd||250)} · ${p.auto?'pressed the same day as '+esc((W.cuvees.find(c=>c.id===p.auto)||{}).name||'a cuvée'):'grapes kept in the cellar (unpressed grapes go to the co-op after a month)'}`,`<select class="vasel" data-vauto="${p.id}"><option value="">Keep the grapes</option>${W.cuvees.filter(c=>c.blend.some(b=>(p.mix||[{v:p.v}]).some(m=>m.v===b.v))).map(c=>`<option value="${c.id}" ${p.auto===c.id?'selected':''}>${esc(c.name||'Cuvée')}</option>`).join('')}</select>`)).join('')||'<p class="small mut">No vines yet.</p>'}
+  ${row('Vineyard calendar','Pruning, spraying, green harvest: the vineyard manager does each task in its month.',`<button class="btn xs ${S.vd.crew?'brass':'ghost'}" data-act="vcrew">${S.vd.crew?'Manager on':'Do it myself'}</button>`)}</div>`;
+ h+=`<div class="card flat vauto"><div class="vah"><span class="vanum">2</span><div><div class="kick">In the cellar</div><div class="h3">Care and samples</div></div></div>
+  ${row('Topping up the barrels',S.vd.hand?'Done every month'+(S.floor.items.some(i=>i.m==='w_topper')?' by the topping-up station.':' by your cellar hand.'):'Not done: air gets into barrels and wines can turn.',on(S.vd.hand))}
+  ${row('Press samples for the lab',S.vd.labDiv?`${S.vd.labDiv} L of every new lot go to the lab bench.`:'Off.',`<div class="chips">${[0,5,10,20].map(n=>`<button class="chip ${S.vd.labDiv===n?'on':''}" data-act="labdiv" data-v="${n}">${n?n+' L':'Off'}</button>`).join('')}</div>`)}
+  ${row('Planned pressings',`${(W.queue||[]).filter(q=>q.state!=='done').length} waiting for their harvest month.`,`<button class="btn xs ghost" data-act="tab" data-k="vigne" data-v="domaine">See the calendar</button>`)}</div>`;
+ h+=`<div class="card flat vauto vautow"><div class="vah"><span class="vanum">3</span><div><div class="kick">Bottles</div><div class="h3">Bottling, stock, price and release</div></div></div>
+  ${P.length?`<div class="vatable"><div class="vath"><span>Wine</span><span>Stock</span><span>Keep in stock</span><span>Price</span><span>Release at peak</span></div>${P.map(x=>`<div class="vatr"><span><b>${esc(x.name)}</b><i class="mut small">${x.pts} pts · ${fmt$(x.price)}</i></span><span class="mono">${fmtN(x.stock)}</span>
+   <span><button class="chip ${x.restock?'on':''}" data-act="vapauto" data-v="stock|${x.id}">${x.restock?`Below ${x.restock.min}: make ${fmtN(x.restock.L)} L`:'Off'}</button></span>
+   <span>${['value','market','premium'].map(k=>`<button class="chip ${x.autoPrice===k?'on':''}" data-act="vapauto" data-v="price|${x.id}|${k}">${k}</button>`).join('')}</span>
+   <span><button class="chip ${x.autoPeak?'on':''}" data-act="vapauto" data-v="peak|${x.id}">${x.autoPeak?'Held until its peak':'Off'}</button></span></div>`).join('')}</div>`:'<p class="small mut">Bottle a wine first.</p>'}
+  <p class="small mut" style="margin:8px 0 0">Keep in stock plans a new pressing from the same cuvée when stock runs low, and bottles it into the same product when it is ready. Price follows the market at value, market or premium. Release at peak holds a young wine back and releases it when it peaks.</p></div>`;
+ h+=`<div class="card flat vauto"><div class="vah"><span class="vanum">4</span><div><div class="kick">Selling</div><div class="h3">People who sell for you</div></div></div>
+  ${row('Brand ambassadors',Object.keys(S.vd.amb||{}).length?Object.keys(S.vd.amb).map(k=>(AMB.find(a=>a.id===k)||{}).n).join(', ')+': they pour your best wine every month.':'None hired.',`<button class="btn xs ghost" data-act="tab" data-k="aura" data-v="recog">Recognition</button>`)}
+  ${row('Cellar door and tours',hasM('cellardoor')||hasM('tastingbar')?'Visitors buy at the cellar door every month.':'No cellar door on the floor yet.',`<button class="btn xs ghost" data-act="vgofloor">The chai</button>`)}</div></div>`;
+ return h}
+ACT.vapauto=d=>{const [k,pid,v]=d.v.split('|');const P=S.products.find(x=>x.id===pid);if(!P)return;if(k==='peak'){P.autoPeak=!P.autoPeak;if(!P.autoPeak)P.hold=false}if(k==='price')P.autoPrice=P.autoPrice===v?null:v;if(k==='stock')P.restock=P.restock?null:{min:120,L:1200};blip('tap');refresh()};
+ACT.vcrew=()=>{S.vd.crew=S.vd.crew?0:1;blip('tap');refresh()};
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.vauto&&S){const p=S.wine.plots.find(x=>x.id===t.dataset.vauto);if(p){p.auto=t.value||null;p.hd=plotTarget(p);toast(p.auto?'The cellar will press it on the day':'The grapes will wait in the cellar');refresh()}}});
+addTabs('winery',Object.assign([['auto','Automation',()=>autoHTML()]],{base:'cellar'}));
+
+/* ===================================================================
+   The grape market: buy fresh grapes from regions picking right now.
+   They wait in the cold room for the press until the end of next month.
+   =================================================================== */
+const gKey=(r,v)=>r+'|'+v;
+function bought(){S.vd.bought=S.vd.bought||{};return S.vd.bought}
+function gPrice(r,v,hv){const R=REG[r];return VAR[v].kg*R.pm*(1.4-vintQ(r,yearOf(S.month))*.4)*({ice:3,noble:2.5,late:1.2,early:.95}[hv]||1)}
+ACT.gbuy=d=>{const [r,v,kgs]=d.v.split('|');const kg=+kgs;const R=REG[r];if(!R||!harvestOpen(r,S.month)){toast(`${R?R.n:'That region'} is not picking now`,'bad');return}const cost=Math.round(kg*gPrice(r,v));if(S.money<cost){toast('Not enough money','bad');return}
+ S.money-=cost;const B=bought();const k=gKey(r,v);B[k]=B[k]||{kg:0,m:S.month,q:+(R.q*vintQ(r,yearOf(S.month))).toFixed(2)};B[k].kg+=kg;B[k].m=S.month;blip('coin');toast(`${fmtN(kg)} kg of ${VAR[v].n} from ${R.n} in the cold room`,'gold');refresh()};
+ACT.gsell=d=>{const B=bought();const b=B[d.v];if(!b)return;const [r,v]=d.v.split('|');const back=Math.round(b.kg*gPrice(r,v)*.5);S.money+=back;delete B[d.v];toast(`Sold to the co-op for ${fmt$(back)}`);refresh()};
+{const _sf=srcFor;srcFor=function(b,m,hv){if(b.src&&b.src!=='auto')return b.src;if((S.wine.stock[b.v]||0)>0)return'estate';if(S.vd){const B=bought();const k=Object.keys(B).filter(k=>k.endsWith('|'+b.v)&&B[k].kg>0).sort((a,c)=>B[c].q-B[a].q)[0];if(k)return k.split('|')[0]}return _sf(b,m,hv)}}
+function coveredByBought(c,L){if(!S.vd)return false;const B=bought();const kgL=kgPerL(c),tot=c.blend.reduce((a,b)=>a+b.pct,0)||1;let any=false;
+ for(const b of c.blend){const s=srcFor(b,S.month,c.harvest);if(s==='estate')continue;const kg=Math.ceil(L*kgL*b.pct/tot);const x=B[gKey(s,b.v)];if(!x||x.kg<kg)return false;any=true}return any}
+{const _lp=lotPlan;lotPlan=function(c,L){if(coveredByBought(c,L)){const p0=c._paid,c0=c._chill;c._paid=1;c._chill=1;try{const r=_lp(c,L);r.fromBought=1;return r}finally{if(p0===undefined)delete c._paid;else c._paid=p0;if(c0===undefined)delete c._chill;else c._chill=c0}}return _lp(c,L)}}
+{const _sl=startLot;startLot=function(cid,L){const c=S.wine.cuvees.find(x=>x.id===cid);const use=c&&coveredByBought(c,L);const r=_sl(cid,L);if(r.ok&&use){const B=bought();const kgL=kgPerL(c),tot=c.blend.reduce((a,b)=>a+b.pct,0)||1;for(const b of c.blend){const s=srcFor(b,S.month,c.harvest);if(s==='estate')continue;const k=gKey(s,b.v);if(B[k]){B[k].kg-=Math.ceil(L*kgL*b.pct/tot);if(B[k].kg<=0)delete B[k]}}}return r}}
+{const _vm=vineMonth;vineMonth=function(L){_vm(L);if(!S.vd)return;const B=bought();let back=0;for(const [k,b] of Object.entries(B)){if(S.month-b.m>=1){const [r,v]=k.split('|');back+=b.kg*gPrice(r,v)*.4;delete B[k]}}if(back>20){S.money+=Math.round(back);L.lines.push(`Bought grapes left too long went to the co-op for ${fmt$(Math.round(back))}.`)}}}
+function grapeBuyHTML(){const B=bought();const open=RKEYS.filter(r=>!REG[r].must&&r!=='island'&&harvestOpen(r,S.month));const y=yearOf(S.month);
+ let h=`<div class="card flat nogroup vgbuy"><div class="row"><div class="sp"><div class="kick">Buy grapes today · ${MONTHS[(S.month-1)%12]}</div><div class="h3" style="margin:4px 0">Regions picking now</div><p class="small mut" style="margin:0">Bought grapes wait in the cold room. A new pressing uses them first, without paying again. Press them before the end of next month, or they go to the co-op at a loss. Must (juice) is on sale every month below.</p></div></div>`;
+ h+=open.length?`<div class="vgrid">${open.slice(0,12).map(r=>{const R=REG[r];return`<div class="vgr"><div class="row"><b class="sp">${esc(R.n)}</b><span class="tag ${vintQ(r,y)>1?'g':''}">${vintWord(vintQ(r,y))}</span></div><span class="small mut">${esc(R.c||'')}</span>${R.vars.slice(0,6).map(v=>`<div class="vgv"><span class="sp">${VAR[v].n} <i class="mut">${fmt$(gPrice(r,v))}/kg</i></span>${[500,1500,3000].map(kg=>`<button class="chip" data-act="gbuy" data-v="${r}|${v}|${kg}">${kg>=1000?kg/1000+' t':kg+' kg'}</button>`).join('')}</div>`).join('')}</div>`}).join('')}</div>`:`<p class="small mut" style="margin-top:10px">No region is picking this month. Buy must, or plan a pressing for the harvest on the Calendar.</p>`;
+ const ks=Object.keys(B);if(ks.length)h+=`<div class="kick" style="margin:14px 0 6px">In your cold room</div>${ks.map(k=>{const [r,v]=k.split('|');const b=B[k];return`<div class="autorow"><div class="sp"><b>${fmtN(b.kg)} kg ${VAR[v].n}</b><span class="small mut">${esc(REG[r].n)} · bought ${MONTHS[(b.m-1)%12]} · press by the end of ${MONTHS[(b.m)%12]}</span></div><button class="btn xs brass" data-act="vgopress">Press a wine</button><button class="btn xs ghost" data-act="gsell" data-v="${k}">Sell to the co-op</button></div>`}).join('')}`;
+ return h+`</div>`}
+ACT.vgopress=()=>{tabs.winery='cuvees';go('winery')};
+
+/* ===================================================================
+   VENDANGE III · more wine, more rivals, a world that moves
+   - farming: conventional, organic conversion, biodynamic; per-plot green harvest,
+     leaf thinning and cover crops, all changing yield and the wine
+   - Le Classement: every January the hundred houses and you are ranked
+   - the Domaine page shows what is happening and what is coming
+   =================================================================== */
+const FARM={conv:{n:'Conventional',d:'Synthetic sprays when needed. Full yields.',y:1,q:0,cost:0},organic:{n:'Organic',d:'Copper, sulphur, compost, ploughing. Three years of conversion, then the Agriculture Biologique seal.',y:.9,q:.6,cost:110},bio:{n:'Biodynamic',d:'Organic, plus preparations, composts and the lunar calendar. Needs organic. Two more years for the seal.',y:.85,q:1.1,cost:190}};
+const PRAC={green:{n:'Green harvest',d:'Cut a quarter of the bunches in July. Fewer grapes, more concentration.',y:.75,q:.8,b:.4,cost:.06},leaf:{n:'Leaf thinning',d:'Open the fruit zone to air and light: less rot, riper skins.',y:.97,q:.4,b:.3,cost:.04,rot:.5},cover:{n:'Cover crop',d:'Grass and flowers between the rows: living soil, a little competition.',y:.95,q:.3,b:0,cost:.02,health:1}};
+function farmInit(){S.vd.farm=S.vd.farm||{mode:'conv',since:S.month};for(const p of S.wine.plots)p.prac=p.prac||{}}
+function farmMode(){farmInit();return S.vd.farm.mode}
+ACT.vfarm=d=>{farmInit();const F=S.vd.farm;if(d.v===F.mode)return;if(d.v==='bio'&&F.mode!=='organic'&&!S.seals.organic){toast('Biodynamic farming starts from organic','bad');return}F.mode=d.v;F.since=S.month;if(d.v==='conv'){S.seals.organic=0;S.seals.carbon=0}chron(`The vines go ${FARM[d.v].n.toLowerCase()}`,'farm'+d.v+S.month);blip('ok');refresh()};
+ACT.vprac=d=>{const [pid,k]=d.v.split('|');const p=S.wine.plots.find(x=>x.id===pid);if(!p)return;p.prac=p.prac||{};p.prac[k]=p.prac[k]?0:1;blip('tap');refresh()};
+function plotQ(p){const F=FARM[farmMode()];let q=F.q*(S.vd.farm.mode==='conv'?0:Math.min(1,(S.month-S.vd.farm.since)/24));for(const [k,P] of Object.entries(PRAC))if(p.prac&&p.prac[k])q+=P.q;return q}
+function plotY(p){let y=FARM[farmMode()].y;for(const [k,P] of Object.entries(PRAC))if(p.prac&&p.prac[k])y*=P.y;return y}
+{const _pk=plotKg;plotKg=function(p,d,y){return Math.round(_pk(p,d,y)*plotY(p))}}
+{const _ba=brixAt;brixAt=function(v,d,y){let b=_ba(v,d,y);if(S&&S.vd&&S.wine){const p=S.wine.plots.find(x=>(x.mix||[{v:x.v}]).some(m=>m.v===v));if(p&&p.prac)for(const [k,P] of Object.entries(PRAC))if(p.prac[k])b+=P.b;if(S.vd.hot===y)b+=1.2}return+b.toFixed(1)}}
+/* farming costs every month, conversion turns into seals */
+function farmMonth(L){farmInit();const F=S.vd.farm;const vines=S.wine.plots.reduce((a,p)=>a+p.vines,0);let c=vines*FARM[F.mode].cost/1000;for(const p of S.wine.plots)for(const [k,P] of Object.entries(PRAC))if(p.prac&&p.prac[k])c+=p.vines*P.cost/12;c=Math.round(c);if(c>0){S.money-=c;L.lines.push(`Farming the vines (${FARM[F.mode].n.toLowerCase()}${S.wine.plots.some(p=>Object.values(p.prac||{}).some(Boolean))?', with extra vineyard work':''}): ${fmt$(c)}.`)}
+ if(F.mode==='organic'&&!S.seals.organic&&S.month-F.since>=36){S.seals.organic=1;L.lines.push('Three years of organic farming: your wines can carry the Agriculture Biologique seal.');chron('Certified organic','organic');if(S.vd)visAdd(2,'Certified organic')}
+ if(F.mode==='bio'&&S.seals.organic&&!S.seals.carbon&&S.month-F.since>=24){S.seals.carbon=1;L.lines.push('Two years of biodynamic farming: your wines can carry the Biodynamie seal.');chron('Certified biodynamic','bio');if(S.vd)visAdd(3,'Certified biodynamic')}
+ for(const p of S.wine.plots){if(p.prac&&p.prac.cover)p.health=Math.min(1,(p.health||1)+.02);if(F.mode!=='conv')p.health=Math.min(1,(p.health||1)+.01)}}
+{const _sm=salesMonth;salesMonth=function(L){_sm(L);try{if(S.vd&&S.wine)farmMonth(L)}catch(e){console.warn(e)}}}
+/* the vineyard's work goes into the wine: a snapshot at pressing, like the sugar */
+function estatePQ(c){let q=0,n=0;for(const b of c.blend){const p=S.wine.plots.find(x=>(x.mix||[{v:x.v}]).some(m=>m.v===b.v));if(p){q+=plotQ(p)*b.pct;n+=b.pct}}return n?q/n:0}
+{const _sl=startLot;startLot=function(cid,L){const c=S.wine.cuvees.find(x=>x.id===cid);if(c&&S.vd)c._pq=+estatePQ(c).toFixed(2);const r=_sl(cid,L);if(c)delete c._pq;return r}}
+{const _wj=wineJudge;wineJudge=function(c,p,cap){const J=_wj(c,p,cap);if(!S||!S.vd||!c||!c._pq||!p||!p._src)return J;const es=(p._src||[]).filter(s=>s==='estate'||s==='island').length/Math.max(1,(p._src||[]).length);if(es>0&&J.pts<99)J.pts=Math.min(99,Math.round(J.pts+c._pq*es));return J}}
+function farmHTML(){farmInit();const F=S.vd.farm;const prog=F.mode==='organic'?Math.min(1,(S.month-F.since)/36):F.mode==='bio'?Math.min(1,(S.month-F.since)/24):0;
+ return`<div class="card flat nogroup vfarmc"><div class="row" style="align-items:flex-start;gap:16px"><div class="sp"><div class="kick">How you farm</div><div class="h3" style="margin:4px 0">${FARM[F.mode].n}</div><p class="small mut" style="margin:0">${esc(FARM[F.mode].d)}${F.mode!=='conv'?` ${Math.round(prog*100)}% of the way to the seal.`:''}</p>${F.mode!=='conv'?`<div class="vq"><i style="width:${Math.round(prog*100)}%"></i></div>`:''}</div>
+ <div class="chips">${Object.entries(FARM).map(([k,X])=>`<button class="chip ${F.mode===k?'on':''}" data-act="vfarm" data-v="${k}" title="${esc(X.d)}">${X.n}${X.y<1?` · yield ${Math.round(X.y*100)}%`:''}</button>`).join('')}</div></div></div>`}
+function pracHTML(p){p.prac=p.prac||{};return`<div class="kick" style="margin:10px 0 6px">Vineyard work on this plot</div><div class="chips">${Object.entries(PRAC).map(([k,P])=>`<button class="chip ${p.prac[k]?'on':''}" data-act="vprac" data-v="${p.id}|${k}" title="${esc(P.d)}">${P.n}${P.y<1?` · ${Math.round((1-P.y)*100)}% fewer grapes`:''}</button>`).join('')}</div>`}
+{const _vh=vignobleHTML;vignobleHTML=function(){let h=_vh();h=h.replace('<div class="vplots">',farmHTML()+'<div class="vplots">');for(const p of S.wine.plots){const mk=`data-act="vuproot" data-v="${p.id}">Pull out</button></div></div>`;h=h.replace(mk,mk.replace('</div></div>','</div>'+pracHTML(p)+'</div>'))}return h}}
+/* ===================================================================
+   Le Classement: the hundred houses and you, ranked every January
+   =================================================================== */
+const CLASSN=[[1,'Premier Grand Cru Classé'],[6,'Grand Cru Classé'],[16,'Premier Cru'],[36,'Cru Bourgeois'],[61,'Vin de qualité'],[999,'Not classified']];
+const classOf=r=>(CLASSN.find(([n])=>r<=n)||CLASSN[CLASSN.length-1])[1];
+function houseScore(){const R=houseRep();const best=S.products.filter(P=>P.pts&&P.made>0).map(P=>P.pts).sort((a,b)=>b-a);const top=best.slice(0,3);const avg=top.length?top.reduce((a,b)=>a+b,0)/top.length:70;return +(avg*.55+(R.v||0)*.15+visOf()*.22+Math.min(10,(S.badges||[]).length*.8)+Math.min(6,(S.trophies||[]).length*1.2)).toFixed(2)}
+function classement(y){S.vd.cls=S.vd.cls||{};if(S.vd.cls[y])return S.vd.cls[y];const H=vHouses();const RW=vWines(y);const r=srng(hashS('cls'+y+S.wine.seed));
+ const rows=H.map(h=>{const ws=RW.filter(w=>w.house===h.name).map(w=>w.pts).sort((a,b)=>b-a).slice(0,3);const avg=ws.length?ws.reduce((a,b)=>a+b,0)/ws.length:h.q;const sp=(S.vd.specials||[]).filter(s=>s.house===h.name&&s.y===y).length;return{n:h.name,reg:h.reg,s:+(avg*.55+h.q*.15+(h.tier||1)*4.2+sp*1.5+(r()*3-1.5)).toFixed(2)}});
+ rows.push({n:S.house,reg:'home',s:houseScore(),you:1});rows.sort((a,b)=>b.s-a.s);rows.forEach((x,i)=>x.rank=i+1);const prev=S.vd.cls[y-1];if(prev){for(const x of rows){const o=prev.rows.find(z=>z.n===x.n);x.mv=o?o.rank-x.rank:0}}
+ S.vd.cls[y]={y,rows:rows.map(({n,reg,s,rank,mv,you})=>({n,reg,s,rank,mv,you}))};const keys=Object.keys(S.vd.cls).map(Number).sort((a,b)=>a-b);while(keys.length>6)delete S.vd.cls[keys.shift()];return S.vd.cls[y]}
+{const _ay=awardsYear;awardsYear=function(L,y){_ay(L,y);try{const C=classement(y);const me=C.rows.find(x=>x.you);const prev=S.vd.cls[y-1]&&S.vd.cls[y-1].rows.find(x=>x.you);L.lines.push(`Le Classement, Year ${y}: ${S.house} is number ${me.rank} of ${C.rows.length}${prev?` (${me.rank<prev.rank?'up '+(prev.rank-me.rank):me.rank>prev.rank?'down '+(me.rank-prev.rank):'unchanged'})`:''}: ${classOf(me.rank)}.`);if(prev&&me.rank<prev.rank){S.prestige+=(prev.rank-me.rank)*4;visAdd(Math.min(6,(prev.rank-me.rank)*.3),'Up in Le Classement')}if(me.rank<=16)chron(`${classOf(me.rank)} in Le Classement`,'cls'+classOf(me.rank))}catch(e){console.warn(e)}}}
+function classHTML(){const y=yearOf(S.month);const yy=y-1>=1?y-1:y;const C=S.vd.cls&&(S.vd.cls[yy]||S.vd.cls[y])||classement(yy);const me=C.rows.find(x=>x.you);const now=houseScore();
+ const arrow=mv=>mv>0?`<span class="up">▲ ${mv}</span>`:mv<0?`<span class="dn">▼ ${-mv}</span>`:'<span class="mut">·</span>';
+ let h=`<div class="card flat nogroup vclh"><div class="vclme"><span class="kick">Your place · Year ${C.y}</span><b>${me.rank}</b><span>of ${C.rows.length}</span></div><div class="sp"><div class="h3" style="margin:0 0 4px">${classOf(me.rank)}</div><p class="small mut" style="margin:0">Every January the trade ranks every house: its three best wines of the year, its name and recognition, its prizes and the special editions it launched. Climb it and the press, the juries and the buyers take you more seriously. Your score today: <b>${now}</b>${C.rows[15]?`; the Premier Cru line is at about ${C.rows[15].s}`:''}.</p></div></div>`;
+ const show=C.rows.filter(x=>x.rank<=25||Math.abs(x.rank-me.rank)<=3);let last=0;
+ h+=`<div class="card flat vcls">${show.map(x=>{const gap=x.rank-last>1?'<div class="vclgap">· · ·</div>':'';last=x.rank;const cl=classOf(x.rank);const head=[1,2,7,17,37,62].includes(x.rank)?`<div class="vclcat">${cl}</div>`:'';return gap+head+`<div class="vclr ${x.you?'you':''}"><span class="vclrk">${x.rank}</span><b class="sp">${esc(x.n)}</b><span class="mut small">${REG[x.reg]?esc(REG[x.reg].n):x.you?esc(S.island):''}</span><span class="mono">${x.s.toFixed(1)}</span><span class="vclmv">${arrow(x.mv||0)}</span></div>`}).join('')}</div>`;return h}
+addTabs('aura',Object.assign([['classement','Le Classement',()=>classHTML()]],{base:'perception'}));
+/* ===================================================================
+   The Domaine page: what is happening, what is coming
+   =================================================================== */
+function comingUp(){const out=[];const doy=dayOfYear(),y=yearOf(S.month),now=(S.month-1)*30+(S.vd.day||1);
+ for(const p of S.wine.plots)if(p.age>=36&&p.hy!==y&&p.hd>=doy)out.push({d:p.hd-doy,t:`Vendange in ${p.name}`,k:'vine'});
+ for(const X of (typeof SHOWS!=='undefined'?SHOWS:[])){const dt=daysTo(X);if(dt<=120)out.push({d:dt,t:X.n+(showEntry(X).e.length?` · ${showEntry(X).e.length} of your wines entered`:''),k:'show'})}
+ for(const e of (S.vd.events||[]))if(!e.done){const T=TASTINGS.find(x=>x.id===e.t);if(T)out.push({d:e.at-(S.month*30+(S.vd.day||1)),t:T.n+' · '+T.city,k:'tasting'})}
+ for(const l of S.wine.lots)if(l.stage!=='ready'&&l.left!=null&&l.left<=2)out.push({d:l.left*30,t:`${l.name} ready to bottle`,k:'cellar'});
+ for(const M of MAGS)if(M.tier&&M.sch&&M.kind!=='awards'){const mo=(S.month-1)%12+1;let k=0;for(let i=0;i<12;i++){if(M.sch.includes((mo-1+i)%12+1)){k=i;break}}out.push({d:k*30+(30-(S.vd.day||1)),t:`${M.n}, next issue`,k:'press'})}
+ const o2=out.filter(x=>x.d>=0).sort((a,b)=>a.d-b.d);let np=0;return o2.filter(x=>x.k!=='press'||np++<2).slice(0,7)}
+function domaineNow(){const F=(S.vd.feed||[]).slice(0,5);const C=comingUp();const ico={vine:'❦',show:'✦',tasting:'◇',cellar:'▥',press:'¶'};
+ return`<div class="vnow"><div class="card flat vnowc"><div class="kick">Coming up</div>${C.map(x=>`<div class="vnr"><span class="vni">${ico[x.k]||'·'}</span><span class="sp">${esc(x.t)}</span><span class="mono small">${x.d<=0?'today':x.d===1?'tomorrow':'in '+x.d+' days'}</span></div>`).join('')||'<p class="small mut">A quiet season.</p>'}</div>
+ <div class="card flat vnowc"><div class="kick">The trade this month</div>${F.map(f=>`<div class="vnr"><span class="vni">·</span><span class="sp"><b>${esc(f.h)}</b> ${esc(f.t)}</span></div>`).join('')||'<p class="small mut">Nothing yet. Let the days run.</p>'}<button class="btn xs ghost" data-act="tab" data-k="aura" data-v="trade" style="margin-top:8px">The trade</button></div></div>`}
+{const _i=SCREENS.island;SCREENS.island=()=>{let h=_i();try{const at=h.indexOf('<div class="sec"');const add=domaineNow();if(at>0)h=h.slice(0,at)+add+h.slice(at);else h+=add}catch(e){}return h}}
+{const _go=ACT.tab;ACT.tab=d=>{if(d.k==='aura'&&view!=='aura'){tabs.aura=d.v;go('aura');return}_go(d)}}
+
+ACT.wcave=()=>{CAT='sparkle';ACT.catalog()};
+
+/* ===================================================================
+   VENDANGE III · the house plan
+   Seven rooms across the top, an index of chapters down the side.
+   Vignoble · Le chai · Cuverie · Maison · Marché · Renommée, from the Domaine.
+   =================================================================== */
+DESKUI.SECTIONS.splice(0,DESKUI.SECTIONS.length,'island','vigne','floor','winery','atelier','market','aura');
+Object.assign(DESKUI.NAMES,{island:'Domaine',vigne:'Vignoble',floor:'Le chai',winery:'Cuverie',atelier:'Maison',market:'Marché',aura:'Renommée'});
+IC.vigne='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M12 3v4M12 7c-3 0-5 2-5 5M12 7c3 0 5 2 5 5"/><circle cx="9" cy="14" r="1.6"/><circle cx="12" cy="16.5" r="1.6"/><circle cx="15" cy="14" r="1.6"/><circle cx="12" cy="12.5" r="1.6"/><circle cx="10.5" cy="19" r="1.6"/><circle cx="13.5" cy="19" r="1.6"/></svg>';
+IC.floor='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="7" cy="9" rx="4" ry="5"/><ellipse cx="17" cy="9" rx="4" ry="5"/><path d="M3 9h8M13 9h8M3 19h18M5 14v5M19 14v5"/></svg>';
+IC.winery='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0z"/><path d="M12 14v6M8 21h8"/><path d="M8.2 7h7.6"/></svg>';
+{const d=document.querySelector('#dock');if(d&&!d.querySelector('[data-go="vigne"]')){const b=document.createElement('button');b.dataset.go='vigne';b.setAttribute('aria-label','Vignoble');const isl=d.querySelector('[data-go="island"]');isl.after(b);const fl=d.querySelector('[data-go="floor"]');if(fl)b.after(fl)}const lab=d&&d.querySelector('[data-go="lab"]');if(lab)lab.remove()}
+/* the content of a tab of any page, without its page head */
+const RAWS={};function tabBody(scr,t){const keep=tabs[scr];tabs[scr]=t;let h='';try{h=(RAWS[scr]||SCREENS[scr])()}finally{tabs[scr]=keep}const at=h.indexOf('<div class="tabs">');if(at<0)return h;const close=h.indexOf('</div>',at);return h.slice(close+6)}
+/* Vignoble: the vines, the calendar, the grape market */
+tabs.vigne=tabs.vigne||'parcels';
+SCREENS.vigne=()=>{const t=['parcels','calendar','grapes'].includes(tabs.vigne)?tabs.vigne:'parcels';const head=`<div class="kick">Vignoble</div><div class="h1">${{parcels:'The vines.',calendar:'The year in the vines.',grapes:'Grapes and must.'}[t]}</div><div class="tabs">${[['parcels','Les parcelles'],['calendar','Calendar'],['grapes','Grape market']].map(([k,n])=>`<button class="${t===k?'on':''}" data-act="tab" data-k="vigne" data-v="${k}">${n}</button>`).join('')}</div>`;
+ if(t==='parcels')return head+`<div class="stag">${vignobleHTML()}</div>`;if(t==='calendar')return head+tabBody('winery','domaine');return head+tabBody('winery','market').replace('<div class="stag">','<div class="stag">'+grapeBuyHTML())};
+/* every page gets an index: chapters down the side, in groups */
+const PLAN={
+ winery:{kick:'Cuverie',h1:'Make the wine.',groups:[['Make',['cuvees','lab','sparkling']],['Cellar',['cellar','somm','auto']],['Archive',['library','table']]],hide:['vignoble','domaine','market','works','chai','world'],names:{cuvees:'Cuvées',cellar:'In the cellar',sparkling:'Bubbles',library:'Vintages',lab:'Le laboratoire',table:'The table',somm:'Sommeliers',auto:'Automation'}},
+ atelier:{kick:'Maison',h1:'Dress the house.',groups:[['Design',['bottles','boxes','maison']],['Brand',['brand','social','web']]],hide:[],names:{maison:'Identity & glass',brand:'House mark',social:'Glimpse',web:'Website',boxes:'Gift boxes',bottles:'Bottles'}},
+ market:{kick:'Marché',h1:'Who pours it.',groups:[['Sell',['products','channels','clubs','shops','auctions']],['Keep',['library','archive']]],hide:['books','comps','awards'],names:{products:'Bottles for sale',channels:'Channels',clubs:'Restaurants & clubs',shops:'Boutiques',auctions:'Auctions',library:'Library',archive:'Archive'}},
+ aura:{kick:'Renommée',h1:'What the world says.',groups:[['Your name',['recog','classement','perception','seals']],['Press & prizes',['press','shows','honours']],['The world',['trade','world','patrons','resorts']]],hide:['map','lustre'],names:{classement:'Le Classement',recog:'Recognition',perception:'Perception',seals:'Seals',press:'Press',shows:'Award houses',honours:'Honours',trade:'The trade',world:'World of wine',patrons:'Patrons',resorts:'Hotels & palaces'}},
+ vigne:{groups:[['',['parcels','calendar','grapes']]],hide:[]},
+ floor:{groups:[['',['plan','chai','visitors']]],hide:[]}};
+for(const [scr,P] of Object.entries(PLAN)){const _f=SCREENS[scr];if(!_f)continue;RAWS[scr]=_f;const order=P.groups.flatMap(g=>g[1]);
+ SCREENS[scr]=()=>{if(P.hide.includes(tabs[scr])||(tabs[scr]&&!order.includes(tabs[scr])&&scr!=='floor'))tabs[scr]=order[0];if(!tabs[scr])tabs[scr]=order[0];let h=_f();
+  const at=h.indexOf('<div class="tabs">');if(at<0)return h;const close=h.indexOf('</div>',at);const inner=h.slice(at+18,close);const btns={};inner.replace(/<button[^>]*data-v="([^"]+)"[^>]*>[\s\S]*?<\/button>/g,(m,v)=>{if(!btns[v])btns[v]=m;return m});
+  let idx='';for(const [g,ks] of P.groups){const items=ks.filter(k=>btns[k]);if(!items.length)continue;if(g)idx+=`<span class="tgrp">${g}</span>`;for(const k of items){let b=btns[k];if(P.names&&P.names[k])b=b.replace(/>([\s\S]*?)<\/button>$/,`>${P.names[k]}</button>`);idx+=b}}
+  for(const [v,b] of Object.entries(btns))if(!order.includes(v)&&!P.hide.includes(v))idx+=b;
+  let head=h.slice(0,at);if(P.h1)head=head.replace(/<div class="kick"[^>]*>[\s\S]*?<\/div>/,`<div class="kick">${P.kick}</div>`).replace(/<div class="h1"[^>]*>[\s\S]*?<\/div>/,`<div class="h1">${P.h1}</div>`);
+  return head+`<div class="tabs vindex">${idx}</div>`+h.slice(close+6)}}
+/* the old Winery tabs that moved keep working when something sends you there */
+{const _go=go;go=function(v){if(v==='winery'&&['vignoble','domaine','market'].includes(tabs.winery)){tabs.vigne={vignoble:'parcels',domaine:'calendar',market:'grapes'}[tabs.winery];tabs.winery='cuvees';v='vigne'}if(v==='winery'&&tabs.winery==='chai'){tabs.floor='chai';tabs.winery='cuvees';v='floor'}if(v==='winery'&&tabs.winery==='works'){tabs.floor='plan';tabs.winery='cuvees';v='floor'}if(v==='lab'){tabs.winery='lab';v='winery'}return _go(v)}}
+{const _tab=ACT.tab;ACT.tab=d=>{if(d.k==='winery'&&['vignoble','domaine','market'].includes(d.v)){tabs.vigne={vignoble:'parcels',domaine:'calendar',market:'grapes'}[d.v];go('vigne');return}if(d.k==='winery'&&d.v==='chai'){tabs.floor='chai';go('floor');return}if(d.k==='vigne'){tabs.vigne=['parcels','calendar','grapes'].includes(d.v)?d.v:({domaine:'calendar',vignoble:'parcels',market:'grapes'}[d.v]||'parcels');blip('tap');if(view!=='vigne')go('vigne');else render(false);return}_tab(d)}}
+ACT.vgosomm=()=>{closeSheet();tabs.winery='somm';go('winery')};
+/* the house name and season in the top bar */
+{const _tb=topbar;topbar=function(){_tb();const t=$('#top');if(t&&!t.querySelector('.vsect')){const s=document.createElement('span');s.className='vsect';t.insertBefore(s,t.firstChild.nextSibling)}const s=t&&t.querySelector('.vsect');if(s&&S)s.textContent=DESKUI.NAMES[view]||''}}
+/* keyboard 1-7 follow the new order (the desk listens to DESKUI.SECTIONS) */
 
 </script>
 <script>
