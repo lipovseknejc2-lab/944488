@@ -33,3 +33,16 @@ difficulty and adds its own depth.
 - cellars (`CELLARS`): bottle capacity for wines held back, an ageing bonus; the tasting room.
 - en primeur: sell part of a lot in barrel, delivered at bottling.
 Test with the scripts in the session (creator, playthrough, three-year stress, offline).
+
+## Vendange II (vd2.js to vd5.js, joined after vd.js by build.py)
+- **The clock** (`vd2.js`): `S.vd.day` 1-30, `S.vd.speed` 0/1/2/5. 1x is three days a second (`DAY_MS`). `#vclock` replaces the Month button; skip runs the rest of the month's days (`DAYHOOK`) then `nextMonth()` quietly, the month goes to `S.vd.ledger` (click the date). The clock pauses while a modal, studio or event is open. Space pauses.
+- **Vignoble**: plots carry `ha`, `dens`, `vines`, `name`, `mix` (field blend up to 3), `hd` (harvest day of year) and `auto` (cuvée pressed on the day). `brixAt`/`acidAt` curves per grape (`ripeDay`, home shift, vintage heat). Harvest pays pickers, workers (`S.vd.workers`) pick 2,500 vines each free. Brix goes into the wine through a `deepHook` wrapper (`c._brix` snapshot at `startLot`). Land offers per year (`landOffers`), planting sheet (`VP`). Grapes wait a month before going to the co-op; the press retries leftovers daily.
+- **Growers and must**: `FARMS` (f_*) and `MUST` (j_low/j_mid/j_high) are `REG` entries with `pseudo:1`; build.py keeps them out of parcels, vintage charts, rival homes and auto sourcing.
+- **Sommeliers** (`vd3.js`): `SOMM`, hire 3, `sommTaste` gives points plus sub-scores (`SUBS`), panels in lot and product sheets.
+- **Recognition**: `S.vd.vis` 0-100, built by tastings (`TASTINGS`, booked by date), ambassadors (`AMB`, clubs for bubbles), samples (`S.vd.samp`), press, medals; decays. Gates `myWines` per magazine (`VD_MAG`), sales and the year's awards. Unknown houses (<40) keep Wine of the Year only 2% of the time, same for L'Étoile.
+- **Press** (`vd4.js`): `MAGCFG` rewrites every magazine: kind (wines, makers, design, awards, annual), `sch` months, own awards (`own`). Le Grand Cru's January issue is the Best of the Year. Palmarès only covers ceremonies; Le Guide is the December top list.
+- **Award houses**: `SHOWS` with dates, entries (`S.vd.shows`), blind medals, trophies, ceremonies (`showCeremony`, uses the house room). Les Étoiles du Vin gives L'Étoile de l'Année (`S.vd.woty2`, `P.etoile`, second sticker).
+- **The trade**: `tradeMonth` feed, rival special editions (`S.vd.specials`, added into `vWines`), the house tree.
+- **Maison** (`vd5.js`): identity (`S.vd.id`, `roomSVG` used in magazines and ceremonies), glass designer (`GSHAPE`, `glassHarmony`), cases and capsules (`CASES`, `CAPS`), library and fresh releases (market Library tab), Le chai (`chaiSVG`) and Champagne (dosage table, prestige cuvée). The Vignoble tab replaces the old Vineyards tab.
+- Back labels (Saltglass deep.js): up to 14 badges that shrink and overlap to fit.
+- The grid of squares over the app is gone.

@@ -29,8 +29,15 @@ for a, b in [('#0b1716','#140a0c'),('#10211f','#1d0f12'),('#18332f','#2b151a'),(
 # its look and its depth, after everything else
 css = (here / 'vd.css').read_text(encoding='utf-8')
 i = out.index('</style>'); out = out[:i] + '\n' + css + '\n' + out[i:]
-js = (here / 'vd.js').read_text(encoding='utf-8')
+js = '\n'.join((here / f).read_text(encoding='utf-8') for f in ['vd.js', 'vd2.js', 'vd3.js', 'vd4.js', 'vd5.js'])
 k = out.index('const SECTIONS=')
 j = out.index('</script>', k); out = out[:j] + '\n' + js + '\n' + out[j:]
+# growers and must live in REG as pseudo-regions: keep them out of parcels for sale, vintage charts and rival homes
+out = once(out, "RKEYS.filter(r=>r!=='island').map(rk=>REG[rk].vars.map(", "RKEYS.filter(r=>r!=='island'&&!REG[r].pseudo).map(rk=>REG[rk].vars.map(")
+out = once(out, "RKEYS.map(rk=>`<div class=\"wvc\">", "RKEYS.filter(rk=>!REG[rk].pseudo).map(rk=>`<div class=\"wvc\">")
+out = once(out, "const open=RKEYS.filter(r=>REG[r].vars.includes(b.v)&&harvestOpen(r,m||S.month,hv));const all=RKEYS.filter(r=>REG[r].vars.includes(b.v))", "const open=RKEYS.filter(r=>!REG[r].pseudo&&REG[r].vars.includes(b.v)&&harvestOpen(r,m||S.month,hv));const all=RKEYS.filter(r=>!REG[r].pseudo&&REG[r].vars.includes(b.v))")
+out = once(out, "RKEYS.filter(r=>REG[r].vars.includes(b.v)&&canHarvest(r,hv))", "RKEYS.filter(r=>!REG[r].pseudo&&REG[r].vars.includes(b.v)&&canHarvest(r,hv))")
+out = out.replace("RKEYS.filter(k=>k!=='island')", "RKEYS.filter(k=>k!=='island'&&!(REG[k]&&REG[k].pseudo))")
+out = out.replace('<div class="w">SALTGLASS</div><div class="t">Island spirits house</div>', '<div class="w">VENDANGE</div><div class="t">Domaine et maison de vin</div>')
 (root / 'vendange' / 'index.html').write_text(out, encoding='utf-8')
 print('vendange/index.html', len(out) // 1024, 'KB')
